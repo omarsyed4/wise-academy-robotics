@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WISE Academy Robotics | AI Web Capstone Proposal</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root { --navy:#0b1120; --surface:#141c2e; --surface2:#1c263b; --ink:#e7ecf5; --muted:#a9b7cf; --blue:#5b9bf5; --gold:#efbe3d; --green:#54cca6; --coral:#ee7f68; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:#060b16; color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.slide { position:relative; width:1280px; height:720px; overflow:hidden; background:radial-gradient(900px 550px at 100% 0%,#1a2b50 0%,transparent 68%),var(--navy); padding:48px 64px 52px; page-break-after:always; break-after:page; }
+.slide:last-child { page-break-after:auto; break-after:auto; }
+.slide.light { background:#f5f7fb; color:#14213d; }
+.slide.light .sub,.slide.light .muted { color:#52627e; }
+.slide.light .footer { color:#65748e; border-color:#d9e1ee; }
+.slide.light .eyebrow { color:#3169c7; }
+.eyebrow { margin:0 0 12px; color:var(--gold); font-size:16px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+h1,h2,h3,p { margin-top:0; }
+h1 { font-size:74px; line-height:.99; letter-spacing:-.045em; margin-bottom:24px; max-width:760px; }
+h2 { font-size:43px; line-height:1.06; letter-spacing:-.035em; margin-bottom:11px; }
+h3 { font-size:26px; line-height:1.1; margin-bottom:12px; }
+.sub { font-size:21px; line-height:1.34; color:var(--muted); max-width:1020px; margin-bottom:28px; }
+.footer { position:absolute; bottom:26px; left:64px; right:64px; display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid #34425c; padding-top:11px; color:#8e9db8; font-size:13px; }
+.footer strong { color:var(--gold); font-weight:700; }
+.light .footer strong { color:#3169c7; }
+.source { font-size:12px; color:#8e9db8; }
+.light .source { color:#65748e; }
+.bigline { font-size:32px; line-height:1.25; font-weight:700; max-width:1020px; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.cols.three { grid-template-columns:repeat(3,1fr); gap:24px; }
+.panel { padding:28px; background:rgba(255,255,255,.055); border:1px solid #34425c; border-radius:18px; }
+.light .panel { background:#fff; border:1px solid #dbe2ed; box-shadow:0 8px 24px rgba(28,49,91,.06); }
+.panel p { color:var(--muted); font-size:20px; line-height:1.37; margin-bottom:0; }
+.light .panel p { color:#52627e; }
+.panel small { display:block; color:#9aabc5; font-size:15px; line-height:1.35; }
+.light .panel small { color:#64748e; }
+.tag { display:inline-block; padding:7px 12px; color:#071120; background:var(--gold); border-radius:5px; font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; margin-bottom:17px; }
+.tag.blue { background:var(--blue); }
+.tag.green { background:var(--green); }
+.tag.coral { background:var(--coral); }
+.accent { color:var(--gold); }
+.blue-text { color:var(--blue); }
+.green-text { color:var(--green); }
+.cover { background:linear-gradient(125deg,#0b1120 0%,#0b1120 57%,#182944 100%); }
+.cover .eyebrow { margin-top:54px; }
+.cover .sub { font-size:25px; max-width:670px; }
+.cover .meta { margin-top:50px; color:#99a8c2; font-size:19px; }
+.cover-art { position:absolute; top:120px; right:60px; width:430px; height:425px; }
+.screen { position:absolute; width:390px; height:300px; top:35px; right:0; border:3px solid #5b9bf5; border-radius:18px; transform:rotate(5deg); background:#15233f; box-shadow:0 28px 70px #02050e; overflow:hidden; }
+.screen:before { content:""; position:absolute; top:0; left:0; right:0; height:36px; background:#243b63; border-bottom:2px solid #4b6690; }
+.dots { position:absolute; top:12px; left:17px; display:flex; gap:9px; z-index:1; }
+.dots i { width:10px; height:10px; border-radius:50%; background:#efbe3d; }
+.dots i:nth-child(2) { background:#ee7f68; }.dots i:nth-child(3) { background:#54cca6; }
+.screen .bar { position:absolute; height:11px; background:#5b9bf5; border-radius:3px; left:33px; }
+.screen .bar.a { top:66px; width:152px; height:23px; background:#efbe3d; }.screen .bar.b { top:111px; width:293px; }.screen .bar.c { top:137px; width:253px; background:#54cca6; }.screen .bar.d { top:163px; width:279px; }.screen .bar.e { top:214px; width:118px; height:36px; background:#5b9bf5; }
+.chip { position:absolute; bottom:1px; left:-8px; width:145px; height:145px; border:8px solid #efbe3d; border-radius:22px; transform:rotate(-9deg); background:#15233f; box-shadow:0 12px 35px #02050e; display:grid; place-items:center; color:#efbe3d; font-size:70px; font-weight:700; }
+.lead { border-left:7px solid var(--gold); padding:15px 0 15px 23px; font-size:29px; line-height:1.25; font-weight:700; margin:22px 0 30px; }
+.deliverables { display:flex; gap:28px; align-items:stretch; margin-top:28px; }
+.deliverables .panel { flex:1; min-height:210px; }
+.deliverables .number { color:var(--gold); font-size:54px; line-height:1; font-weight:700; margin-bottom:10px; }
+.rail { display:flex; gap:14px; margin-top:30px; }
+.step { flex:1; border-top:6px solid var(--blue); padding:17px 16px 0 0; }
+.step:nth-child(2) { border-color:var(--gold); }.step:nth-child(3) { border-color:var(--green); }
+.step b { display:block; font-size:22px; margin-bottom:8px; }.step p { font-size:18px; line-height:1.35; color:var(--muted); }
+.lock { margin-top:30px; border-left:7px solid var(--gold); background:#26324b; padding:18px 24px; font-size:23px; font-weight:700; }
+.light .lock { background:#e9eef8; }
+.charter-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-top:20px; }
+.charter-item { padding:16px 18px; background:#fff; border-left:5px solid #3169c7; border-radius:4px; box-shadow:0 5px 15px rgba(28,49,91,.05); min-height:94px; }
+.charter-item b { font-size:18px; display:block; margin-bottom:5px; }.charter-item span { font-size:16px; line-height:1.25; color:#52627e; }
+.example { margin-top:22px; border-radius:12px; background:#e7eef9; padding:18px 22px; font-size:18px; color:#213558; }
+.ideas { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:26px; }
+.idea { padding:19px 20px; border:1px solid #34425c; border-radius:14px; min-height:134px; background:#141c2e; }
+.idea b { font-size:22px; display:block; margin-bottom:9px; }.idea span { font-size:17px; color:#a9b7cf; line-height:1.3; }
+.criterion { margin-top:24px; color:#efbe3d; font-size:21px; font-weight:700; }
+.timeline { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:30px; }
+.phase { background:#fff; border:1px solid #dbe2ed; border-radius:14px; overflow:hidden; box-shadow:0 8px 24px rgba(28,49,91,.06); }
+.phase-head { padding:16px 20px; background:#173e77; color:#fff; font-weight:700; font-size:21px; }
+.phase:nth-child(2) .phase-head { background:#1c6b7b; }.phase:nth-child(3) .phase-head { background:#286144; }
+.phase-row { display:grid; grid-template-columns:41px 1fr; gap:10px; padding:13px 17px; border-bottom:1px solid #e1e7f0; font-size:17px; line-height:1.2; }
+.phase-row:last-child { border-bottom:0; }.phase-row b { color:#3169c7; }
+.bottom-band { margin-top:24px; font-size:20px; color:#364968; background:#e6edf8; border-radius:8px; padding:15px 20px; }
+.ai-flow { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:34px 0 28px; }
+.ai-flow .panel { padding:25px 22px; min-height:210px; }
+.ai-flow .panel h3 { color:var(--gold); }
+.prompt { background:#15233f; border-left:5px solid var(--blue); padding:20px 25px; border-radius:5px; font-size:20px; line-height:1.4; }
+.matrix { width:100%; border-collapse:collapse; margin-top:25px; table-layout:fixed; font-size:17px; }
+.matrix th { color:#a9b7cf; text-align:left; font-size:15px; letter-spacing:.06em; text-transform:uppercase; padding:12px 14px; border-bottom:2px solid #6c7d9d; }
+.matrix td { padding:17px 14px; border-bottom:1px solid #35425b; vertical-align:top; line-height:1.32; }
+.matrix td:first-child { font-weight:700; color:#fff; width:23%; }.matrix tr:last-child td { border-bottom:0; }
+.matrix .yes { color:var(--green); font-weight:700; }.matrix .no { color:var(--coral); font-weight:700; }
+.budget { display:grid; grid-template-columns:1.15fr .85fr; gap:35px; margin-top:32px; }
+.budget .hero-num { font-size:95px; line-height:1; font-weight:800; color:#1d5cae; letter-spacing:-.06em; }
+.budget .label { font-size:22px; margin:12px 0 18px; color:#345071; }
+.budget table { width:100%; border-collapse:collapse; font-size:18px; }
+.budget th,.budget td { padding:15px 8px; border-bottom:1px solid #d9e1ee; text-align:left; }
+.budget th:last-child,.budget td:last-child { text-align:right; font-weight:700; }
+.budget .call { border-left:6px solid #efbe3d; padding:16px 20px; background:#fff; font-size:18px; line-height:1.36; }
+.needs { display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; margin-top:25px; }
+.need { display:grid; grid-template-columns:52px 1fr; gap:16px; border-bottom:1px solid #dbe2ed; padding:15px 0; }
+.need .icon { width:46px; height:46px; display:grid; place-items:center; background:#dfeafb; border-radius:10px; color:#1d5cae; font-size:25px; font-weight:700; }
+.need b { display:block; font-size:20px; margin-bottom:6px; }.need span { font-size:17px; color:#52627e; line-height:1.32; }
+.rubric { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:31px; }
+.rubric .panel { text-align:center; padding:26px 22px; min-height:227px; }.rubric .pct { color:var(--gold); font-size:59px; font-weight:800; line-height:1; margin-bottom:13px; }.rubric h3 { font-size:22px; }.rubric p { font-size:17px; }
+.showcase { margin-top:28px; padding:19px 25px; border-left:6px solid var(--green); background:#1e3140; font-size:22px; line-height:1.32; }
+.decisions { display:grid; grid-template-columns:1fr 1fr; gap:22px 35px; margin-top:31px; }
+.decision { display:grid; grid-template-columns:30px 1fr; gap:13px; font-size:23px; line-height:1.25; border-bottom:1px solid #dbe2ed; padding-bottom:20px; }
+.box { width:25px; height:25px; border:2px solid #3169c7; border-radius:5px; margin-top:2px; }
+.refs { font-size:18px; line-height:1.48; margin-top:26px; }
+.refs a { color:#6eb0ff; text-decoration:none; }
+.refs li { margin-bottom:14px; }
+@media screen {
+  body { overflow:hidden; }
+  .slide { display:none; position:absolute; top:0; left:0; transform-origin:top left; }
+  .slide.active { display:block; }
+  #nav { position:fixed; right:20px; bottom:18px; z-index:100; color:#dce6f8; background:#16223a; border:1px solid #3c4c6b; border-radius:8px; padding:8px 12px; font-size:14px; opacity:.85; }
+}
+@media print {
+  body { overflow:visible; background:white; }
+  .slide { display:block !important; position:relative; transform:none !important; }
+  #nav { display:none; }
+}
+</style>
+</head>
+<body>
+<section class="slide cover active">
+  <p class="eyebrow">WISE Academy Robotics</p>
+  <h1>AI Web<br>Capstones</h1>
+  <p class="sub">A student owned project semester, from a specific idea to a working website and parent showcase</p>
+  <p class="meta">Discussion draft for school leadership<br>December 2026</p>
+  <div class="cover-art" aria-hidden="true"><div class="screen"><div class="dots"><i></i><i></i><i></i></div><i class="bar a"></i><i class="bar b"></i><i class="bar c"></i><i class="bar d"></i><i class="bar e"></i></div><div class="chip">&lt;/&gt;</div></div>
+  <div class="footer"><strong>Ctrl+Alt+Defeat</strong><span>Proposal</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">The proposal</p>
+  <h2>Each student owns a capstone</h2>
+  <p class="sub">One idea, one written plan, one working website, and a clear explanation of what the student built</p>
+  <div class="lead">The project gives experienced robotics students a new challenge while keeping the habit of building, testing, and improving.</div>
+  <div class="deliverables">
+    <div class="panel"><div class="number">01</div><h3>Project charter</h3><p>The student names the audience, purpose, pages, and first working version.</p></div>
+    <div class="panel"><div class="number">02</div><h3>Working site</h3><p>The student builds a site with real content and at least one tested interaction.</p></div>
+    <div class="panel"><div class="number">03</div><h3>Showcase</h3><p>The student demonstrates the site and explains a design or code decision.</p></div>
+  </div>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>1</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">First two classes</p>
+  <h2>Choose the idea, then lock the scope</h2>
+  <p class="sub">The commitment happens by the end of class 2</p>
+  <div class="rail">
+    <div class="step"><b>Class 1: generate</b><p>List three ideas. For each, name the intended visitor and what that person can do on the site.</p></div>
+    <div class="step"><b>Between classes: narrow</b><p>Compare two ideas against time, available content, student interest, and privacy.</p></div>
+    <div class="step"><b>Class 2: commit</b><p>Choose one idea, sketch the pages, and submit the one page project charter.</p></div>
+  </div>
+  <div class="lock">Exit ticket: “I am building ___ for ___ so they can ___.”</div>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>2</span></div>
+</section>
+
+<section class="slide light">
+  <p class="eyebrow">The written commitment</p>
+  <h2>One page project charter</h2>
+  <p class="sub">A Google Doc in the student’s existing robotics folder records exactly what will be made</p>
+  <div class="charter-grid">
+    <div class="charter-item"><b>Purpose and audience</b><span>What problem or question does the site address? Who will use it?</span></div>
+    <div class="charter-item"><b>Pages and content</b><span>List the pages, key text, images, and where content will come from.</span></div>
+    <div class="charter-item"><b>Must work</b><span>Name three required features and one interaction a visitor can test.</span></div>
+    <div class="charter-item"><b>Definition of done</b><span>State how the student and coach will know the first version is complete.</span></div>
+    <div class="charter-item"><b>Risks and boundaries</b><span>Record any missing information, privacy concerns, and stretch ideas.</span></div>
+    <div class="charter-item"><b>AI plan</b><span>Say where AI may help and how the student will verify its output.</span></div>
+  </div>
+  <div class="example"><b>Example:</b> “A robotics mission guide for new students. Three pages: mission list, setup tips, and a practice checklist. A visitor can filter missions by difficulty.”</div>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>3</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Idea menu</p>
+  <h2>Start with small, testable ideas</h2>
+  <p class="sub">Students may bring their own idea if the first version fits the semester</p>
+  <div class="ideas">
+    <div class="idea"><b>Robotics mission guide</b><span>Browse missions and filter by difficulty or skill.</span></div>
+    <div class="idea"><b>Study planner</b><span>Choose a topic and generate a simple practice checklist.</span></div>
+    <div class="idea"><b>School club showcase</b><span>Explain a club and show projects without student personal data.</span></div>
+    <div class="idea"><b>Science explainer</b><span>Use diagrams and a quiz to teach one concept.</span></div>
+    <div class="idea"><b>Book finder</b><span>Filter a small, student curated list by genre or age.</span></div>
+    <div class="idea"><b>Community resource map</b><span>Organize publicly available places and links by purpose.</span></div>
+  </div>
+  <p class="criterion">Idea test: Can a classmate use the first version without an account or external API?</p>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>4</span></div>
+</section>
+
+<section class="slide light">
+  <p class="eyebrow">Semester plan</p>
+  <h2>Classes 1–9: decide and build a first version</h2>
+  <div class="timeline">
+    <div class="phase"><div class="phase-head">Decide</div><div class="phase-row"><b>1</b><span>Three ideas and intended users</span></div><div class="phase-row"><b>2</b><span>Lock idea and submit charter</span></div><div class="phase-row"><b>3</b><span>Page map and wireframes</span></div></div>
+    <div class="phase"><div class="phase-head">Learn the medium</div><div class="phase-row"><b>4</b><span>HTML page structure</span></div><div class="phase-row"><b>5</b><span>Content, links, and sources</span></div><div class="phase-row"><b>6</b><span>CSS type, color, and layout</span></div></div>
+    <div class="phase"><div class="phase-head">First build</div><div class="phase-row"><b>7</b><span>Make pages readable at smaller widths</span></div><div class="phase-row"><b>8</b><span>Build the core pages</span></div><div class="phase-row"><b>9</b><span>Checkpoint: working first version</span></div></div>
+  </div>
+  <div class="bottom-band">Milestone at class 9: the main page and navigation work, with enough content for a visitor to understand the idea.</div>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>5</span></div>
+</section>
+
+<section class="slide light">
+  <p class="eyebrow">Semester plan</p>
+  <h2>Classes 10–18: make it useful and explain it</h2>
+  <div class="timeline">
+    <div class="phase"><div class="phase-head">Add behavior</div><div class="phase-row"><b>10</b><span>JavaScript and one interaction</span></div><div class="phase-row"><b>11</b><span>Test the interaction</span></div><div class="phase-row"><b>12</b><span>Debug and document a fix</span></div></div>
+    <div class="phase"><div class="phase-head">Improve</div><div class="phase-row"><b>13</b><span>Accessibility and clear language</span></div><div class="phase-row"><b>14</b><span>Peer usability test</span></div><div class="phase-row"><b>15</b><span>Revise from feedback</span></div></div>
+    <div class="phase"><div class="phase-head">Share</div><div class="phase-row"><b>16</b><span>Privacy and link check</span></div><div class="phase-row"><b>17</b><span>Demo rehearsal</span></div><div class="phase-row"><b>18</b><span>Parent showcase</span></div></div>
+  </div>
+  <div class="bottom-band">Milestone at class 18: each student shows the site, one change made after testing, and one piece of code they understand.</div>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>6</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">How AI fits the work</p>
+  <h2>Students stay responsible for every change</h2>
+  <p class="sub">AI can help plan, explain, and debug. The student still decides what belongs in the site.</p>
+  <div class="ai-flow">
+    <div class="panel"><h3>1. Ask</h3><p>Describe the goal and show the current code or design problem.</p></div>
+    <div class="panel"><h3>2. Inspect</h3><p>Read the suggestion. Identify the files or lines that would change.</p></div>
+    <div class="panel"><h3>3. Test</h3><p>Try it in the browser, including at a small screen width.</p></div>
+    <div class="panel"><h3>4. Record</h3><p>Write what worked, what failed, and what the student changed.</p></div>
+  </div>
+  <div class="prompt"><b>Example prompt:</b> “My mission filter shows every mission after I choose Easy. Explain what my JavaScript does now, then suggest the smallest fix. Ask me to test it.”</div>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>7</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Tool choice</p>
+  <h2>Use one free classroom workspace</h2>
+  <p class="sub">Code.org Web Lab is the default build tool; AI access follows age and school approval</p>
+  <table class="matrix">
+    <colgroup><col style="width:24%"><col style="width:35%"><col style="width:41%"></colgroup>
+    <thead><tr><th>Tool</th><th>Role in class</th><th>Access decision</th></tr></thead>
+    <tbody>
+      <tr><td>Code.org Web Lab</td><td>HTML, CSS, JavaScript site building and teacher view</td><td class="yes">Free. AI Tutor needs a verified teacher and enabled section. Intro AI activity lists ages 13–18.</td></tr>
+      <tr><td>ChatGPT Free</td><td>Optional planning or debugging support</td><td>For students 13+ with parent permission and school approval. Teacher conducts interactions for children under 13.</td></tr>
+      <tr><td>Claude.ai</td><td>Coach preparation only</td><td class="no">Consumer service is 18+. No student accounts.</td></tr>
+    </tbody>
+  </table>
+  <div class="lock" style="margin-top:22px;font-size:20px">Recommendation: Use Code.org first. An adult may run AI demos, but students should not share one ChatGPT login.</div>
+  <div class="footer"><span class="source">Sources: Code.org Web Lab and access guide; OpenAI classroom guidance; Anthropic age policy</span><span>8</span></div>
+</section>
+
+<section class="slide light">
+  <p class="eyebrow">Software budget</p>
+  <h2>The core plan needs no student subscriptions</h2>
+  <p class="sub">Proposed software spend for an 18 class semester, before school procurement review</p>
+  <div class="budget">
+    <div><div class="hero-num">$0</div><div class="label">Required software spend</div><div class="call">Use Code.org Web Lab and AI Tutor where access is permitted. Existing school devices, internet, and display equipment are assumed.</div></div>
+    <div><table><thead><tr><th>Item</th><th>Semester cost</th></tr></thead><tbody><tr><td>Code.org student and teacher use</td><td>$0</td></tr><tr><td>Student paid accounts (none planned)</td><td>$0</td></tr><tr><td>Optional teacher ChatGPT Plus</td><td>Up to $100*</td></tr><tr><td>Custom domain or paid hosting</td><td>$0 planned</td></tr></tbody></table><p class="muted" style="font-size:15px;line-height:1.35;margin-top:17px">*Five monthly billing periods at $20/month if an adult chooses the optional plan. It is not required for the course.</p></div>
+  </div>
+  <div class="footer"><span class="source">Sources: Code.org curriculum pricing; OpenAI ChatGPT Plus pricing. School allocation is unconfirmed.</span><span>9</span></div>
+</section>
+
+<section class="slide light">
+  <p class="eyebrow">Student needs</p>
+  <h2>Set up access and pacing for the full group</h2>
+  <div class="needs">
+    <div class="need"><div class="icon">1</div><div><b>Age and permission</b><span>Confirm each student’s age, the school’s AI exception, and any required parent permission before enabling AI tools.</span></div></div>
+    <div class="need"><div class="icon">2</div><div><b>Reliable work setup</b><span>Provide a laptop or Chromebook, browser access, a saved project, and a simple way to resume after an absence.</span></div></div>
+    <div class="need"><div class="icon">3</div><div><b>Mixed experience</b><span>Give every student the same core milestone. Offer optional stretch work after the core site works.</span></div></div>
+    <div class="need"><div class="icon">4</div><div><b>Privacy and accessibility</b><span>Use public information or invented examples. Check readable text, keyboard use, and sharing settings.</span></div></div>
+  </div>
+  <div class="bottom-band">For younger students, the coach can operate an adult AI account during a supervised demonstration while students build their own sites.</div>
+  <div class="footer"><span class="source">Sources: Code.org AI access and sharing controls; OpenAI classroom guidance</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">What success means</p>
+  <h2>Grade the work behind the website</h2>
+  <p class="sub">A polished AI generated page alone does not show what the student learned</p>
+  <div class="rubric">
+    <div class="panel"><div class="pct">25%</div><h3>Plan</h3><p>Specific charter, realistic scope, and clear intended visitor.</p></div>
+    <div class="panel"><div class="pct">35%</div><h3>Working site</h3><p>Useful content, navigation, and a tested interaction.</p></div>
+    <div class="panel"><div class="pct">20%</div><h3>Iteration</h3><p>Evidence of testing, feedback, and a meaningful revision.</p></div>
+    <div class="panel"><div class="pct">20%</div><h3>Explanation</h3><p>Student explains a design choice and how the code works.</p></div>
+  </div>
+  <div class="showcase">At the parent showcase, each student gives a short live demo and tells one honest build story: what failed, what changed, and what improved.</div>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>11</span></div>
+</section>
+
+<section class="slide light">
+  <p class="eyebrow">Before launch</p>
+  <h2>Five decisions unlock the pilot</h2>
+  <p class="sub">These are approval and setup items, not new student purchases</p>
+  <div class="decisions">
+    <div class="decision"><span class="box"></span><span>Confirm the roster, ages, and next semester schedule</span></div>
+    <div class="decision"><span class="box"></span><span>Approve the AI exception and parent notice or consent path</span></div>
+    <div class="decision"><span class="box"></span><span>Verify the coach’s Code.org teacher account and test student access</span></div>
+    <div class="decision"><span class="box"></span><span>Confirm devices, internet, and a place to save each charter</span></div>
+    <div class="decision"><span class="box"></span><span>Set the showcase and project sharing rules</span></div>
+  </div>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">References</p>
+  <h2>Sources for tool and cost decisions</h2>
+  <ul class="refs">
+    <li>Code.org, <a href="https://code.org/en-US/tools/web-lab">Web Lab</a> and <a href="https://support.code.org/hc/en-us/articles/44973066394765-How-can-I-get-access-to-AI-Tutor">AI Tutor access setup</a></li>
+    <li>Code.org, <a href="https://code.org/en-US/curriculum">Curriculum and free labs</a> and <a href="https://support.code.org/hc/en-us/articles/115001554911-Configuring-sharing-options-for-students-using-Lab-tools">student sharing controls</a></li>
+    <li>OpenAI, <a href="https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages">classroom age guidance</a>, <a href="https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq">Free tier</a>, <a href="https://help.openai.com/en/articles/6950777-what-is">Plus price</a>, and <a href="https://help.openai.com/en/articles/10471989-openai-account-sharing-policy">account sharing</a></li>
+    <li>Anthropic, <a href="https://www.anthropic.com/transparency/voluntary-commitments">Claude.ai minimum age</a></li>
+  </ul>
+  <p class="sub" style="margin-top:42px">Prepared from the Wise Academy Robotics repository and Omar’s planning call. Tool policies and prices checked December 2026.</p>
+  <div class="footer"><strong>WISE Academy Robotics</strong><span>13</span></div>
+</section>
+<div id="nav">Use ← → to move through slides</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')]; let current=0;
+function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((s,i)=>s.classList.toggle('active',i===current));location.hash='slide-'+(current+1);document.getElementById('nav').textContent=`${current+1} / ${slides.length}  ·  Use ← →`;}
+function scale(){const s=Math.min(innerWidth/1280,innerHeight/720);document.documentElement.style.setProperty('--scale',s);slides.forEach(slide=>slide.style.transform=`scale(${s})`);}
+addEventListener('resize',scale);addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1);}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(current-1);}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});
+const start=Number((location.hash.match(/slide-(\d+)/)||[])[1]||1)-1;scale();show(start);
+</script>
+</body>
+</html>
