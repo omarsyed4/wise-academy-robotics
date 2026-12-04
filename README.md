@@ -13,6 +13,7 @@ Season: **BIOGLOW 2026–27**, Founders Edition, Grades 4–8.
 |---|---|
 | `FIRST LEGO League (BIOGLOW)/07 Team Docs/` | The competition-day playbook — procedures, judging scripts, trifold specs, rubric map |
 | `scripts/fetch-materials.sh` | Re-downloads every official FIRST BIOGLOW document |
+| `Scratch Projects/Feedback/` | Blank, printable feedback slips for the lower-level coding classes |
 | `scripts/build-coaches.mjs` | Encrypts `admin/coaches.html` into the site's Coaches tab |
 | `admin/` (local only) | Coaches' notes, the password and transcripts. Gitignored, never pushed |
 
