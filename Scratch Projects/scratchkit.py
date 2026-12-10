@@ -275,6 +275,10 @@ def set_x(x):
     return B("motion_setx", {"X": x})
 
 
+def turn_right(degrees):
+    return B("motion_turnright", {"DEGREES": degrees})
+
+
 def point_in_direction(degrees):
     return B("motion_pointindirection", {"DIRECTION": ("math_angle", degrees)})
 
@@ -285,6 +289,11 @@ def glide_to_xy(secs, x, y):
 
 def say_for(text, secs):
     return B("looks_sayforsecs", {"MESSAGE": ("text", text), "SECS": secs})
+
+
+def clear_effects():
+    """clear graphic effects"""
+    return B("looks_cleargraphiceffects")
 
 
 def show():

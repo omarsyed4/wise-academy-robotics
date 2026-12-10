@@ -1,0 +1,283 @@
+<!doctype html>
+<!-- My Favourite Moment slides for the TV. Render to docs/scratch/favourite-moment/slides.pdf with
+     node "Scratch Projects/05 My Favourite Moment/render.js" (needs Playwright). Balloon Pop's shape: the title, Set up,
+     the missions with the blocks each one needs (slides 3 and 4), the finished example code (slide 5), then
+     the show and tell (slide 6), which is the point of the lesson, and Save. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Favourite Moment · TV</title>
+<script src="../../docs/scratch/scratchblocks-3.7.1.min.js"></script>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#0d1733}
+body{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;padding:44px 56px 40px;
+  background:radial-gradient(1200px 700px at 85% -10%,#22346e 0%,rgba(34,52,110,0) 60%),linear-gradient(180deg,#121d40,#0b1430);
+  page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.kick{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f7c948;margin:0}
+.num{position:absolute;top:40px;right:56px;font-size:14px;color:#8a97bd}
+h1{font-size:104px;line-height:.98;margin:14px 0 28px;font-weight:800;letter-spacing:-.03em}
+h2{font-size:52px;margin:12px 0 22px;font-weight:800;letter-spacing:-.02em}
+b{color:#fff}
+.title{display:grid;grid-template-columns:1fr 560px;gap:48px;align-items:center;flex:1}
+.title ul{margin:0;padding-left:30px;font-size:30px;line-height:1.55}
+.title li{margin:2px 0}
+.callout{margin-top:28px;background:rgba(255,255,255,.07);border-left:5px solid #f7c948;border-radius:6px;padding:14px 18px;font-size:23px;line-height:1.4;color:#e6ebf7}
+.shot{width:560px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#fff}
+.shot img{display:block;width:100%}
+.steps{margin:0;padding-left:40px;font-size:30px;line-height:1.45;max-width:1120px}
+.steps li{margin:0 0 14px;padding-left:8px}
+.steps .opt{color:#c9d2ea}
+.hint{margin-top:auto;font-size:22px;line-height:1.4;color:#c9d2ea;background:rgba(255,255,255,.07);border-radius:8px;padding:14px 18px;border-left:5px solid #f7c948}
+.hint b{color:#f7c948}
+
+.cards{display:grid;gap:22px;flex:1;min-height:0;margin-top:18px}
+.cards.two{grid-template-columns:1fr 1fr}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;min-height:0}
+.pill{align-self:flex-start;font-size:15px;font-weight:700;border-radius:999px;padding:5px 14px;background:#ffab19;color:#3b2300}
+.card h3{font-size:36px;margin:12px 0 8px;font-weight:800}
+.card p.do{font-size:21px;line-height:1.45;margin:0 0 14px;color:#e6ebf7}
+.need{font-size:13px;font-weight:700;letter-spacing:.1em;color:#8fb2ff;margin:2px 0 10px}
+.pieces{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.pieces .p{display:flex;align-items:center;gap:8px}
+.new{font-size:11px;font-weight:800;background:#f7c948;color:#2a2000;border-radius:4px;padding:2px 6px;letter-spacing:.04em}
+.test{margin-top:auto;padding-top:12px;font-size:21px;font-weight:700;color:#f7c948}
+.foot{margin-top:16px;font-size:18px;color:#c9d2ea}
+.foot b{color:#f7c948}
+.try{margin-top:16px;font-size:18px;line-height:1.45;color:#e6ebf7;background:rgba(255,255,255,.07);border-radius:8px;padding:12px 16px}
+.try b{color:#f7c948}
+
+.code{display:grid;grid-template-columns:auto 1fr;gap:44px;flex:1;min-height:0;align-items:start}
+.code .script{background:#f9f9f9;border-radius:14px;padding:22px 26px;box-shadow:0 20px 50px rgba(0,0,0,.45);align-self:flex-start}
+.scripts{display:flex;gap:22px;align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+h2.small{font-size:40px;margin:8px 0 16px}
+.teach{font-size:19px;color:#c9d2ea;margin:-6px 0 16px;max-width:1100px}
+.teach b{color:#fff}
+.side-teach{margin:22px 0 0;background:rgba(255,255,255,.07);border-left:5px solid #f7c948;border-radius:6px;padding:12px 16px;font-size:18px;line-height:1.45;color:#c9d2ea}
+.side-teach b{color:#fff}
+.tag5{margin:0 0 10px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8fb2ff}
+.code .side h3{font-size:24px;margin:4px 0 12px;color:#f7c948}
+.code .side ul{list-style:none;margin:0;padding:0}
+.code .side ul + h3{margin-top:22px}
+.code .side li{font-size:19px;line-height:1.4;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#e6ebf7}
+.code .side li .op{display:block;font-weight:800;margin-bottom:2px}
+.op.ev{color:#ffd24d}.op.snd{color:#e38be0}.op.mo{color:#6fa8ff}.op.var{color:#ffab5e}.op.lk{color:#b39cff}
+.save ol{font-size:34px;line-height:1.6;padding-left:44px;margin:10px 0 0}
+pre.blocks{margin:0}
+.scratchblocks svg{display:block}
+</style>
+<style>
+.pill.alt{background:#4c97ff;color:#08224d}
+.code .side li .op.ctl{color:#ffbf5e}.op.sen{color:#5cb1d6}.op.opr{color:#59c059}
+.show{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:8px}
+.show .card h3{font-size:32px}
+.show ol{margin:6px 0 0;padding-left:34px;font-size:26px;line-height:1.5;color:#e6ebf7}
+.show ol li{margin:0 0 10px}
+.fix{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fix div{background:rgba(255,255,255,.07);border-left:4px solid #f7c948;border-radius:6px;padding:10px 12px;font-size:16px;line-height:1.4;color:#c9d2ea}
+.fix b{color:#fff}
+.big-q{font-size:30px;line-height:1.35;font-weight:800;color:#f7c948;margin:6px 0 0}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <span class="num">1</span>
+  <p class="kick">Scratch · Last class before the break</p>
+  <div class="title">
+    <div>
+      <h1 style="font-size:80px">My Favourite Moment</h1>
+      <ul>
+        <li>Make a tiny Scratch <b>movie</b> about your favourite moment in coding class.</li>
+        <li>The cat is <b>you</b>. It tells the story.</li>
+        <li>It asks <b>your friends</b> a question.</li>
+        <li>Press space and it <b>dances</b>.</li>
+      </ul>
+      <div class="callout">Silly is allowed. Silly is <b>encouraged</b>.</div>
+    </div>
+    <div class="shot"><img src="game.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <span class="num">2</span>
+  <p class="kick">My Favourite Moment · Everyone together</p>
+  <h2>Set up</h2>
+  <ol class="steps">
+    <li>Go to <b>scratch.mit.edu</b> and click <b>Create</b>. Keep the cat: the cat is you.</li>
+    <li>Think: what was your <b>favourite moment</b> in coding class? Popping balloons? The shark? A sum the cat asked you? Something funny that happened?</li>
+    <li>Click <b>Choose a Sprite</b> and pick a sprite for that moment: <b>Balloon1</b>, <b>Shark</b>, <b>Fish</b>, <b>Starfish</b>, or anything you like.</li>
+    <li class="opt">If you like: <b>Choose a Backdrop</b> and pick one. The example uses <b>Chalkboard</b>.</li>
+  </ol>
+  <p class="hint">Every say and ask block today is <b>your words</b>. Type your own story, not the example's.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <span class="num">3</span>
+  <p class="kick">My Favourite Moment · Missions 1 and 2</p>
+  <div class="cards two">
+    <div class="card">
+      <span class="pill">Cat</span>
+      <h3>1 · Hello</h3>
+      <p class="do">Green flag: the cat goes to its spot, <b>says who it is</b> and <b>what your favourite moment was</b>.</p>
+      <p class="need">BLOCKS YOU NEED</p>
+      <div class="pieces">
+        <div class="p"><pre class="blocks" data-scale="0.78">when flag clicked</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">go to x: (-140) y: (-70)</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">say [Hi! I'm ...] for (2) seconds</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">say [My favourite moment? ...] for (2) seconds</pre></div>
+      </div>
+      <p class="test">Test it: green flag. The cat tells your story.</p>
+    </div>
+    <div class="card">
+      <span class="pill alt">Your moment's sprite</span>
+      <h3>2 · The moment</h3>
+      <p class="do">On <b>your moment's sprite</b>: hide, wait while the cat talks, then <b>pop in</b>. Click it for its trick.</p>
+      <p class="need">BLOCKS YOU NEED</p>
+      <div class="pieces">
+        <div class="p"><pre class="blocks" data-scale="0.78">when flag clicked</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">hide</pre><span class="new">NEW</span></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">wait (4) seconds</pre><span class="new">NEW</span></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">show</pre><span class="new">NEW</span></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">when this sprite clicked</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">start sound [Pop v]</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">next costume</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">go to (random position v)</pre></div>
+      </div>
+      <p class="test">Test it: it pops in after the cat. Click it!</p>
+    </div>
+  </div>
+  <p class="foot">Test after every mission. Stuck? Try for <b>3 minutes</b>, then raise your hand.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <span class="num">4</span>
+  <p class="kick">My Favourite Moment · Missions 3 and 4</p>
+  <div class="cards two">
+    <div class="card">
+      <span class="pill">Cat · under Mission 1</span>
+      <h3>3 · Ask</h3>
+      <p class="do">The cat asks <b>whoever is watching</b> about their favourite moment, then answers back with what they typed.</p>
+      <p class="need">BLOCKS YOU NEED</p>
+      <div class="pieces">
+        <div class="p"><pre class="blocks" data-scale="0.78">ask [What was YOUR favourite moment?] and wait</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">say (join [Me too! I loved ] (answer)) for (3) seconds</pre></div>
+      </div>
+      <p class="test">Test it: type an answer and press Enter. Put a space after “loved”!</p>
+    </div>
+    <div class="card">
+      <span class="pill">Cat · a new script</span>
+      <h3>4 · Dance</h3>
+      <p class="do">Press <b>space</b>: the cat meows and spins, changing colour. 36 turns of 10 degrees = one whole spin.</p>
+      <p class="need">BLOCKS YOU NEED</p>
+      <div class="pieces">
+        <div class="p"><pre class="blocks" data-scale="0.78">when [space v] key pressed</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">start sound [Meow v]</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">repeat (36)
+end</pre><span class="new">NEW</span></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">turn cw (10) degrees</pre></div>
+        <div class="p"><pre class="blocks" data-scale="0.78">change [color v] effect by (5)</pre></div>
+      </div>
+      <p class="test">Test it: press space. Dance party!</p>
+    </div>
+  </div>
+  <p class="try"><b>All four work? Try these:</b> add a second moment sprite · <b>Sounds</b> tab → <b>Record</b> your own voice saying your moment · make the moment sprite <b>change size</b> when clicked · a second backdrop and <b>switch backdrop</b> halfway through the story</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <span class="num">5</span>
+  <p class="kick">My Favourite Moment · The example code</p>
+  <h2 class="small">The whole example</h2>
+  <div class="scripts">
+    <div class="stack">
+      <div class="tag5">On the cat</div>
+      <div class="script"><pre class="blocks" data-scale="0.78">when flag clicked
+go to x: (-140) y: (-70) // Mission 1
+say [Hi! I'm the cat from coding class.] for (2) seconds
+say [My favourite moment? Popping balloons!] for (2) seconds
+ask [What was YOUR favourite moment?] and wait // Mission 3
+say (join [Me too! I loved ] (answer)) for (3) seconds</pre></div>
+    </div>
+    <div class="stack">
+      <div class="tag5">Also on the cat</div>
+      <div class="script"><pre class="blocks" data-scale="0.78">when [space v] key pressed
+start sound [Meow v] // Mission 4
+repeat (36)
+turn cw (10) degrees
+change [color v] effect by (5)
+end</pre></div>
+    </div>
+    <div class="stack">
+      <div class="tag5">On the balloon</div>
+      <div class="script"><pre class="blocks" data-scale="0.78">when flag clicked
+go to x: (120) y: (20) // Mission 2
+hide
+wait (4) seconds
+show</pre></div>
+      <div class="script"><pre class="blocks" data-scale="0.78">when this sprite clicked
+start sound [Pop v] // Mission 2
+next costume
+go to (random position v)</pre></div>
+    </div>
+  </div>
+  <div class="fix">
+    <div><b>The sprite never shows:</b> show goes after wait, on the moment's sprite.</div>
+    <div><b>“I lovedpizza”:</b> type a space after loved.</div>
+    <div><b>Nothing on space:</b> the dance goes on the cat, with space picked.</div>
+    <div><b>Funny colour forever:</b> the red stop sign resets it.</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <span class="num">6</span>
+  <p class="kick">My Favourite Moment · Last 15 minutes</p>
+  <h2>Show and tell</h2>
+  <div class="show">
+    <div class="card">
+      <h3>Gallery walk</h3>
+      <ol>
+        <li>Leave your project open, full screen.</li>
+        <li>Walk round. Play <b>three</b> friends' movies: green flag, answer their question, press space.</li>
+        <li>Go back to your seat.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Then, all together</h3>
+      <p class="big-q">“What was the best moment you saw in someone else's movie?”</p>
+      <p class="do" style="margin-top:18px">Three or four volunteers show theirs on the TV.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide save">
+  <span class="num">7</span>
+  <p class="kick">My Favourite Moment · Time's up</p>
+  <h2>Save your movie</h2>
+  <ol>
+    <li>Click <b>File</b>, then <b>Save to your computer</b>.</li>
+    <li>Name it <b>My Favourite Moment</b> and your name.</li>
+    <li>Close the Scratch tab. Have a great break!</li>
+  </ol>
+</section>
+
+<script>
+document.querySelectorAll('pre.blocks').forEach(function(pre){
+  var o = {style: 'scratch3', languages: ['en'], inline: false, scale: parseFloat(pre.dataset.scale || '1')};
+  var doc = scratchblocks.parse(scratchblocks.read(pre, o), o);
+  scratchblocks.replace(pre, scratchblocks.render(doc, o), doc, o);
+});
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

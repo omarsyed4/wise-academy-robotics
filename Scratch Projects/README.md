@@ -12,6 +12,7 @@ Students follow the **Scratch** tab on the team website (https://omarsyed4.githu
 | 02 | Shark Chase | if key pressed inside a forever, point towards, go to random position, a variable as a block's number (`move (Score) steps`), a countdown on the Stage. All library sprites (Fish, Shark, Starfish) |
 | 03 | Math Cat | A test of the **Operators** blocks, built alone in an hour from Create. The cat asks sums: pick random, join inside a join, + and =, not, * inside -, and >. New from Sensing: ask and wait, answer. Only the cat every new project starts with, and three variables (Score, A, B) |
 | 04 | Balloon Pop | Much simpler on purpose, taught first with a Clicks, Sounds and Looks deck: **when this sprite clicked**, start sound, go to random position, a Score variable, next costume, change size. One library sprite (Balloon1), two scripts, seven blocks |
+| 05 | My Favourite Moment | The last class before the break, a reflection: a short, silly movie about each student's favourite moment in class, then a show and tell. say, ask and answer, join, **hide, wait, show**, **repeat**, **turn**, change color effect. The cat and one library sprite of their choice |
 
 ## What's in each week's folder
 
@@ -50,6 +51,17 @@ On 19 November Omar asked for a lesson "way simpler than last week's", then for 
 - `node "Scratch Projects/04 Balloon Pop/render.js"` prints both decks to `docs/scratch/balloon-pop/lesson.pdf` and `slides.pdf`. `game.png` is the title slide's picture, taken from the packaged game.
 - The tracking sheet for the class is page 3 of `docs/print/2026-11-20-tracking.pdf`.
 - `change size by -5`: ten pops leave the balloon at half size. Scratch won't shrink a sprite below a few pixels, and the green flag's `set size to 100 %` puts it back.
+
+## Week 5: My Favourite Moment
+
+On 10 December Omar asked for "something small in Scratch to sum up their favourite moment in class, something reflective. It can be silly." The younger classes had already filled in the paper feedback slips, so this is the Scratch half of the end of term, for Friday 11 December, the last class before the break.
+
+- It's a movie, not a game. The cat is the student: it says hello and tells their favourite moment (Mission 1), a sprite from their favourite game hides, waits 4 seconds and pops in, with a click trick (Mission 2), the cat asks the viewer "What was YOUR favourite moment?" and answers with join (Mission 3), and space makes it spin (Mission 4: repeat 36, turn 10 degrees, change color effect by 5, about a second).
+- The last 15 minutes are a show and tell, on slide 6: everyone plays three friends' movies and answers their question, then volunteers show theirs on the TV. That's the reflective part, so the teacher starts it on time.
+- `build.py` writes `My Favourite Moment - Solution.sb3`, the example (about Balloon Pop, on the **Chalkboard** backdrop), and copies it to `docs/scratch/favourite-moment/favourite-moment.sb3`. No Starter: students start from Create.
+- `slides.html` is the TV deck; `node "Scratch Projects/05 My Favourite Moment/render.js"` prints it to `docs/scratch/favourite-moment/slides.pdf`. Set `CHROMIUM` to a Chromium path if Playwright's own browser isn't installed. `game.png` is the title slide's picture, taken from the packaged example.
+- Chalkboard is a bitmap backdrop at double resolution, so `build.py` sets its `bitmapResolution` to 2. `scratchkit.py` gained `turn_right()` and `clear_effects()`.
+- The red stop sign clears graphic effects, so a cat left a funny colour by the dance resets on stop.
 
 ## Things learned building week 1
 

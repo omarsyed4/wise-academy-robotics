@@ -637,6 +637,40 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 .ez a{color:var(--blue)}
 .ez a.btn,.ez a.btn:visited{color:var(--bg)}
 .ez a.btn.ghost,.ez a.btn.ghost:visited{color:var(--blue)}
+/* feedback: end-of-season survey for the robotics team */
+.fb-part{margin-top:34px;max-width:780px}
+.fb-part > h3{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.3rem;letter-spacing:-.015em;margin:0 0 4px}
+.fb-part > p.note{margin:0 0 4px}
+.fb-q{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:16px 18px;margin-top:12px}
+.fb-q .n{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.fb-q .ask{margin:0 0 4px;font-weight:600;color:var(--ink);font-size:16px;line-height:1.4}
+.fb-q .hint{margin:0 0 10px;font-size:14px;color:var(--ink-3)}
+.fb-q .need{color:var(--gold);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;margin-left:6px}
+.fb-q.missing{border-color:var(--red)}
+.fb-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fb-opt{font:inherit;font-size:14.5px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;text-align:left;line-height:1.3}
+.fb-opt:hover{border-color:var(--blue);color:var(--ink)}
+.fb-opt[aria-pressed="true"]{border-color:var(--blue);background:rgba(91,155,245,.16);color:var(--ink)}
+.fb-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.fb-scale .fb-opt{border-radius:6px;text-align:center;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.fb-scale .fb-opt b{font-size:22px;line-height:1;font-weight:400}
+.fb-scale .fb-opt span{font-size:12px;color:var(--ink-3)}
+.fb-scale .fb-opt[aria-pressed="true"] span{color:var(--ink-2)}
+.fb-q textarea,.fb-q input[type=text]{display:block;width:100%;margin-top:10px;font:inherit;font-size:15.5px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;resize:vertical}
+.fb-q textarea{min-height:88px}
+.fb-q textarea:focus,.fb-q input[type=text]:focus{outline:2px solid var(--blue);outline-offset:1px}
+.fb-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media (max-width:700px){.fb-plan{grid-template-columns:1fr}}
+.fb-plan div{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:14px 16px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.fb-plan b{color:var(--ink);font-weight:600}
+.fb-plan b.h{display:block;color:var(--ink);font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.05rem;margin-bottom:4px}
+.fb-plan ol,.fb-plan ul{margin:4px 0 0;padding-left:20px}
+.fb-plan li{margin:3px 0}
+.fb-send{margin-top:26px;max-width:780px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fb-send .btn{font-size:16px;padding:12px 20px}
+.fb-status{font-size:15px;color:var(--ink-2)}
+.fb-status.ok{color:var(--green)}
+.fb-status.bad{color:var(--red)}
 </style>
 </head>
 <body>
@@ -654,6 +688,7 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 
 <div class="tabs" role="tablist" aria-label="Views">
   <button type="button" role="tab" id="tab-week" aria-controls="week" aria-selected="true">This week</button>
+  <button type="button" role="tab" id="tab-feedback" aria-controls="feedback" aria-selected="false">Feedback</button>
   <button type="button" role="tab" id="tab-students" aria-controls="students" aria-selected="false">Students</button>
   <button type="button" role="tab" id="tab-presentations" aria-controls="presentations" aria-selected="false">Presentations</button>
   <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false">Quizzes</button>
@@ -775,8 +810,8 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 
   <h3 class="sub">11:00 and 12:00 · Scratch class</h3>
   <div class="ez-box green">
-    <p>A younger class, twice: 11:00 to 12:00, then 12:00 to 1:00. Both groups get the same lesson, <b>Math Cat</b>: a test of the green Operators blocks.</p>
-    <p>Open the <a href="#scratch">Scratch tab</a> on the TV and follow it from the top. Start with the <b>Asking and Operators</b> slides, 15 minutes, because the class doesn't know those blocks yet. For the last 10 minutes, put the Math Cat code slides (6 to 9) on the TV and go through the finished code together.</p>
+    <p>A younger class, twice: 11:00 to 12:00, then 12:00 to 1:00. Both groups get the same lesson, <b>My Favourite Moment</b>: a short, silly Scratch movie about their favourite moment in class, then a show and tell.</p>
+    <p>Open the <a href="#scratch">Scratch tab</a> on the TV and follow it from the top.</p>
   </div>
 
   <h3 class="sub">Coming up</h3>
@@ -787,6 +822,55 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
       <p>Still being confirmed. Coach Shazia will let everyone know.</p>
       <p style="margin-top:8px">Judging is 30 minutes, and the robot and laptop come into the room. <a href="#qualifier-judging">How judging runs</a>.</p>
     </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================== FEEDBACK ===================== -->
+<!-- End-of-season survey for the robotics team (Fri 11 Dec), and their say on the Spring 2027 plan.
+     The questions are in the feedback script near the bottom of this page. Answers go to the same Google Form
+     as the quizzes, one row per question: Name, Quiz = "Feedback · <question>", Score = the choice, Details = what they wrote. -->
+<div id="feedback" class="scrim" role="tabpanel" aria-labelledby="tab-feedback" hidden>
+<section class="ez">
+  <div class="shead"><span>FRI 11 DEC · ROBOTICS TEAM · ABOUT 20 MINUTES</span><h2>Your season, and what's next</h2></div>
+  <p class="note">The BIOGLOW season is done. Tell Coach Omar what you <b>really</b> thought: what was fun, what wasn't, and what you think of the plan for spring. Be honest and be exact. “It was good” doesn't help. “Running the whole mission set in one go was the best part, because I finally saw all my code work together” does.</p>
+  <div class="ez-who">
+    <label for="fb-who">Your name</label>
+    <select id="fb-who"><option value="">Pick your name</option><option>Abbas</option><option>Ali</option><option>Mohamed</option><option>Husayn</option><option>Haider</option><option>Elias</option><option>Mahdi</option><option>Ammar</option><option value="Anonymous">I'd rather not say</option></select>
+    <span class="sent" id="fb-saved" aria-live="polite"></span>
+  </div>
+
+  <div id="fb-body" class="quizlock">
+  <div class="fb-part">
+    <h3>Part 1 · This season</h3>
+    <p class="note">The robot, the missions, the Innovation Project, the trifolds, presentations, the quizzes and the team.</p>
+    <div id="fb-season"></div>
+  </div>
+
+  <div class="fb-part">
+    <h3>Part 2 · Next semester</h3>
+    <p class="note">Here's what the coaches are thinking about for spring. <b>Nothing is decided yet</b>, and your answers are part of how we decide.</p>
+    <div class="fb-plan">
+      <div><b class="h">Vibe coding: build your own website</b>Over the spring, every student builds a real website on a topic <b>they</b> choose. You use AI to help write the code, by describing what you want in plain English. Then you test it, fix it and explain how it works. It ends with a showcase for parents.</div>
+      <div><b class="h">The AI rules, for this class only</b><ol><li>School accounts only.</li><li>Explain it or it doesn't ship.</li><li>Keep a build log: your prompts, what the AI got wrong, what you changed.</li><li>Nothing personal goes into a prompt.</li><li>Parents sign off first.</li></ol></div>
+      <div><b class="h">A Friday would look like</b><ul><li>9:00 · a 15-minute mini-lesson</li><li>9:15 · build time, coach comes round</li><li>10:15 · show and explain, in pairs</li><li>10:40 · write your build log</li></ul></div>
+      <div><b class="h">And the robots?</b>The BIOGLOW missions stay set up. The younger classes start running them, and there could be a competition on the missions that <b>you</b> judge.</div>
+    </div>
+    <div id="fb-spring"></div>
+  </div>
+  </div>
+
+  <div class="fb-send">
+    <button type="button" class="btn" id="fb-go">Send to Coach Omar</button>
+    <span class="fb-status" id="fb-status" aria-live="polite"></span>
+  </div>
+  <p class="note" style="margin-top:12px">Your answers save on this laptop as you type, so you can come back. Changed your mind after sending? Send again: Coach Omar reads the newest one.</p>
+
+  <h3 class="sub">For the teacher</h3>
+  <div class="ez-box">
+    <p>Give the team about <b>20 minutes</b>, one laptop each, on their own. Open this page at the <b>Feedback</b> tab, pick a name and go.</p>
+    <p>Say it out loud: <b>honest is better than nice.</b> Nobody gets in trouble for saying something was boring.</p>
+    <p>Before they close the laptop, check each screen says <b>✓ Sent</b> in green. Answers go to Coach Omar's quiz results sheet, one row per question, marked <b>Feedback</b>.</p>
   </div>
 </section>
 </div>
@@ -1067,69 +1151,63 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 </div>
 
 <!-- ===================== SCRATCH ===================== -->
-<!-- The current week only. Students see the finished game and what it does. scratch/math-cat/lesson.pdf is a short
-     lesson on ask, answer and the Operators blocks, taught first. The code is on the last slides of
-     scratch/<slug>/slides.pdf (Math Cat: slides 6 to 9), which the teacher puts on the TV for the last 10 minutes.
-     scratch/<slug>/play.html is the Solution packaged with @turbowarp/packager. Older weeks are in Git history. -->
+<!-- The current week only: week 5, My Favourite Moment, a reflection for the last class before the break.
+     scratch/favourite-moment/slides.pdf is the TV deck (slide 5 the example code, slide 6 the show and tell).
+     scratch/<slug>/play.html is the example packaged with @turbowarp/packager. Older weeks are in Git history. -->
 <div id="scratch" class="scrim" role="tabpanel" aria-labelledby="tab-scratch" hidden>
 <section class="ez">
-  <div class="shead"><span>WEEK 3 · FRI 13 NOV · TODAY'S TEST: OPERATORS</span><h2>Math Cat</h2></div>
-  <p class="note">The cat asks you a sum. Type the answer and press Enter. Every right answer, the cat walks across the stage, and 10 right answers win. Today you build it yourself, in one hour, and every part needs a green <b>Operators</b> block.</p>
+  <div class="shead"><span>WEEK 5 · FRI 11 DEC · LAST CLASS BEFORE THE BREAK</span><h2>My Favourite Moment</h2></div>
+  <p class="note">Make a tiny Scratch movie about your favourite moment in coding class. The cat is <b>you</b>: it says hello and tells your moment, then the moment pops in. The cat asks whoever is watching about <b>their</b> favourite moment, and when you press space it dances. Silly is allowed. Silly is encouraged.</p>
 
   <div class="ez-game">
     <div>
-      <div class="ez-frame"><iframe src="scratch/math-cat/play.html" title="Math Cat, the finished game" loading="lazy" allow="fullscreen"></iframe></div>
-      <p class="note" style="margin:8px 0 0">Click the green flag. Type each answer in the box under the stage and press Enter.</p>
+      <div class="ez-frame"><iframe src="scratch/favourite-moment/play.html" title="My Favourite Moment, the example" loading="lazy" allow="fullscreen"></iframe></div>
+      <p class="note" style="margin:8px 0 0">Click the green flag. When the cat asks, type in the box under the stage and press Enter. Click the balloon. Press space.</p>
     </div>
     <div>
-      <h3 class="sub" style="margin-top:0">What the cat does</h3>
+      <h3 class="sub" style="margin-top:0">The four missions</h3>
       <ul class="ez-sprites">
-        <li><b>1 · Pick</b><span>Picks two random numbers, A and B, from 1 to 10.</span></li>
-        <li><b>2 · Ask</b><span>Asks the sum, like “7 + 5”, by joining A, “ + ” and B.</span></li>
-        <li><b>3 · Right!</b><span>If the answer equals A + B, Score goes up by 1 and the cat says Correct!</span></li>
-        <li><b>4 · Wrong</b><span>If it's not, the cat tells you the right answer.</span></li>
-        <li><b>5 · Walk</b><span>The cat stands at Score × 30 − 150, so it walks right with every point.</span></li>
-        <li><b>6 · Win</b><span>When Score is more than 9, the cat says You win! and the game stops.</span></li>
+        <li><b>1 · Hello</b><span>The cat says who it is, then what your favourite moment was. Your own words.</span></li>
+        <li><b>2 · The moment</b><span>A sprite from your favourite game hides, waits while the cat talks, then pops in. Click it for its trick.</span></li>
+        <li><b>3 · Ask</b><span>The cat asks, “What was YOUR favourite moment?” and answers back with what you typed.</span></li>
+        <li><b>4 · Dance</b><span>Press space: the cat meows and spins round once, changing colour.</span></li>
       </ul>
     </div>
   </div>
 
   <h3 class="sub">Set up</h3>
   <ol class="ez-time" style="counter-reset:step">
-    <li><b class="at">1</b><div><span class="what">Go to scratch.mit.edu and click Create.</span></div></li>
-    <li><b class="at">2</b><div><span class="what">Keep the cat.</span> <span class="more">Everything today goes on the cat (Sprite1). No other sprites.</span></div></li>
-    <li><b class="at">3</b><div><span class="what">Make three variables.</span> <span class="more">Click Variables, then Make a Variable, and name it <b>Score</b>. Do it twice more: <b>A</b>, then <b>B</b>.</span></div></li>
-    <li><b class="at">4</b><div><span class="what">Find the Operators.</span> <span class="more">Click the green Operators section and look at the blocks. Every mission uses one.</span></div></li>
+    <li><b class="at">1</b><div><span class="what">Go to scratch.mit.edu and click Create.</span> <span class="more">Keep the cat. The cat is you.</span></div></li>
+    <li><b class="at">2</b><div><span class="what">Pick your favourite moment.</span> <span class="more">Popping balloons? The shark? A sum the cat asked you? Something funny that happened in class?</span></div></li>
+    <li><b class="at">3</b><div><span class="what">Choose a Sprite for that moment.</span> <span class="more"><b>Balloon1</b>, <b>Shark</b>, <b>Fish</b>, <b>Starfish</b>, or anything you like.</span></div></li>
+    <li><b class="at">4</b><div><span class="what">If you like, Choose a Backdrop.</span> <span class="more">The example uses <b>Chalkboard</b>.</span></div></li>
   </ol>
-  <p class="note" style="margin-top:10px">Use capital letters: <b>Score</b>, <b>A</b> and <b>B</b>. Before you leave: <b>File</b>, then <b>Save to your computer</b>.</p>
+  <p class="note" style="margin-top:10px">Every say and ask block is <b>your</b> words: don't copy the example's. Before you leave: <b>File</b>, then <b>Save to your computer</b>.</p>
 
   <h3 class="sub">For the teacher</h3>
   <div class="ez-box">
-    <p>A younger class, twice: <b>11:00 to 12:00</b>, then <b>12:00 to 1:00</b>. Do the same lesson both times.</p>
-    <p><b>Start with the Asking and Operators slides.</b> The class can already move sprites, but not ask questions or use the green blocks. It takes 15 minutes, with two short Try its.</p>
-    <p>Then the Math Cat slides. <b>Slides 6 to 9 are the finished code</b>, for the last 10 minutes: the whole game first, then each part up close.</p>
-    <p class="ez-acts"><a class="btn" href="scratch/math-cat/lesson.pdf" target="_blank" rel="noopener">1 · Asking and Operators slides</a><a class="btn" href="scratch/math-cat/slides.pdf" target="_blank" rel="noopener">2 · Math Cat slides</a><a class="btn ghost" href="scratch/math-cat/math-cat.sb3" download>The finished game (.sb3)</a></p>
+    <p>A younger class, twice: <b>11:00 to 12:00</b>, then <b>12:00 to 1:00</b>. The same lesson both times.</p>
+    <p>This is a reflection, not a test. Students build a short, silly movie about their favourite moment in class, then play each other's. <b>The show and tell at the end is the point</b>, so start it on time even if some movies aren't finished.</p>
+    <p>Almost every block is one they've used: say, ask, answer and join (Math Cat), start sound, next costume and go to random position (Balloon Pop). New today, and easy: <b>hide</b>, <b>wait</b>, <b>show</b>, <b>repeat</b> and <b>turn</b>.</p>
+    <p class="ez-acts"><a class="btn" href="scratch/favourite-moment/slides.pdf" target="_blank" rel="noopener">The slides for the TV</a><a class="btn ghost" href="scratch/favourite-moment/favourite-moment.sb3" download>The example (.sb3)</a></p>
   </div>
   <ol class="ez-time">
-    <li><b class="at">11:00</b><div><span class="what">Show the game.</span> <span class="more">Put this page on the TV, click the green flag and play it once. Answer one sum wrong on purpose.</span>
-      <span class="say">“Today is all about asking questions and the green Operators blocks. First I'll show you how they work, then you build this game yourself.”</span></div></li>
-    <li><b class="at">11:05</b><div><span class="what">Teach asking and operators.</span> <span class="more">Put the <b>Asking and Operators</b> slides on the TV. Everyone opens scratch.mit.edu, clicks Create and keeps the cat. Slides 4 and 10 are Try its: wait until most of the class has them working.</span>
-      <span class="say">“Click any green block and Scratch tells you what it gives you. Try it.”</span></div></li>
-    <li><b class="at">11:20</b><div><span class="what">Set up Math Cat, all together.</span> <span class="more">Drag the practice scripts back onto the blocks list to delete them. Then Math Cat slide 2: check that each laptop has Score, A and B.</span></div></li>
-    <li><b class="at">11:25</b><div><span class="what">Students build it on their own.</span> <span class="more">Slide 3 first. Move on to slide 4, then slide 5, once most students have the missions on the slide working.</span></div></li>
-    <li><b class="at">11:45</b><div><span class="what">Check each game.</span> <span class="more">Click their green flag and answer a few sums, one of them wrong. Tick each mission that works on the tracking sheet.</span></div></li>
-    <li><b class="at">11:50</b><div><span class="what">The last 10 minutes: show the code.</span> <span class="more">Put slide 6 on the TV: the whole game. Then slides 7, 8 and 9, one part at a time. Point at each green block and ask the class what it does. Students fix their own game as you go.</span>
-      <span class="say">“Here's the real code. Look at yours: what's different?”</span></div></li>
-    <li><b class="at">11:58</b><div><span class="what">Save.</span> <span class="more">File, then Save to your computer. Then close Scratch.</span>
-      <span class="say">“Please don't show the next class your game. They're taking the same test.”</span></div></li>
+    <li><b class="at">11:00</b><div><span class="what">Show the example.</span> <span class="more">Put this page on the TV and play it once. When the cat asks, have a student shout out their favourite moment and type it in. Click the balloon. Press space.</span>
+      <span class="say">“Today you make a tiny movie about YOUR favourite moment in coding class. It can be as silly as you like.”</span></div></li>
+    <li><b class="at">11:05</b><div><span class="what">Think and set up, all together.</span> <span class="more">Slide 2. Ask three or four students for their favourite moment, to get ideas flowing. Everyone clicks Create and picks a sprite for their moment.</span></div></li>
+    <li><b class="at">11:10</b><div><span class="what">Students build on their own.</span> <span class="more">Slide 3 (Missions 1 and 2), then slide 4 (Missions 3 and 4) once most of the class has the moment popping in. Walk round and read their stories.</span></div></li>
+    <li><b class="at">11:35</b><div><span class="what">Fix-ups.</span> <span class="more">Slide 5 is the whole example code. Put it up for anyone stuck, and point at the four “if it doesn't work” boxes.</span></div></li>
+    <li><b class="at">11:42</b><div><span class="what">Show and tell.</span> <span class="more">Slide 6. Everyone leaves their movie open and walks round to play three friends' movies, answering each cat's question. Then back to seats, and three or four volunteers show theirs on the TV.</span>
+      <span class="say">“What was the best moment you saw in someone else's movie?”</span></div></li>
+    <li><b class="at">11:57</b><div><span class="what">Save.</span> <span class="more">Slide 7: File, then Save to your computer. Then close Scratch.</span></div></li>
     <li><b class="at">12:00</b><div><span class="what">Second class.</span> <span class="more">The same lesson again, from 11:00.</span></div></li>
   </ol>
   <div class="ez-box blue">
     <p><b>If a student is stuck</b> for more than 3 minutes:</p>
     <ol>
-      <li>Ask: “Which mission are you on?” Then check the blocks are inside the forever.</li>
-      <li>Tell them the colour of the block they need: Operators are green, Sensing (ask and answer) is light blue, Variables is dark orange, Control is orange, Looks (say) is purple.</li>
-      <li>Still stuck? Show them that part of the code on your own laptop: slide 7, 8 or 9. Keep the TV on the missions until 11:50.</li>
+      <li>Ask: “Which sprite are you on?” Missions 1, 3 and 4 go on the <b>cat</b>; Mission 2 goes on their moment's sprite.</li>
+      <li>Tell them the colour of the block they need: Looks (say, hide, show) is purple, Sensing (ask and answer) is light blue, Operators (join) is green, Control (wait, repeat) is orange, Motion (go to, turn) is blue.</li>
+      <li>Can't think of a moment? “Which game was the most fun: Firefly Catcher, Shark Chase, Math Cat or Balloon Pop?” That's their moment.</li>
     </ol>
   </div>
 </section>
@@ -1601,7 +1679,7 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
   });
 
   // Tabs. A tab's id, or a link to any element inside its panel, opens that tab.
-  var names = ['week', 'students', 'presentations', 'quiz', 'scratch', 'scrimmage', 'season', 'coaches'];
+  var names = ['week', 'feedback', 'students', 'presentations', 'quiz', 'scratch', 'scrimmage', 'season', 'coaches'];
   var tabs = {};
   names.forEach(function(k){ tabs[k] = document.getElementById('tab-' + k); });
   function show(name){
@@ -1792,6 +1870,137 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
     form.hidden = true;
     document.getElementById('lock-note').textContent = 'The coaches\' notes need a newer browser, served over https.';
   }
+})();
+</script>
+<script>
+// Feedback. Each question: id, the short label used in the Sheet, the question, a hint, the kind of choice
+// ('scale' 1 to 5, 'one', 'many' or none), the options, a placeholder if it has a text box, and whether it's needed.
+// Sending posts one row per answered question to the quiz Google Form (see FORM in the quiz script):
+// Name, Quiz = "Feedback · <label>", Score = the choice(s), Details = the text box.
+(function(){
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf_VJ-swvKufLOeYmn_v0LoW5ECC4uXmr4-Ei0OuBcw92mZtQ/formResponse';
+  var KEY = 'cad-feedback-2026';
+  var QS = {
+    season: [
+      { id: 'overall', label: 'Season overall', ask: 'Overall, how was robotics this season?', kind: 'scale',
+        opts: [['😴', 'Not fun'], ['😐', 'Meh'], ['🙂', 'Good'], ['😀', 'Really fun'], ['🔥', 'Loved it']], need: true },
+      { id: 'liked', label: 'Liked', ask: 'What did you like the most?', hint: 'Pick up to three, then tell us exactly what you liked. A real moment is best.', kind: 'many', max: 3,
+        opts: ['Building the robot and attachments', 'Coding the missions', 'Full practice rounds', 'The Innovation Project research', 'Making the trifolds', 'Mock interviews and presentations', 'The Core Values quizzes', 'Being on the team with my friends'],
+        text: 'My favourite moment was… because…', need: true },
+      { id: 'disliked', label: "Didn't like", ask: "What didn't you like?", hint: 'Pick any, then say exactly what was wrong and what would have made it better.', kind: 'many',
+        opts: ['Waiting around with nothing to do', 'Running the same mission again and again', 'Presentations and mock interviews', 'The trifolds', 'The quizzes', 'Not enough time on the robot', 'Not knowing what I was supposed to do', 'Nothing really'],
+        text: "I didn't like… It would have been better if…", need: true },
+      { id: 'role', label: 'My role', ask: 'Did your job on the team fit you?', kind: 'one',
+        opts: ['Yes, it fit me', 'It was OK', 'I wanted a different job'], text: 'If you wanted a different job, which one, and why?' },
+      { id: 'learned', label: 'Learned', ask: "What's one thing you can do now that you couldn't in September?", kind: 'none', text: 'Now I can…' },
+      { id: 'coaches', label: 'Coaches should change', ask: 'One thing the coaches should do differently next time.', kind: 'none', text: 'Next time, the coaches should…' }
+    ],
+    spring: [
+      { id: 'vibe', label: 'Vibe coding interest', ask: 'How do you feel about a vibe coding class where you build your own website?', kind: 'scale',
+        opts: [['🙅', 'Not for me'], ['🤷', 'Not sure'], ['🙂', 'Sounds OK'], ['😀', 'Sounds fun'], ['🚀', "Can't wait"]], need: true },
+      { id: 'choice', label: 'Robotics or websites', ask: 'If it were up to you, what would we do in spring?', kind: 'one',
+        opts: ['Switch to vibe coding', 'Keep doing robotics', 'A bit of both', "I don't mind"], text: 'Why?', need: true },
+      { id: 'ai', label: 'Used AI for code', ask: 'Have you ever used AI to help you write code?', kind: 'one',
+        opts: ['Never', 'Once or twice', 'Yes, lots'], text: 'If yes: which tool, and what did you make?' },
+      { id: 'web', label: 'Made a website', ask: 'Have you ever made a website before?', kind: 'one',
+        opts: ['No', 'A little', 'Yes'] },
+      { id: 'idea', label: 'Website idea', ask: 'What would your website be about?', hint: 'Pick any that sound fun, then describe your own idea. Dream big.', kind: 'many',
+        opts: ['A game', 'A quiz for younger grades', 'Prayer times for the masjid', 'A hifz tracker', 'Sports stats', 'A family recipe book', 'Our robotics season', 'Something else'],
+        text: 'My website would…' },
+      { id: 'worry', label: 'Worried or want to learn', ask: "Is there anything you're worried about, or really want to learn?", kind: 'none', text: "I'm worried about… / I really want to learn…" },
+      { id: 'nextyear', label: 'Robotics next year', ask: 'If there is a robotics competition team again next year, would you want to be on it?', kind: 'one',
+        opts: ['Yes', 'Maybe', 'No'] },
+      { id: 'else', label: 'Anything else', ask: 'Anything else you want to tell Coach Omar?', kind: 'none', text: 'Optional' }
+    ]
+  };
+  var all = QS.season.concat(QS.spring);
+  var who = document.getElementById('fb-who'), body = document.getElementById('fb-body');
+  var saved = document.getElementById('fb-saved'), status = document.getElementById('fb-status'), go = document.getElementById('fb-go');
+  var ans = {};
+  try { ans = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ans = {}; }
+  all.forEach(function(q){ ans[q.id] = ans[q.id] || { pick: [], text: '' }; });
+  function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function store(){ try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) {} }
+
+  function render(box, list, start){
+    box.innerHTML = list.map(function(q, i){
+      var a = ans[q.id], opts = '';
+      if (q.kind === 'scale') {
+        opts = '<div class="fb-scale" role="group">' + q.opts.map(function(o, j){
+          var v = (j + 1) + '/5 ' + o[1];
+          return '<button type="button" class="fb-opt" data-q="' + q.id + '" data-v="' + esc(v) + '" aria-pressed="' + (a.pick.indexOf(v) >= 0) + '"><b aria-hidden="true">' + o[0] + '</b><span>' + esc(o[1]) + '</span></button>';
+        }).join('') + '</div>';
+      } else if (q.opts) {
+        opts = '<div class="fb-opts" role="group">' + q.opts.map(function(o){
+          return '<button type="button" class="fb-opt" data-q="' + q.id + '" data-v="' + esc(o) + '" aria-pressed="' + (a.pick.indexOf(o) >= 0) + '">' + esc(o) + '</button>';
+        }).join('') + '</div>';
+      }
+      var text = q.text ? '<textarea data-q="' + q.id + '" aria-label="' + esc(q.ask) + '" placeholder="' + esc(q.text) + '">' + esc(a.text) + '</textarea>' : '';
+      return '<div class="fb-q" id="fbq-' + q.id + '"><span class="n">' + (start + i) + '</span>' +
+        '<p class="ask">' + esc(q.ask) + (q.need ? '<span class="need">NEEDED</span>' : '') + '</p>' +
+        (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : '') + opts + text + '</div>';
+    }).join('');
+  }
+  render(document.getElementById('fb-season'), QS.season, 1);
+  render(document.getElementById('fb-spring'), QS.spring, QS.season.length + 1);
+
+  var byId = {}; all.forEach(function(q){ byId[q.id] = q; });
+  function touched(){ status.textContent = ''; status.className = 'fb-status'; store(); }
+  body.addEventListener('click', function(e){
+    var b = e.target.closest('.fb-opt'); if (!b) return;
+    var q = byId[b.dataset.q], a = ans[q.id], v = b.dataset.v, at = a.pick.indexOf(v);
+    if (q.kind === 'many') {
+      if (at >= 0) a.pick.splice(at, 1);
+      else { if (q.max && a.pick.length >= q.max) a.pick.shift(); a.pick.push(v); }
+    } else a.pick = at >= 0 ? [] : [v];
+    b.parentNode.querySelectorAll('.fb-opt').forEach(function(x){ x.setAttribute('aria-pressed', a.pick.indexOf(x.dataset.v) >= 0); });
+    document.getElementById('fbq-' + q.id).classList.remove('missing');
+    touched();
+  });
+  body.addEventListener('input', function(e){
+    if (e.target.tagName !== 'TEXTAREA') return;
+    ans[e.target.dataset.q].text = e.target.value;
+    document.getElementById('fbq-' + e.target.dataset.q).classList.remove('missing');
+    touched();
+  });
+
+  try { who.value = localStorage.getItem(KEY + '-who') || localStorage.getItem('cad-quiz-who') || ''; } catch (e) {}
+  function lock(){ body.classList.toggle('quizlock', !who.value); saved.textContent = ''; }
+  who.addEventListener('change', function(){ try { localStorage.setItem(KEY + '-who', who.value); } catch (e) {} lock(); });
+  lock();
+
+  // A "needed" question with a text box needs some words in it; one without needs a choice.
+  function missing(){
+    return all.filter(function(q){
+      var a = ans[q.id]; if (!q.need) return false;
+      if (q.kind !== 'none' && !a.pick.length) return true;
+      return q.text && q.kind !== 'one' && a.text.trim().length < 3;
+    });
+  }
+  go.addEventListener('click', function(){
+    if (!who.value) { status.className = 'fb-status bad'; status.textContent = 'Pick your name at the top first.'; who.focus(); return; }
+    var gaps = missing();
+    document.querySelectorAll('.fb-q.missing').forEach(function(x){ x.classList.remove('missing'); });
+    if (gaps.length) {
+      gaps.forEach(function(q){ document.getElementById('fbq-' + q.id).classList.add('missing'); });
+      status.className = 'fb-status bad';
+      status.textContent = 'Almost! Finish the questions marked in red (' + gaps.length + ' to go).';
+      document.getElementById('fbq-' + gaps[0].id).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var rows = all.filter(function(q){ var a = ans[q.id]; return a.pick.length || a.text.trim(); });
+    go.disabled = true; status.className = 'fb-status'; status.textContent = 'Sending…';
+    Promise.all(rows.map(function(q){
+      var a = ans[q.id];
+      var data = new URLSearchParams({ 'entry.1683429068': who.value, 'entry.1728989231': 'Feedback · ' + q.label,
+        'entry.1073178777': a.pick.join('; '), 'entry.699806914': a.text.trim().replace(/\s*\n\s*/g, ' / ') });
+      return fetch(FORM, { method: 'POST', mode: 'no-cors', body: data });
+    })).then(function(){
+      status.className = 'fb-status ok'; status.textContent = '✓ Sent to Coach Omar. Thank you!';
+    }).catch(function(){
+      status.className = 'fb-status bad'; status.textContent = "That didn't send. Check the internet, then press Send again.";
+    }).then(function(){ go.disabled = false; });
+  });
 })();
 </script>
 <script src="scratch/scratchblocks-3.7.1.min.js" defer></script>

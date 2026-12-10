@@ -63,7 +63,7 @@ Google Docs cannot be version-controlled, so these stay in Drive:
 
 `docs/index.html` is the team website, live at https://omarsyed4.github.io/wise-academy-robotics/.
 Its tabs: **This week** (the current Friday's lesson plan, written so a substitute can run the class
-from it), **Students** (two lines each: this Friday, and what to work on), **Presentations** (how to
+from it), **Feedback** (the robotics team's end-of-season survey and their say on the Spring 2027 plan), **Students** (two lines each: this Friday, and what to work on), **Presentations** (how to
 answer the judges, and the mock-interview log), **Quizzes** (Core Values and "What would you do?"),
 **Scratch** (the current week only, with slides whose last pages are the finished code), **Scrimmage**, **Season hub** (status, boards, missions, roles)
 and **Coaches** (password-locked).
@@ -71,6 +71,9 @@ and **Coaches** (password-locked).
 Quizzes: students pick their name first. Each finished round is sent to the Google Form
 "Ctrl+Alt+Defeat quiz results" in Omar's Drive, which feeds the Sheet "Ctrl+Alt+Defeat quiz results
 (Responses)". The form's entry IDs are at the top of the quiz script in `docs/index.html`.
+The **Feedback** tab sends to the same form, one row per answered question, with Quiz set to
+"Feedback · <question>", Score to the options picked and Details to what the student wrote. Filter the Quiz
+column by "Feedback" to read them.
 
 The printable tracking sheet for a Friday goes in `docs/print/` and is linked from This week. Its source HTML sits beside
 the PDF; print it to US Letter with Playwright (`page.pdf({format: 'Letter', printBackground: true})`).
