@@ -35,7 +35,6 @@ body{
 }
 img{max-width:100%}
 .wrap{max-width:1140px;margin:0 auto;padding-inline:22px;padding-block:0 90px}
-
 /* ============ keycap hero ============ */
 .hero{display:flex;justify-content:center;align-items:center;padding:74px 0 70px;perspective:900px}
 .keys{display:flex;gap:16px;align-items:flex-end;transform:rotateX(11deg);transform-style:preserve-3d}
@@ -73,7 +72,6 @@ img{max-width:100%}
   .key span{font-size:clamp(1.2rem,6vw,1.9rem)}
   .plus{font-size:1.05rem;padding-bottom:16px}
 }
-
 /* ============ sections ============ */
 section{margin-bottom:62px;scroll-margin-top:16px}
 .shead{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
@@ -82,91 +80,7 @@ h2{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.6re
 .note{color:var(--ink-3);font-size:13.5px;margin:0 0 22px;max-width:70ch}
 .note code{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
 .note b{color:var(--ink-2);font-weight:600}
-
-.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:3px;white-space:nowrap;line-height:1.7}
-.t-red{background:rgba(238,127,104,.15);color:var(--red)}
-.t-blue{background:rgba(91,155,245,.15);color:var(--blue)}
-.t-gold{background:rgba(239,190,61,.15);color:var(--gold)}
-.t-green{background:rgba(84,204,166,.15);color:var(--green)}
-.t-grey{background:var(--surface-2);color:var(--ink-3)}
-
-/* ============ trifold board with visible folds ============ */
-.board{margin-bottom:34px}
-.bhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
-.bhead h3{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.22rem;margin:0;letter-spacing:-.015em}
-.bhead em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
-.bnote{font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
-@media (min-width:1080px){.bnote.narrow{display:none}}
-
-/* The board itself is a white physical object on the dark page, in the
-   colours it will be printed in. 48 x 36 in, placed in percentages,
-   type in container units so it scales with the board. */
-.bscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
-.bd{
-  --b-navy:#14213D;--b-blue:#2F6FDE;--b-green:#1F8A5B;--b-ph:#F1F4F9;--b-line:#9AA5B8;--b-hint:#55657F;
-  position:relative;width:100%;min-width:1000px;aspect-ratio:48/36;background:#fff;border-radius:5px;
-  container-type:inline-size;color:var(--b-navy);font-family:"Open Sans",Arial,sans-serif;overflow:hidden;
-  box-shadow:0 18px 40px rgba(0,0,0,.45);
-}
-.bfold{position:absolute;top:0;bottom:0;width:1.8cqw;transform:translateX(-50%);pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(20,33,61,.06) 42%,rgba(20,33,61,.12) 50%,rgba(20,33,61,.03) 58%,transparent)}
-.bfold::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(20,33,61,.25)}
-.bbar{position:absolute;display:flex;align-items:center;padding-left:.75cqw;background:var(--b-blue);color:#fff;border-radius:.15cqw;
-  font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:1.65cqw;line-height:1;letter-spacing:.01em}
-.bx{position:absolute;padding:.38cqw .45cqw;overflow:hidden;background:var(--b-ph);border:1px dashed var(--b-line);border-radius:.15cqw}
-.bh{display:flex;align-items:flex-start;justify-content:space-between;gap:.3cqw}
-.bx.narrow .bh{flex-direction:column;gap:.25cqw}
-.bx.narrow .pill{align-self:flex-start}
-.bx.narrow.photo b{font-size:max(7.5px,.78cqw)}
-.bx b{display:block;min-width:0;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:max(8px,.86cqw);line-height:1.18;color:var(--b-navy)}
-.bx b.hl{flex:1 1 0;font-size:max(8px,.82cqw)}
-.bx b.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bx b.cap{font-size:max(7px,.74cqw)}
-.bx p{margin:.18cqw 0 0;font-size:max(7.5px,.76cqw);line-height:1.22;color:var(--b-hint)}
-.bx p.real{color:var(--b-navy);font-size:max(7.5px,.8cqw)}
-.bx.photo{background-image:
-  linear-gradient(to top right,transparent calc(50% - .6px),#D3D9E3 50%,transparent calc(50% + .6px)),
-  linear-gradient(to bottom right,transparent calc(50% - .6px),#D3D9E3 50%,transparent calc(50% + .6px))}
-.bx.accent{border:1.5px solid var(--b-green)}
-.bx.accent > b{color:var(--b-green)}
-.bx.done{background:#fff;border-style:solid;border-color:rgba(20,33,61,.3)}
-.bx.accent.done{border-color:var(--b-green)}
-.bx.done.photo{background-image:none}
-.pill{flex:none;padding:.18cqw .42cqw;border-radius:99px;white-space:nowrap;font-style:normal;
-  font-family:"Open Sans",Arial,sans-serif;font-weight:700;font-size:max(7px,.66cqw);line-height:1.1}
-.tick{flex:none;display:grid;place-items:center;width:max(11px,1.05cqw);height:max(11px,1.05cqw);border-radius:50%;background:var(--b-green);color:#fff;font-weight:700;font-size:max(7.5px,.7cqw);line-height:1}
-.pill.recorded{background:var(--b-blue);color:#fff}
-.pill.done{background:var(--b-green);color:#fff}
-.mlist{display:flex;flex-direction:column;margin-top:.12cqw;font-size:max(7.5px,.76cqw);line-height:1.18}
-.mlist span{display:grid;grid-template-columns:1.1cqw 1fr auto;gap:.4cqw;border-bottom:1px solid #E6EAF0;padding:.05cqw 0}
-.mlist i{font-style:normal;font-weight:700;color:var(--b-blue)}
-.mlist em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
-.bkey{position:absolute;display:flex;align-items:center;justify-content:center;background:#EEF1F6;border:.2cqw solid var(--b-navy);border-radius:.75cqw;
-  box-shadow:0 .25cqw 0 var(--b-navy);font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:2.6cqw;color:var(--b-navy)}
-.bkey.blue{color:var(--b-blue)}
-.bplus{position:absolute;transform:translate(-50%,-50%);font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:2.2cqw;color:#8A96AD}
-.btitle{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;
-  font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:3.6cqw;letter-spacing:-.01em;color:var(--b-navy)}
-.binfo{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-size:max(8px,.78cqw)}
-.bsub{position:absolute;display:flex;align-items:flex-end;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:max(8.5px,.85cqw)}
-.barrow{position:absolute;transform:translate(-50%,-50%);font-weight:700;font-size:max(9px,1.1cqw);color:var(--b-hint)}
-.bvline{position:absolute;border-left:1px solid var(--b-line)}
-.tline{position:absolute;height:.12cqw;background:var(--b-navy);transform:translateY(-50%)}
-.tdot{position:absolute;width:.55cqw;height:.55cqw;border-radius:50%;background:var(--b-navy);transform:translate(-50%,-50%)}
-.tdot.on{width:.75cqw;height:.75cqw;background:var(--b-green)}
-.tdate{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-weight:600;font-size:max(7.5px,.62cqw)}
-.tdate.on{color:var(--b-green)}
-.tnote{position:absolute;text-align:center;font-weight:600;font-size:max(7.5px,.62cqw);color:var(--b-green)}
-.blegend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 22px;font-size:12.5px;color:var(--ink-2)}
-.blegend span{display:inline-flex;align-items:center;gap:8px}
-.blegend .pill{font-size:10.5px;padding:3px 8px;background:#2F6FDE;color:#fff}
-.blegend .tick{width:17px;height:17px;font-size:10.5px;background:#1F8A5B;color:#fff}
-.blegend .sw{width:24px;height:15px;background:#F1F4F9;border:1px dashed #9AA5B8;border-radius:2px}
-
 /* ============ contributor evidence cards ============ */
-.tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-@media (max-width:920px){.tasks{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.tasks{grid-template-columns:1fr}}
 .t{border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:11px;min-width:0}
 .t.build{border-color:rgba(91,155,245,.5)}
 .t .who{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -177,132 +91,50 @@ h2{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.6re
 .t li{display:grid;grid-template-columns:12px 1fr;gap:9px}
 .t li::before{content:"";width:10px;height:10px;border:1.5px solid var(--ink-3);border-radius:2px;margin-top:4px}
 .t .to{display:block;font-family:var(--mono);font-size:10px;color:var(--gold);margin-top:1px}
-.t .who .tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .t .to.up{color:var(--blue)}
-.t li.ok::before,.t li.half::before{content:"✓";display:grid;place-items:center;font-size:8px;font-weight:700;line-height:1;color:var(--bg)}
+.t li.ok::before{content:"✓";display:grid;place-items:center;font-size:8px;font-weight:700;line-height:1;color:var(--bg)}
 .t li.ok::before{background:var(--green);border-color:var(--green)}
-.t li.half::before{content:"";background:linear-gradient(135deg,var(--gold) 50%,transparent 50%);border-color:var(--gold)}
 .t li.ok > span{color:var(--ink-3)}
 .t .got{display:block;font-size:11.5px;color:var(--green);margin-top:3px;line-height:1.4}
-.t li.half .got{color:var(--gold)}
 .t .flag{font-size:12px;line-height:1.45;color:var(--ink-2);border-left:2px solid var(--gold);padding:1px 0 1px 9px;margin:0}
-.t .acts{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}
-.t .open,.t .upl{display:block;text-align:center;text-decoration:none;font-size:13px;font-weight:600;border-radius:4px;padding:9px 10px}
+.t .open{display:block;text-align:center;text-decoration:none;font-size:13px;font-weight:600;border-radius:4px;padding:9px 10px}
 .t .open{color:var(--bg);background:var(--blue)}
 .t .open:hover{background:#7DB1F8}
-.t .upl{color:var(--blue);border:1px solid rgba(91,155,245,.55)}
-.t .upl:hover{background:rgba(91,155,245,.12)}
-.t .also{grid-column:1/-1;font-size:12px;text-align:center;text-decoration:none;color:var(--ink-2);padding-top:2px}
-.t .also:hover{color:var(--ink)}
-
 /* upload panel: one button per student, grouped by squad */
-.upload{border:1px solid rgba(91,155,245,.5);border-radius:5px;background:var(--surface);padding:18px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px;align-items:start}
-@media (max-width:820px){.upload{grid-template-columns:1fr;gap:14px}}
-.uphead h3{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.15rem;margin:0 0 6px;letter-spacing:-.015em;text-wrap:balance}
-.uphead p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
-.uphead b{color:var(--ink);font-weight:600}
-.sqs{display:flex;flex-direction:column;gap:12px}
-.sq{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}
-.sq > .tag{justify-self:start}
 .names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:520px){.sq{grid-template-columns:1fr;gap:6px}.names{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.names{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .up{display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 8px;min-width:0}
 .up svg{flex:none;width:15px;height:15px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .up.red svg{stroke:var(--red)}
 .up.blue svg{stroke:var(--blue)}
 .up.red:hover{border-color:var(--red)}
 .up.blue:hover{border-color:var(--blue)}
-
 /* ============ flip cards ============ */
-.flip{perspective:1400px;cursor:pointer;outline:none}
-.flip:focus-visible .in{outline:2px solid var(--gold);outline-offset:3px}
 .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.75,.25,1)}
-.flip.on .in{transform:rotateY(180deg)}
-.face{
-  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  border:1px solid var(--line);border-radius:4px;background:var(--surface);
-  padding:14px;overflow:hidden;
-}
-.face.back{transform:rotateY(180deg);background:var(--surface-2);overflow-y:auto}
-.flip.on .face.front{pointer-events:none}
-
-
-/* mission cards */
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-@media (max-width:900px){.mgrid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.mgrid{grid-template-columns:1fr}}
-.mcard{height:202px}
-.mcard .in{height:100%}
-.mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
-.mnum{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
-.mpts{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
-.mcard h4{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1rem;margin:0 0 6px;letter-spacing:-.015em;line-height:1.2}
-.mcard .cond{font-size:12px;color:var(--ink-3);line-height:1.45;margin:0 0 10px}
-.mcard .tags{display:flex;gap:5px;flex-wrap:wrap;position:absolute;left:14px;bottom:12px}
-.mcard.skip .face.front{opacity:.58;border-style:dashed}
-.mcard .back p{margin:0 0 10px;font-size:12px;color:var(--ink-2);line-height:1.5}
-.mcard .back b{color:var(--gold);font-weight:600}
-.mlab{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:6px}
-.shot{border:1px dashed var(--line);border-radius:3px;background:var(--bg);padding:14px;text-align:center;color:var(--ink-3);font-family:var(--mono);font-size:10.5px}
-.shot img{border-radius:3px;display:block;width:100%}
-
 /* ============ run order ============ */
-.track{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:18px;margin-bottom:12px}
-.track h3{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.05rem;margin:0 0 3px;display:flex;align-items:center;gap:9px}
-.track .meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-bottom:16px}
-.seq{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
 .step{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:11px 14px;min-width:150px;flex:1}
 .step .s{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;color:var(--ink-3);margin-bottom:4px}
 .step .n{font-weight:600;font-size:13.5px;margin-bottom:3px}
 .step .d{font-family:var(--mono);font-size:11px;color:var(--gold)}
-.arrow{display:flex;align-items:center;padding:0 9px;color:var(--ink-3);flex:none}
-.arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:700px){
-  .seq{flex-direction:column}
-  .arrow{padding:7px 0;justify-content:center;transform:rotate(90deg)}
-}
-.gapnote{margin-top:14px;padding:11px 13px;border:1px solid rgba(239,190,61,.33);border-radius:4px;font-size:12.5px;color:var(--ink-2)}
-.gapnote b{color:var(--gold);font-weight:600}
-
 /* ============ people ============ */
-.people{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media (max-width:920px){.people{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.people{grid-template-columns:1fr}}
 .p{border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:18px 16px}
-.av{width:56px;height:56px;border-radius:50%;position:relative;overflow:hidden;display:grid;place-items:center;background:var(--surface-2);margin-bottom:14px;border:1px solid var(--line)}
-.av span{font-family:var(--display);font-variation-settings:"wght" 700;font-size:18px;letter-spacing:-.02em;color:var(--ink-3)}
-.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.av.red span{color:var(--red)}
-.av.blue span{color:var(--blue)}
 .p h3{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1rem;margin:0 0 3px;letter-spacing:-.015em;line-height:1.25}
 .p .role{font-size:12.5px;color:var(--ink-3);margin-bottom:12px}
 .p dl{margin:0;font-size:12.5px}
 .p dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
 .p dd{margin:0 0 9px;color:var(--ink-2);line-height:1.4}
 .p dd:last-child{margin-bottom:0}
-
 /* ============ links ============ */
-.links{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media (max-width:920px){.links{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.links{grid-template-columns:1fr}}
-.links a{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink-2);border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:13px 14px;font-size:13.5px}
-.links a:hover{border-color:var(--blue);color:var(--ink)}
-.links svg{flex:none;width:19px;height:19px;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 a{color:var(--blue)}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-
 footer{border-top:1px solid var(--line);margin-top:54px;padding-top:22px;font-size:12.5px;color:var(--ink-3)}
 footer p{margin:0 0 6px;max-width:72ch}
 footer code{font-family:var(--mono);color:var(--ink-2)}
-
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   .key:hover,.key.down{transform:none}
 }
 .t > p{color:var(--ink-2);overflow-wrap:anywhere}.t > p.flag{color:var(--gold)}
-nav.links{margin-bottom:36px}.mlist{font-size:max(7px,.68cqw);line-height:1.08}
-nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){nav.links{grid-template-columns:repeat(2,minmax(0,1fr))}nav.links a{padding:10px;font-size:12px}}
-
 /* ============ tabs ============ */
 [hidden]{display:none!important}
 .tabs{display:flex;gap:4px;margin:0 0 30px;border-bottom:1px solid var(--line)}
@@ -310,86 +142,21 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 .tabs button:hover{color:var(--ink-2)}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blue)}
 .tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-
 /* ============ scrimmage tab ============ */
 .scrim .shead{flex-direction:column;align-items:flex-start;gap:4px}
 .scrim h3.sub{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.15rem;letter-spacing:-.015em;margin:38px 0 0}
 .scrim .t dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
 .scrim .t dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
 .scrim .t dd{margin:0;font-weight:600}
-.scrim .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-@media (max-width:620px){.scrim .sides{grid-template-columns:1fr}}
 .scrim ul.plain,.scrim ol.plain{margin:16px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink-2);max-width:70ch}
 .scrim ul.plain b,.scrim ol.plain b{color:var(--ink);font-weight:600}
-.scrim .sched{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
-.scrim .sched div{border-top:2px solid var(--line);padding-top:8px;min-width:0}
-.scrim .sched b{display:block;font-family:var(--mono);font-size:15px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
-.scrim .sched span{font-size:13.5px;color:var(--ink-2)}
-@media (max-width:620px){.scrim .sched{grid-template-columns:1fr;gap:0}.scrim .sched div{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding:8px 0}.scrim .sched b{width:52px;flex:none}}
-.scrim .tablewrap{overflow-x:auto;margin-top:16px}
-.scrim table.runs{width:100%;border-collapse:collapse;font-size:14.5px}
-@media (max-width:520px){.scrim table.runs{font-size:13.5px}.scrim .runs th,.scrim .runs td{padding:10px 6px}}
-.scrim .runs th,.scrim .runs td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-.scrim .runs thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--ink-3)}
-.scrim .runs thead th.b{color:var(--blue)}
-.scrim .runs thead th.r{color:var(--red)}
-.scrim .runs tbody th{font-family:var(--display);font-variation-settings:"wght" 700;white-space:nowrap;color:var(--ink-2)}
-.scrim .runs td{font-weight:600}
-.scrim .runs small{display:block;font-weight:400;color:var(--ink-3);font-size:12px;margin-top:2px}
-.scrim .aligns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
-@media (max-width:900px){.scrim .aligns{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:520px){.scrim .aligns{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.scrim .aligns figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
-.scrim .aligns a{display:block;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface-2)}
-.scrim .aligns a:hover{border-color:var(--blue)}
-.scrim .aligns img{display:block;width:100%;max-width:100%;aspect-ratio:3/4;object-fit:contain}
-.scrim .aligns figcaption{font-size:12.5px;color:var(--ink-2);line-height:1.4}
-.scrim .aligns figcaption b{font-family:var(--mono);color:var(--ink);font-weight:600;margin-right:6px}
-.scrim .kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;align-items:start}
-@media (max-width:920px){.scrim .kids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.scrim .kids{grid-template-columns:1fr}}
-.scrim details.kid{border:1px solid var(--line);border-radius:5px;background:var(--surface);min-width:0}
-.scrim details.kid[open]{border-color:var(--surface-3)}
-.scrim .kid summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:1fr auto auto;gap:3px 10px;align-items:center}
-.scrim .kid summary::-webkit-details-marker{display:none}
-.scrim .kid summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:5px}
-.scrim .kid .nm{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.08rem;letter-spacing:-.01em}
-.scrim .kid .chev{font-family:var(--mono);font-size:16px;line-height:1;color:var(--ink-3);width:12px;text-align:center}
-.scrim .kid .chev::before{content:"+"}
-.scrim .kid[open] .chev::before{content:"\2212"}
-.scrim .kid .sum{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
-.scrim .kid dl{margin:0;padding:2px 16px 16px;display:flex;flex-direction:column;gap:12px}
-.scrim .kid dt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.scrim .kid dd{margin:3px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
-.scrim .kid dd.win{color:var(--green)}
-.scrim .pack{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.scrim .pack span{font-size:13.5px;padding:7px 11px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
-
 /* ============ more tabs ============ */
 .tabs{overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;white-space:nowrap}
 .tabs svg{width:13px;height:13px;margin-left:6px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:620px){.tabs button{font-size:.95rem;padding:10px 10px}}
-
 /* ============ this week ============ */
-.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
-@media (max-width:620px){.scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.scores div{border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:14px 16px;min-width:0}
-.scores b{display:block;font-family:var(--display);font-variation-settings:"wdth" 112,"wght" 800;font-size:2rem;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.scores span{font-size:12.5px;color:var(--ink-3)}
-.scores .best b{color:var(--green)}
-.scores .goal b{color:var(--gold)}
-.checks{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;max-width:80ch}
-.checks li{display:grid;grid-template-columns:14px 1fr;gap:11px;color:var(--ink-2);font-size:14.5px}
-.checks li::before{content:"";width:12px;height:12px;border:1.5px solid var(--ink-3);border-radius:2px;margin-top:5px}
-.checks .by{font-family:var(--mono);font-size:11px;color:var(--gold);white-space:nowrap}
-.checks li.ok::before,.checks li.half::before{content:"✓";display:grid;place-items:center;font-size:9px;font-weight:700;line-height:1;color:var(--bg)}
-.checks li.ok::before{background:var(--green);border-color:var(--green)}
-.checks li.half::before{content:"";background:linear-gradient(135deg,var(--gold) 50%,transparent 50%);border-color:var(--gold)}
-.checks .got{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.45}
-.checks li.ok .got{color:var(--green)}
-.checks li.half .got{color:var(--gold)}
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 @media (max-width:760px){.pairs{grid-template-columns:1fr}}
 .pairs .t ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2);font-size:13.5px}
@@ -398,80 +165,11 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 .pairs .t ul li::before{display:none}
 .pairs .when{font-family:var(--mono);font-size:11px;color:var(--gold);margin:0}
 .pairs .t > p{margin:0}
-.scrim .sched.day{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:760px){.scrim .sched.day{grid-template-columns:1fr;gap:0}.scrim .sched.day div{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding:8px 0}.scrim .sched.day b{width:52px;flex:none}}
-.scrim .qbank{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-@media (max-width:760px){.scrim .qbank{grid-template-columns:1fr}}
-.scrim .qbank ol{margin:0;padding:2px 16px 16px 36px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--ink-2)}
 .scrim .next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 @media (max-width:760px){.scrim .next{grid-template-columns:1fr}}
 .scrim .next .t p{margin:0;font-size:13.5px}
 .scrim .next .t .d{font-family:var(--mono);font-size:11px;color:var(--gold)}
-
-/* ============ scratch ============ */
-.sx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-@media (max-width:760px){.sx{grid-template-columns:1fr}}
-.sx .sxpic{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface-2)}
-.sx .sxpic:hover{border-color:var(--blue)}
-.sx .sxpic img{display:block;width:100%;height:auto}
-.sx .t > p,.sxm .t > p{margin:0;font-size:13.5px}
-.sx .t > p.learn{font-family:var(--mono);font-size:11px;color:var(--gold);line-height:1.5}
-.sx .t .more{grid-column:1/-1;margin:2px 0 0;font-size:12.5px;text-align:center;color:var(--ink-3)}
-.sx .t .more a{color:var(--blue);text-decoration:none;font-weight:600}
-.sx .t .more a:hover{text-decoration:underline}
-.sxways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-@media (max-width:760px){.sxways{grid-template-columns:1fr}}
-.sxways .t ol{font-size:13.5px}
-.sxways .t b{color:var(--ink);font-weight:600}
-.sxm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;align-items:start}
-@media (max-width:760px){.sxm{grid-template-columns:1fr}}
-.sxm .t b{color:var(--ink);font-weight:600}
-.sxm .t > p.part{display:flex;align-items:baseline;gap:8px;color:var(--ink-3);font-size:12.5px;margin-top:4px}
-.sxm .t > p.tip{font-size:12.5px;border-left:2px solid var(--gold);padding-left:9px}
-.sxm pre.blocks{margin:0;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink-2);white-space:pre;overflow-x:auto}
-.sxm .scratchblocks{overflow-x:auto;overflow-y:hidden;padding:2px 0}
-.sxm .scratchblocks svg{display:block;max-width:100%;height:auto}  /* wide scripts shrink to fit a phone */
-.sxm ul.tries{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--ink-2)}
-.sxm ul.tries li{display:list-item}
-.sxm ul.tries li::before{display:none}
-.sxm .t ol{font-size:13.5px}
-.scrim details.sxold{margin-top:38px}
-.scrim details.sxold .sxm{margin:0;padding:0 16px 16px}
-
-/* ============ score sheets ============ */
-.scrim .sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-@media (max-width:760px){.scrim .sheets{grid-template-columns:1fr}}
-.scrim .sheets figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
-.scrim .sheets a{display:block;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
-.scrim .sheets a:hover{border-color:var(--blue)}
-.scrim .sheets img{display:block;width:100%;aspect-ratio:1800/1398;object-fit:cover}
-.scrim .sheets figcaption{font-size:12.5px;color:var(--ink-2)}
-.scrim .sheets figcaption b{font-family:var(--mono);color:var(--ink);font-weight:600;margin-right:6px}
-.scrim .runs td.n,.scrim .runs th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scrim .runs td.zero{color:var(--red)}
-.scrim .runs td.full{color:var(--green)}
-.scrim .runs tfoot td,.scrim .runs tfoot th{border-bottom:0;font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.05rem;color:var(--ink)}
-
-/* ============ students ============ */
-.roster-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.roster-nav a{font-size:13px;text-decoration:none;color:var(--ink-2);border:1px solid var(--line);border-radius:4px;padding:6px 10px;background:var(--surface)}
-.roster-nav a:hover{border-color:var(--blue);color:var(--ink)}
-.studs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
-@media (max-width:760px){.studs{grid-template-columns:1fr}}
-.stud{scroll-margin-top:16px;padding:18px;gap:14px}
-.stud .top{display:flex;gap:14px;align-items:center}
-.stud .av{margin:0;flex:none}
-.stud .role{font-size:12.5px;color:var(--ink-3);margin:3px 0 0}
-.scrim .stud dl{margin:0;display:flex;flex-direction:column;gap:12px}
-.scrim .stud dt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:0}
-.scrim .stud dd{margin:3px 0 0;font-size:14px;font-weight:400;color:var(--ink-2);line-height:1.5}
-.scrim .stud dd b{color:var(--ink);font-weight:600}
-.scrim .stud dd.focus{color:var(--ink);border-left:2px solid var(--gold);padding-left:10px}
-
 /* ============ quizzes ============ */
-.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-top:38px}
-.qhead h3{font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.15rem;letter-spacing:-.015em;margin:0}
-.qscore{font-family:var(--mono);font-size:13px;color:var(--gold)}
 .btn{font:inherit;font-size:13.5px;font-weight:600;border-radius:4px;padding:9px 14px;cursor:pointer;color:var(--bg);background:var(--blue);border:1px solid var(--blue)}
 .btn:hover{background:#7DB1F8}
 .btn.ghost{color:var(--blue);background:none;border-color:rgba(91,155,245,.55);padding:6px 10px;font-size:12.5px}
@@ -481,70 +179,18 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 .q .n{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
 .q .ask{margin:0 0 12px;font-weight:600;color:var(--ink);font-size:15px}
 .q .opts{display:grid;gap:8px}
-.q .opt{text-align:left;font:inherit;font-size:14px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:10px 12px;cursor:pointer}
-.q .opt:hover:not(:disabled){border-color:var(--blue);color:var(--ink)}
-.q .opt:disabled{cursor:default}
-.q .opt.right{border-color:var(--green);color:var(--ink);background:rgba(84,204,166,.12)}
-.q .opt.wrong{border-color:var(--red);background:rgba(238,127,104,.1)}
 .q .why{margin:12px 0 0;font-size:13.5px;color:var(--ink-2)}
 .q .why b{font-weight:600}
 .q .why .yes{color:var(--green)}
-.q .why .no{color:var(--red)}
-.six form{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;max-width:820px}
-.six input{flex:1 1 240px;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
-.six input:focus{outline:2px solid var(--blue);outline-offset:1px}
-.six .got{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.six .got span{font-size:13.5px;padding:7px 11px;border:1px dashed var(--ink-3);border-radius:4px;color:var(--ink-3)}
-.six .got span.on{border:1px solid var(--green);color:var(--ink);background:rgba(84,204,166,.12)}
-
 /* ============ presentations ============ */
-.marks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;color:var(--ink-3)}
-.marks span{display:inline-flex;align-items:center;gap:7px}
-.mk{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;font-family:var(--mono);font-size:13px;font-weight:600;line-height:1}
-.mk.y{background:rgba(84,204,166,.15);color:var(--green)}
-.mk.h{background:rgba(239,190,61,.15);color:var(--gold)}
-.mk.n{background:rgba(238,127,104,.15);color:var(--red)}
-.mk.x{background:var(--surface-2);color:var(--ink-3)}
-.ivs{display:flex;flex-direction:column;gap:12px;margin-top:18px;max-width:880px}
 .scrim .iv{scroll-margin-top:16px}
-.scrim .iv summary .tags{display:flex;gap:5px}
-.iv .verdict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:2px 16px 0}
-@media (max-width:620px){.iv .verdict{grid-template-columns:1fr}}
-.iv .verdict p{margin:0;font-size:13.5px;color:var(--ink-2);border-left:2px solid var(--green);padding-left:10px}
-.iv .verdict p.fix{border-left-color:var(--gold)}
-.iv .verdict b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--ink-3);margin-bottom:2px}
 .iv ol{list-style:none;margin:14px 0 0;padding:0 16px 4px}
 .iv ol li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
 .iv .ask{margin:1px 0 0;font-weight:600;color:var(--ink);font-size:14px}
-.iv .heard{margin:4px 0 0;font-size:13px;color:var(--ink-3)}
 .iv .try{margin:6px 0 0;font-size:13.5px;color:var(--ink-2)}
-.iv .heard b,.iv .try b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--ink-3);margin-right:6px}
+.iv .try b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--ink-3);margin-right:6px}
 .iv .try q{color:var(--ink)}
-.iv .fill{color:var(--gold);border-bottom:1px dashed var(--gold)}
-.ivday{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--ink-3);margin:22px 0 0}
-.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-@media (max-width:760px){.ex{grid-template-columns:1fr}}
-.scrim .ex .t p{margin:0;font-size:13.5px}
-.scrim .ex .t .d{font-family:var(--mono);font-size:11px;color:var(--gold)}
-.ex .was{color:var(--ink-3)}
-.ex .was b,.ex .beat b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--ink-3);margin-bottom:2px}
-.ex .beat{border-left:2px solid var(--blue);padding-left:10px;font-size:13.5px;color:var(--ink)}
-.ex .beat b{color:var(--blue)}
-.ex .fill{color:var(--gold);border-bottom:1px dashed var(--gold)}
 .next .t p b{color:var(--ink);font-weight:600}
-.gb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-@media (max-width:760px){.gb{grid-template-columns:1fr}}
-.gb .good{border-top:2px solid var(--green)}
-.gb .fix{border-top:2px solid var(--gold)}
-.scrim .gb ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
-.scrim .gb li{display:block;font-size:13.5px;color:var(--ink-2);line-height:1.5}
-.scrim .gb li::before{display:none}
-.gb li b{color:var(--ink);font-weight:600}
-.ivnote{max-width:880px;margin-top:18px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:5px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.ivnote h4{margin:0;font-size:14.5px;color:var(--ink)}
-.ivnote p{margin:0;font-size:13.5px;color:var(--ink-2)}
-.ivnote q{color:var(--ink)}
-
 /* ============ coaches ============ */
 .lock{max-width:420px;border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:10px;margin-top:18px}
 .lock label{font-size:13px;color:var(--ink-2)}
@@ -553,9 +199,6 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 .lock .rem{display:flex;gap:8px;align-items:center}
 .lock .err{color:var(--red);margin:0;font-size:13px}
 .coach-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.scrim .kid .said{padding:2px 16px 16px;display:flex;flex-direction:column;gap:10px;max-width:75ch}
-.scrim .kid .said p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
-
 /* ============ easy-read layout (6 Nov rewrite): big type, short lines, one idea per row ============ */
 .ez{font-size:16px}
 .ez .note{font-size:15px;color:var(--ink-2)}
@@ -577,44 +220,7 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 .ez-time .what + .more{display:inline}
 .ez-time .more + .more{display:block}
 .ez .say{display:block;margin-top:8px;padding:8px 12px;border-left:3px solid var(--blue);background:rgba(91,155,245,.09);font-style:italic;color:var(--ink);border-radius:0 4px 4px 0}
-.ez-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-@media (max-width:900px){.ez-groups{grid-template-columns:1fr}}
-.ez-g{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:16px 18px;min-width:0}
-.ez-g h4{margin:8px 0 10px;font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.2rem;letter-spacing:-.01em}
-.ez-g ol,.ez-g ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.5;color:var(--ink)}
-.ez-g li{margin:5px 0}
-.ez-g .goal{margin:12px 0 0;font-size:14.5px;color:var(--green);line-height:1.45}
-.ez-g a{color:var(--blue)}
-.ez-two{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1000px}
-@media (max-width:760px){.ez-two{grid-template-columns:1fr;gap:0}}
-.ez-list{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
-.ez-list li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45;color:var(--ink-2)}
-.ez-list li b{color:var(--ink)}
-.ez .qbank{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;max-width:1000px}
-@media (max-width:760px){.ez .qbank{grid-template-columns:1fr}}
-.ez .qbank ol{margin:0;padding:4px 16px 16px 36px;font-size:15px;line-height:1.5;color:var(--ink-2)}
-.ez .qbank li{margin:4px 0}
 .ez .next .t p{font-size:15px}
-/* students: one card each, three short lines */
-.ez-studs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-@media (max-width:760px){.ez-studs{grid-template-columns:1fr}}
-.ez-stud{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.ez-stud .top{display:flex;gap:12px;align-items:center}
-.ez-stud h3{margin:0;font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.15rem}
-.ez-stud .role{margin:2px 0 0;font-size:13.5px;color:var(--ink-3)}
-.ez-stud dl{margin:0;display:grid;grid-template-columns:92px 1fr;gap:8px 12px;font-size:15.5px;line-height:1.45}
-.ez-stud dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
-.ez-stud dd{margin:0;color:var(--ink)}
-.ez-stud dl > div{display:contents}
-.ez-stud .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
-.ez-stud .acts a{font-size:13.5px;font-weight:600;text-decoration:none;border-radius:4px;padding:8px 12px;color:var(--blue);border:1px solid rgba(91,155,245,.55)}
-.ez-stud .acts a.open{color:var(--bg);background:var(--blue);border-color:var(--blue)}
-/* presentations: three steps in a row */
-.ez-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;max-width:1000px}
-@media (max-width:760px){.ez-steps{grid-template-columns:1fr}}
-.ez-steps div{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:14px 16px}
-.ez-steps b{display:block;font-family:var(--display);font-variation-settings:"wght" 700;font-size:1.15rem;margin-bottom:4px}
-.ez-steps span{font-size:15px;color:var(--ink-2);line-height:1.45}
 /* scratch: the game, big */
 .ez-game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:16px;align-items:start}
 @media (max-width:860px){.ez-game{grid-template-columns:1fr}}
@@ -629,11 +235,6 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 .ez-who select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
 .ez-who .sent{font-size:14px;color:var(--green)}
 .quizlock{opacity:.35;pointer-events:none;filter:grayscale(.6)}
-.ez-code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-@media (max-width:760px){.ez-code{grid-template-columns:1fr}}
-.ez-code pre.blocks{margin:0;font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre;overflow-x:auto;color:var(--ink-2)}
-.ez-code .scratchblocks{overflow-x:auto;overflow-y:hidden}
-.ez-code .scratchblocks svg{display:block;max-width:100%;height:auto}
 .ez a{color:var(--blue)}
 .ez a.btn,.ez a.btn:visited{color:var(--bg)}
 .ez a.btn.ghost,.ez a.btn.ghost:visited{color:var(--blue)}
@@ -687,150 +288,16 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 </div>
 
 <div class="tabs" role="tablist" aria-label="Views">
-  <button type="button" role="tab" id="tab-week" aria-controls="week" aria-selected="true">This week</button>
-  <button type="button" role="tab" id="tab-feedback" aria-controls="feedback" aria-selected="false">Feedback</button>
-  <button type="button" role="tab" id="tab-students" aria-controls="students" aria-selected="false">Students</button>
-  <button type="button" role="tab" id="tab-presentations" aria-controls="presentations" aria-selected="false">Presentations</button>
-  <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false">Quizzes</button>
+  <button type="button" role="tab" id="tab-feedback" aria-controls="feedback" aria-selected="true">Feedback</button>
   <button type="button" role="tab" id="tab-scratch" aria-controls="scratch" aria-selected="false">Scratch</button>
-  <button type="button" role="tab" id="tab-scrimmage" aria-controls="scrimmage" aria-selected="false">Scrimmage</button>
-  <button type="button" role="tab" id="tab-season" aria-controls="season" aria-selected="false">Season hub</button>
   <button type="button" role="tab" id="tab-coaches" aria-controls="coaches" aria-selected="false">Coaches<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
-</div>
-
-<!-- ===================== THIS WEEK ===================== -->
-<!-- LESSON PLAN: the current Friday lives here. Replace it each week; older plans stay in Git history.
-     Written so a substitute who has never seen the class can run it from this page alone. -->
-<div id="week" class="scrim" role="tabpanel" aria-labelledby="tab-week">
-<section class="ez">
-  <div class="shead"><span>FRI 20 NOV · 9:00 TO 11:00</span><h2>Practise the qualifier: four rounds, then judging.</h2></div>
-
-  <div class="ez-box blue">
-    <p><b>Two things today, both exactly like the qualifier:</b></p>
-    <ol>
-      <li><b>The four rounds.</b> Everyone, in the qualifier order.</li>
-      <li><b>Mock judging.</b> A real 30-minute session, timed, with the robot, the laptop and both trifolds.</li>
-    </ol>
-    <p class="ez-acts"><a class="btn" href="print/2026-11-20-tracking.pdf" target="_blank" rel="noopener">Print the tracking sheet</a></p>
-  </div>
-
-  <h3 class="sub">The plan</h3>
-  <ol class="ez-time">
-    <li><b class="at">8:45</b><div><span class="what">Get things out.</span>
-      <span class="more">Robots and attachments: the wooden cabinet across from the robotics room, bottom shelf. Laptops: Ms. Walli's room or the computer lab. Both trifolds. Pick a room or a quiet corner for judging.</span></div></li>
-    <li><b class="at">9:00</b><div><span class="what">Everyone in a circle.</span>
-      <span class="more">Take attendance.</span>
-      <span class="say">“Two things today, both exactly like the qualifier: our four rounds in order, then a real 30-minute judging session.”</span></div></li>
-    <li><b class="at">9:05</b><div><span class="what">The four rounds. Everyone.</span>
-      <span class="more">Rounds 1 to 4, in the order below. Everyone not at the table watches from behind the line.</span></div></li>
-    <li><b class="at">9:45</b><div><span class="what">Get ready for judging.</span>
-      <span class="more">The robot and its attachments, a laptop with our code open, and both trifolds.</span></div></li>
-    <li><b class="at">9:50</b><div><span class="what">Line up at the judging room.</span>
-      <span class="more">Ten minutes early, like the qualifier asks.</span></div></li>
-    <li><b class="at">10:00</b><div><span class="what">Mock judging, 30 minutes.</span>
-      <span class="more">You're the judge, and the timer. When a part's time is up, move on. The questions to ask are on page 2 of the tracking sheet.</span></div></li>
-    <li><b class="at">10:30</b><div><span class="what">Fix one thing.</span>
-      <span class="more">Split up: see the third job below.</span></div></li>
-    <li><b class="at">10:50</b><div><span class="what">Clean up.</span>
-      <span class="more">Robots and attachments back on the bottom shelf. Laptops back. Trifolds somewhere safe.</span></div></li>
-    <li><b class="at">11:00</b><div><span class="what">Done.</span>
-      <span class="more">The Scratch class comes next (see the bottom of this page).</span></div></li>
-  </ol>
-
-  <h3 class="sub">The three jobs</h3>
-  <div class="ez-groups">
-    <div class="ez-g">
-      <span class="tag t-red">9:05 · Everyone</span>
-      <h4>The four rounds</h4>
-      <ol>
-        <li><b>Round 1.</b> Blue: Elias and Husayn. Red: Ali and Ammar.</li>
-        <li><b>Round 2.</b> Blue: Haider and Mahdi. Red: Abbas and Mohamed.</li>
-        <li><b>Rounds 3 and 4.</b> Blue: Haider and Elias, with Mohamed as backup. Red: Abbas and Ali.</li>
-        <li>Each round is a real match: 2:30 on a phone timer. Blue starts, Red finishes. Write the score and tokens left on the sheet.</li>
-      </ol>
-      <p class="goal">Done by 9:45: all four rounds run, every score written down.</p>
-    </div>
-    <div class="ez-g">
-      <span class="tag t-gold">10:00 · Everyone</span>
-      <h4>Mock judging</h4>
-      <ol>
-        <li><b>Welcome, 2 minutes.</b> Mahdi opens with “Salaam Alaykum.” Then all eight: name, role, one Core Value.</li>
-        <li><b>Innovation Project, 5 + 5.</b> Mahdi and Ammar present, then your questions.</li>
-        <li><b>Robot Design, 5 + 5.</b> Mohamed and Husayn present, with the robot and the code on the laptop, then your questions. Code questions: Ali. Runs: Abbas or Haider.</li>
-        <li><b>Feedback, up to 8.</b> Elias writes down everything you say.</li>
-      </ol>
-      <p class="goal">Done by 10:30: every part inside its time, and all eight speak.</p>
-    </div>
-    <div class="ez-g">
-      <span class="tag t-green">10:30 · Fix one thing</span>
-      <h4>From your feedback</h4>
-      <ol>
-        <li><b>Technicians:</b> Rounds 3 and 4 again. Those pairs run twice at the qualifier.</li>
-        <li><b>Presenters:</b> the answer that went worst. Say it again until it comes out clean, without reading.</li>
-        <li>Everyone else: watch the rounds and keep the score.</li>
-      </ol>
-      <p class="goal">Done by 10:50: two more scores written down, and every presenter has said their fixed answer once.</p>
-    </div>
-  </div>
-
-</section>
-
-<section id="boards" class="boards-now">
-  <div class="shead"><span>BOTH BOARDS · BRING THEM TO MOCK JUDGING</span><h2>The two trifolds</h2></div>
-  <p class="note">The designs for both boards. Each board is 48 × 36 in, drawn to scale: the shaded lines are the two folds, and every box sits where it goes on the real board. Put a laptop next to the board with this open while you glue. Hover over a box for its full text.</p>
-  <p class="note">A tick means the words were already written on 9 October. A name tag is who wrote it. A plain box needed filling in on 13 November: if one is still empty, put a sticky note on it saying what goes there.</p>
-  <div class="blegend">
-    <span><i class="tick">✓</i>Recorded words or assets in the draft</span>
-    <span><i class="pill recorded">Name</i>Contributor in the 9 Oct evidence snapshot</span>
-    <span><i class="sw"></i>Placeholder, filled in later</span>
-  </div>
-
-  <div class="board">
-    <div class="bhead"><h3>Robot Design</h3><em>Latest assembly: Husayn · content: Mohamed · editable link unverified</em></div>
-    <div class="bscroll"><div class="bd" role="img" aria-label="Robot Design board, drawn to scale"><div class="bfold" style="left:25.000%"></div><div class="bfold" style="left:75.000%"></div><div class="bbar" style="left:1.562%;top:2.083%;width:21.875%;height:3.889%">1 · IDENTIFY</div><div class="bx box done" style="left:1.562%;top:7.083%;width:21.875%;height:4.444%" title="Headline"><div class="bh"><b class="hl">Seven missions planned; reliability testing continues.</b><span class="tick" aria-label="done">✓</span></div></div><div class="bx box" style="left:1.562%;top:12.361%;width:21.875%;height:15.000%" title="Our missions · Mohamed, 9 Oct evidence"><div class="bh"><b>Our missions</b><span class="pill recorded">Mohamed</span></div><p class="real"><span class="mlist"><span><i>1</i>M11 Window to the Past<em>20</em></span><span><i>2</i>M6 Leafcutter Frenzy<em>40</em></span><span><i>3</i>M12 Forest Elder<em>30</em></span><span><i>4</i>M1 Drone Survey<em>30</em></span><span><i>5</i>M3 Flip the Rock<em>30</em></span><span><i>6</i>M8 Tangled<em>30</em></span><span><i>7</i>M5 Reaching Roots<em>20</em></span><span><i>·</i>M10 Fragile Microhabitats<em>20</em></span></span></p></div><div class="bx accent done" style="left:1.562%;top:28.194%;width:21.875%;height:3.333%" title="Plan ceiling: 290, not verified"><div class="bh"><b>Plan ceiling: 290, not verified</b><span class="tick" aria-label="done">✓</span></div></div><div class="bx box" style="left:1.562%;top:32.361%;width:10.625%;height:6.667%" title="Why this order · 2–3 sentences · Abbas, 9 Oct evidence"><div class="bh"><b>Why this order</b><span class="pill recorded">Abbas</span></div><p>2–3 sentences</p></div><div class="bx box" style="left:12.813%;top:32.361%;width:10.625%;height:6.667%" title="Missions we skipped · And why, 2–3 rows · Abbas, 9 Oct evidence"><div class="bh"><b>Missions we skipped</b><span class="pill recorded">Abbas</span></div><p>And why, 2–3 rows</p></div><div class="bx photo" style="left:1.562%;top:39.861%;width:12.500%;height:8.056%" title="Mat photo, route drawn on · Missions numbered in run order"><div class="bh"><b>Mat photo, route drawn on</b></div><p>Missions numbered in run order</p></div><div class="bx box done" style="left:14.688%;top:39.861%;width:8.750%;height:8.056%" title="Resources we used"><div class="bh"><b>Resources we used</b><span class="tick" aria-label="done">✓</span></div><p class="real">Mission video<br>FLL coaches group<br>AI, then rewritten</p></div><div class="bbar" style="left:1.562%;top:50.000%;width:21.875%;height:3.889%">2 · DESIGN</div><div class="bx box" style="left:1.562%;top:55.000%;width:21.875%;height:20.000%" title="Who built, coded and tested what · All eight names: Abbas, Ali, Mohamed, Husayn, Haider, Elias, Mahdi, Ammar. No empty cells, it&#x27;s a Core Values row · Mohamed, 9 Oct evidence"><div class="bh"><b>Who built, coded and tested what</b><span class="pill recorded">Mohamed</span></div><p>All eight names: Abbas, Ali, Mohamed, Husayn, Haider, Elias, Mahdi, Ammar. No empty cells, it&#x27;s a Core Values row</p></div><div class="bx box" style="left:1.562%;top:75.833%;width:21.875%;height:5.556%" title="How we make decisions · What we do when we disagree, 1–2 sentences"><div class="bh"><b>How we make decisions</b></div><p>What we do when we disagree, 1–2 sentences</p></div><div class="bx photo narrow" style="left:1.562%;top:82.222%;width:6.875%;height:12.500%" title="Photo 1 · Team working · Elias, 9 Oct evidence"><div class="bh"><b>Photo 1</b><span class="pill recorded">Elias</span></div><p>Team working</p></div><div class="bx box done" style="left:1.562%;top:95.000%;width:6.875%;height:2.917%" title="Caption · Hasham + Abbas trying to align something · Elias"><div class="bh"><b class="hl one cap">Ali + Abbas</b></div></div><div class="bx photo narrow" style="left:9.062%;top:82.222%;width:6.875%;height:12.500%" title="Photo 2 · Team working · Elias, 9 Oct evidence"><div class="bh"><b>Photo 2</b><span class="pill recorded">Elias</span></div><p>Team working</p></div><div class="bx box done" style="left:9.062%;top:95.000%;width:6.875%;height:2.917%" title="Caption · Haidar tryna code something · Elias"><div class="bh"><b class="hl one cap">Haider</b></div></div><div class="bx photo narrow" style="left:16.562%;top:82.222%;width:6.875%;height:12.500%" title="Photo 3 · Team working · Elias, 9 Oct evidence"><div class="bh"><b>Photo 3</b><span class="pill recorded">Elias</span></div><p>Team working</p></div><div class="bx box done" style="left:16.562%;top:95.000%;width:6.875%;height:2.917%" title="Caption · Mahdi and Ammar doing something for the trifold · Elias"><div class="bh"><b class="hl one cap">Mahdi, Ammar</b></div></div><div class="bkey" style="left:32.708%;top:2.778%;width:8.333%;height:7.222%">Ctrl</div><div class="bkey" style="left:43.958%;top:2.778%;width:7.083%;height:7.222%">Alt</div><div class="bkey blue" style="left:53.958%;top:2.778%;width:13.333%;height:7.222%">Defeat</div><div class="bplus" style="left:42.500%;top:6.389%" aria-hidden="true">+</div><div class="bplus" style="left:52.500%;top:6.389%" aria-hidden="true">+</div><div class="btitle" style="left:26.562%;top:10.417%;width:46.875%;height:5.833%">ROBOT DESIGN</div><div class="binfo" style="left:26.562%;top:16.528%;width:46.875%;height:2.222%">WISE Academy · Orlando, Florida · FIRST LEGO League Challenge · BIOGLOW 2026–27</div><div class="bbar" style="left:26.562%;top:21.528%;width:46.875%;height:3.889%">3 · CREATE</div><div class="bx photo" style="left:26.562%;top:26.528%;width:22.500%;height:25.000%" title="HERO PHOTO: the robot · The single best shot on the board"><div class="bh"><b>HERO PHOTO: the robot</b></div><p>The single best shot on the board</p></div><div class="bx box" style="left:26.562%;top:52.361%;width:22.500%;height:9.722%" title="Robot name + three things that make it good · 1. 2. 3."><div class="bh"><b>Robot name + three things that make it good</b></div><p>1. 2. 3.</p></div><div class="bx photo narrow" style="left:49.896%;top:26.528%;width:6.875%;height:8.333%" title="Detached · Mohamed, 9 Oct evidence"><div class="bh"><b>Detached</b><span class="pill recorded">Mohamed</span></div></div><div class="bx photo narrow" style="left:57.188%;top:26.528%;width:6.875%;height:8.333%" title="Mounted · Mohamed, 9 Oct evidence"><div class="bh"><b>Mounted</b><span class="pill recorded">Mohamed</span></div></div><div class="bx box narrow" style="left:64.479%;top:26.528%;width:8.958%;height:8.333%" title="Attachment 1 · Missions · what it does · why that shape · Mohamed, 9 Oct evidence"><div class="bh"><b>Attachment 1</b><span class="pill recorded">Mohamed</span></div><p>Missions · what it does · why that shape</p></div><div class="bx photo narrow" style="left:49.896%;top:35.139%;width:6.875%;height:8.333%" title="Detached · Mohamed, 9 Oct evidence"><div class="bh"><b>Detached</b><span class="pill recorded">Mohamed</span></div></div><div class="bx photo narrow" style="left:57.188%;top:35.139%;width:6.875%;height:8.333%" title="Mounted · Mohamed, 9 Oct evidence"><div class="bh"><b>Mounted</b><span class="pill recorded">Mohamed</span></div></div><div class="bx box narrow" style="left:64.479%;top:35.139%;width:8.958%;height:8.333%" title="Attachment 2 · Missions · what it does · why that shape · Mohamed, 9 Oct evidence"><div class="bh"><b>Attachment 2</b><span class="pill recorded">Mohamed</span></div><p>Missions · what it does · why that shape</p></div><div class="bx photo narrow" style="left:49.896%;top:43.750%;width:6.875%;height:8.333%" title="Detached · Mohamed, 9 Oct evidence"><div class="bh"><b>Detached</b><span class="pill recorded">Mohamed</span></div></div><div class="bx photo narrow" style="left:57.188%;top:43.750%;width:6.875%;height:8.333%" title="Mounted · Mohamed, 9 Oct evidence"><div class="bh"><b>Mounted</b><span class="pill recorded">Mohamed</span></div></div><div class="bx box narrow" style="left:64.479%;top:43.750%;width:8.958%;height:8.333%" title="Attachment 3 · Missions · what it does · why that shape · Mohamed, 9 Oct evidence"><div class="bh"><b>Attachment 3</b><span class="pill recorded">Mohamed</span></div><p>Missions · what it does · why that shape</p></div><div class="bx photo narrow" style="left:49.896%;top:52.361%;width:6.875%;height:8.333%" title="Detached · Mohamed, 9 Oct evidence"><div class="bh"><b>Detached</b><span class="pill recorded">Mohamed</span></div></div><div class="bx photo narrow" style="left:57.188%;top:52.361%;width:6.875%;height:8.333%" title="Mounted · Mohamed, 9 Oct evidence"><div class="bh"><b>Mounted</b><span class="pill recorded">Mohamed</span></div></div><div class="bx box narrow" style="left:64.479%;top:52.361%;width:8.958%;height:8.333%" title="Attachment 4 · Missions · what it does · why that shape · Mohamed, 9 Oct evidence"><div class="bh"><b>Attachment 4</b><span class="pill recorded">Mohamed</span></div><p>Missions · what it does · why that shape</p></div><div class="bx photo done" style="left:26.562%;top:63.194%;width:23.021%;height:19.444%" title="Code screenshot 1 · Flip the Rock · uploaded by Ali, arrow still to add"><div class="bh"><b>Code screenshot 1</b><span class="tick" aria-label="done">✓</span></div><p class="real">Flip the Rock · in Ali's Uploads. Arrow still to add</p></div><div class="bx photo done" style="left:50.417%;top:63.194%;width:23.021%;height:19.444%" title="Code screenshot 2 · Reaching Roots · uploaded by Ali, arrow still to add"><div class="bh"><b>Code screenshot 2</b><span class="tick" aria-label="done">✓</span></div><p class="real">Reaching Roots · in Ali's Uploads. Arrow still to add</p></div><div class="bx box done" style="left:26.562%;top:82.917%;width:23.021%;height:2.778%" title="Flip the rock is where you have to flip the rock. Then flip it again to get extra points · Ali"><div class="bh"><b class="hl one">Flip the rock is where you have to flip the rock. Then flip it again to get extra points</b><span class="tick" aria-label="done">✓</span></div></div><div class="bx box done" style="left:50.417%;top:82.917%;width:23.021%;height:2.778%" title="Reaching roots is where you have to flip the roots to its max but you cannot make a mistake · Ali"><div class="bh"><b class="hl one">Reaching roots is where you have to flip the roots to its max but you cannot make a mistake</b><span class="tick" aria-label="done">✓</span></div></div><div class="bx box" style="left:26.562%;top:86.806%;width:23.021%;height:11.111%" title="Sensors · Which sensor, which mission, why that one · Ali, 9 Oct evidence"><div class="bh"><b>Sensors</b><span class="pill recorded">Ali</span></div><p>Which sensor, which mission, why that one</p></div><div class="bx accent done" style="left:50.417%;top:86.806%;width:23.021%;height:11.111%" title="The one clever thing · Two missions in one · Ali"><div class="bh"><b>The one clever thing</b><span class="tick" aria-label="done">✓</span></div><p class="real">Two missions in one</p></div><div class="bbar" style="left:76.562%;top:2.083%;width:21.875%;height:3.889%">4 · ITERATE</div><div class="bx accent" style="left:76.562%;top:7.083%;width:10.625%;height:7.778%" title="## test runs · 7 in today's logs, Ali 4 and Elias 3. Elias wrote 3 successful and 1 in progress, which leaves out Ali's · Elias, 9 Oct evidence"><div class="bh"><b>## test runs</b><span class="pill recorded">Elias</span></div><p>7 attempts recorded 9 Oct: Ali 4, Elias 3</p></div><div class="bx accent" style="left:87.812%;top:7.083%;width:10.625%;height:7.778%" title="## code versions · Big number"><div class="bh"><b>## code versions</b></div><p>Big number</p></div><div class="bsub" style="left:76.562%;top:15.417%;width:21.875%;height:1.667%">One mission, three versions</div><div class="bx photo narrow" style="left:76.562%;top:17.222%;width:6.667%;height:12.639%" title="v1 · Screenshot · Haider, 9 Oct evidence"><div class="bh"><b>v1</b><span class="pill recorded">Haider</span></div><p>Screenshot</p></div><div class="bx box" style="left:76.562%;top:30.139%;width:6.667%;height:4.444%" title="What changed"><div class="bh"><b>What changed</b></div></div><div class="bx photo narrow" style="left:84.167%;top:17.222%;width:6.667%;height:12.639%" title="v2 · Screenshot · Haider, 9 Oct evidence"><div class="bh"><b>v2</b><span class="pill recorded">Haider</span></div><p>Screenshot</p></div><div class="bx box done" style="left:84.167%;top:30.139%;width:6.667%;height:4.444%" title="What changed"><div class="bh"><b class="hl">Slower turn</b><span class="tick" aria-label="done">✓</span></div></div><div class="bx photo narrow" style="left:91.771%;top:17.222%;width:6.667%;height:12.639%" title="v3 · Screenshot · Haider, 9 Oct evidence"><div class="bh"><b>v3</b><span class="pill recorded">Haider</span></div><p>Screenshot</p></div><div class="bx box" style="left:91.771%;top:30.139%;width:6.667%;height:4.444%" title="What changed"><div class="bh"><b>What changed</b></div></div><div class="barrow" style="left:83.698%;top:23.472%" aria-hidden="true">→</div><div class="barrow" style="left:91.302%;top:23.472%" aria-hidden="true">→</div><div class="bx accent" style="left:76.562%;top:35.417%;width:21.875%;height:2.778%" title="Works ## out of 10 now · Haider, 9 Oct evidence"><div class="bh"><b>Works ## out of 10 now</b><span class="pill recorded">Haider</span></div></div><div class="bx box done" style="left:76.562%;top:39.306%;width:9.583%;height:5.139%" title="What failed #1"><div class="bh"><b>What failed #1</b><span class="tick" aria-label="done">✓</span></div><p class="real">M12 overshot ~3 cm</p></div><div class="bx box done" style="left:87.812%;top:39.306%;width:10.625%;height:5.139%" title="We changed"><div class="bh"><b>We changed</b><span class="tick" aria-label="done">✓</span></div><p class="real">40 → 37 cm · not yet</p></div><div class="barrow" style="left:86.979%;top:41.875%" aria-hidden="true">→</div><div class="bx box done" style="left:76.562%;top:45.000%;width:9.583%;height:5.139%" title="What failed #2 · M8 went too much to the right · from Ali's run log"><div class="bh"><b>What failed #2</b><span class="tick" aria-label="done">✓</span></div><p class="real">M8 went too far right</p></div><div class="bx box done" style="left:87.812%;top:45.000%;width:10.625%;height:5.139%" title="We changed · slightly to the left, then even more · worked on the second change · from Ali's run log"><div class="bh"><b>We changed</b><span class="tick" aria-label="done">✓</span></div><p class="real">Slightly left, then more · yes</p></div><div class="barrow" style="left:86.979%;top:47.569%" aria-hidden="true">→</div><div class="bx box done" style="left:76.562%;top:50.694%;width:9.583%;height:5.139%" title="What failed #3 · M6 all leaves came out on the first few tries · from Elias's run log"><div class="bh"><b>What failed #3</b><span class="tick" aria-label="done">✓</span></div><p class="real">M6 leaves all came out</p></div><div class="bx box done" style="left:87.812%;top:50.694%;width:10.625%;height:5.139%" title="We changed · the speed slightly · worked · from Elias's run log"><div class="bh"><b>We changed</b><span class="tick" aria-label="done">✓</span></div><p class="real">Changed the speed slightly · yes</p></div><div class="barrow" style="left:86.979%;top:53.264%" aria-hidden="true">→</div><div class="bx box" style="left:76.562%;top:56.806%;width:21.875%;height:7.083%" title="A quote from the team · “…” with the person&#x27;s name · Mohamed, 9 Oct evidence"><div class="bh"><b>A quote from the team</b><span class="pill recorded">Mohamed</span></div><p>“…” with the person&#x27;s name</p></div><div class="bbar" style="left:76.562%;top:65.972%;width:21.875%;height:3.889%">5 · COMMUNICATE</div><div class="bx box" style="left:76.562%;top:70.972%;width:21.875%;height:11.667%" title="Three things we learned · Specific, not “teamwork” · Mohamed, 9 Oct evidence"><div class="bh"><b>Three things we learned</b><span class="pill recorded">Mohamed</span></div><p>Specific, not “teamwork”</p></div><div class="bx box" style="left:76.562%;top:83.472%;width:21.875%;height:6.111%" title="What we would do differently / next"><div class="bh"><b>What we would do differently / next</b></div></div><div class="bx accent" style="left:76.562%;top:90.417%;width:21.875%;height:7.500%" title="Closing line · The last sentence we say to the judges · Mohamed, 9 Oct evidence"><div class="bh"><b>Closing line</b><span class="pill recorded">Mohamed</span></div><p>The last sentence we say to the judges</p></div></div></div>
-    <p class="bnote narrow">Scroll the board sideways to see all of it.</p>
-  </div>
-
-  <div class="board">
-    <div class="bhead"><h3>Innovation Project</h3><em>Latest assembly: Ammar · content: Mahdi · deforestation</em></div>
-    <div class="bscroll"><div class="bd" role="img" aria-label="Innovation Project board, drawn to scale"><div class="bfold" style="left:25.000%"></div><div class="bfold" style="left:75.000%"></div><div class="bbar" style="left:1.562%;top:2.083%;width:21.875%;height:3.889%">1 · IDENTIFY</div><div class="bx accent done" style="left:1.562%;top:7.083%;width:21.875%;height:7.778%" title="PROBLEM STATEMENT · We are working together to find an innovative solution to help protect forests and the animals that depend on them · Mahdi"><div class="bh"><b>PROBLEM STATEMENT</b><span class="tick" aria-label="done">✓</span></div><p class="real">We are working together to find an innovative solution to help protect forests and the animals that depend on them.</p></div><div class="bx photo done" style="left:1.562%;top:15.694%;width:10.625%;height:13.889%" title="Photo of the problem"><div class="bh"><b>Photo of the problem</b><span class="tick" aria-label="done">✓</span></div><p class="real">Taken in class, 25 Sep</p></div><div class="bx box done" style="left:12.813%;top:15.694%;width:10.625%;height:13.889%" title="Why it matters · Habitat destruction: animals lose their homes and food when trees are cut down. Soil erosion: without tree roots, rain washes the soil away. Disrupted food chains: when species lose their food, others struggle. Loss of pollinators: forests find it harder to grow back. Six points in all, to trim to 2–3 lines · Mahdi"><div class="bh"><b>Why it matters</b><span class="tick" aria-label="done">✓</span></div><p class="real">Habitat destruction<br>Soil erosion<br>Disrupted food chains<br>Loss of pollinators</p></div><div class="bx box narrow done" style="left:1.562%;top:30.417%;width:6.875%;height:8.056%" title="Source 1 · National Geographic Education, Deforestation · what it told us still to add · Mahdi"><div class="bh"><b>Source 1</b><span class="tick" aria-label="done">✓</span></div><p class="real">National Geographic · Deforestation</p></div><div class="bx box narrow done" style="left:9.062%;top:30.417%;width:6.875%;height:8.056%" title="Source 2 · WWF, Deforestation and forest degradation · what it told us still to add · Mahdi"><div class="bh"><b>Source 2</b><span class="tick" aria-label="done">✓</span></div><p class="real">WWF · Deforestation and forest degradation</p></div><div class="bx box narrow done" style="left:16.562%;top:30.417%;width:6.875%;height:8.056%" title="Source 3 · World Health Organization, Biodiversity fact sheet · what it told us still to add · Mahdi"><div class="bh"><b>Source 3</b><span class="tick" aria-label="done">✓</span></div><p class="real">WHO · Biodiversity fact sheet</p></div><div class="bx photo" style="left:1.562%;top:39.306%;width:6.458%;height:8.611%" title="Expert · Photo"><div class="bh"><b>Expert</b></div><p>Photo</p></div><div class="bx box" style="left:8.646%;top:39.306%;width:14.792%;height:8.611%" title="The expert we talked to · Name, job. What they told us"><div class="bh"><b>The expert we talked to</b></div><p>Name, job. What they told us</p></div><div class="bbar" style="left:1.562%;top:50.000%;width:21.875%;height:3.889%">2 · DESIGN</div><div class="bx box" style="left:1.562%;top:55.000%;width:21.875%;height:17.222%" title="Our project plan · Dated timeline"><div class="bh"><b>Our project plan</b></div><p>Dated timeline</p></div><div class="tline" style="left:2.812%;top:65.556%;width:19.375%"></div><div class="tdot" style="left:2.812%;top:65.556%"></div><div class="tdate" style="left:2.812%;top:67.639%">4 Sep</div><div class="tdot" style="left:4.750%;top:65.556%"></div><div class="tdate" style="left:4.750%;top:63.472%">11</div><div class="tdot" style="left:6.688%;top:65.556%"></div><div class="tdate" style="left:6.688%;top:67.639%">18</div><div class="tdot on" style="left:8.625%;top:65.556%"></div><div class="tdate on" style="left:8.625%;top:63.472%">25</div><div class="tdot" style="left:10.563%;top:65.556%"></div><div class="tdate" style="left:10.563%;top:67.639%">2 Oct</div><div class="tdot" style="left:12.500%;top:65.556%"></div><div class="tdate" style="left:12.500%;top:63.472%">9</div><div class="tdot" style="left:14.438%;top:65.556%"></div><div class="tdate" style="left:14.438%;top:67.639%">16</div><div class="tdot" style="left:16.375%;top:65.556%"></div><div class="tdate" style="left:16.375%;top:63.472%">23</div><div class="tdot" style="left:18.312%;top:65.556%"></div><div class="tdate" style="left:18.312%;top:67.639%">30</div><div class="tdot" style="left:20.250%;top:65.556%"></div><div class="tdate" style="left:20.250%;top:63.472%">6 Nov</div><div class="tdot" style="left:22.188%;top:65.556%"></div><div class="tdate" style="left:22.188%;top:67.639%">13</div><div class="tnote" style="left:2.812%;top:69.028%;width:19.375%">25 Sep: picked deforestation, photographed the problem</div><div class="bx photo narrow" style="left:1.562%;top:73.333%;width:5.000%;height:7.222%" title="Abbas · Elias, 9 Oct evidence"><div class="bh"><b>Abbas</b><span class="pill recorded">Elias</span></div></div><div class="bx box narrow" style="left:1.562%;top:80.833%;width:5.000%;height:3.056%" title="Quote"><div class="bh"><b>Quote</b></div></div><div class="bx photo narrow" style="left:7.188%;top:73.333%;width:5.000%;height:7.222%" title="Ali · Elias, 9 Oct evidence"><div class="bh"><b>Ali</b><span class="pill recorded">Elias</span></div></div><div class="bx box narrow" style="left:7.188%;top:80.833%;width:5.000%;height:3.056%" title="Quote"><div class="bh"><b>Quote</b></div></div><div class="bx photo narrow" style="left:12.813%;top:73.333%;width:5.000%;height:7.222%" title="Mohamed · Elias, 9 Oct evidence"><div class="bh"><b>Mohamed</b><span class="pill recorded">Elias</span></div></div><div class="bx box narrow" style="left:12.813%;top:80.833%;width:5.000%;height:3.056%" title="Quote"><div class="bh"><b>Quote</b></div></div><div class="bx photo narrow" style="left:18.438%;top:73.333%;width:5.000%;height:7.222%" title="Husayn · Elias, 9 Oct evidence"><div class="bh"><b>Husayn</b><span class="pill recorded">Elias</span></div></div><div class="bx box narrow" style="left:18.438%;top:80.833%;width:5.000%;height:3.056%" title="Quote"><div class="bh"><b>Quote</b></div></div><div class="bx photo narrow" style="left:1.562%;top:85.556%;width:5.000%;height:7.222%" title="Haider · Elias, 9 Oct evidence"><div class="bh"><b>Haider</b><span class="pill recorded">Elias</span></div></div><div class="bx box narrow" style="left:1.562%;top:93.056%;width:5.000%;height:3.056%" title="Quote"><div class="bh"><b>Quote</b></div></div><div class="bx photo narrow" style="left:7.188%;top:85.556%;width:5.000%;height:7.222%" title="Elias · Elias, 9 Oct evidence"><div class="bh"><b>Elias</b><span class="pill recorded">Elias</span></div></div><div class="bx box narrow" style="left:7.188%;top:93.056%;width:5.000%;height:3.056%" title="Quote"><div class="bh"><b>Quote</b></div></div><div class="bx photo narrow" style="left:12.813%;top:85.556%;width:5.000%;height:7.222%" title="Mahdi · Elias, 9 Oct evidence"><div class="bh"><b>Mahdi</b><span class="pill recorded">Elias</span></div></div><div class="bx box narrow" style="left:12.813%;top:93.056%;width:5.000%;height:3.056%" title="Quote"><div class="bh"><b>Quote</b></div></div><div class="bx photo narrow" style="left:18.438%;top:85.556%;width:5.000%;height:7.222%" title="Ammar · Elias, 9 Oct evidence"><div class="bh"><b>Ammar</b><span class="pill recorded">Elias</span></div></div><div class="bx box narrow" style="left:18.438%;top:93.056%;width:5.000%;height:3.056%" title="Quote"><div class="bh"><b>Quote</b></div></div><div class="bkey" style="left:32.708%;top:2.778%;width:8.333%;height:7.222%">Ctrl</div><div class="bkey" style="left:43.958%;top:2.778%;width:7.083%;height:7.222%">Alt</div><div class="bkey blue" style="left:53.958%;top:2.778%;width:13.333%;height:7.222%">Defeat</div><div class="bplus" style="left:42.500%;top:6.389%" aria-hidden="true">+</div><div class="bplus" style="left:52.500%;top:6.389%" aria-hidden="true">+</div><div class="btitle" style="left:26.562%;top:10.417%;width:46.875%;height:5.833%">INNOVATION PROJECT</div><div class="binfo" style="left:26.562%;top:16.528%;width:46.875%;height:2.222%">Our problem: DEFORESTATION · WISE Academy · Orlando, Florida · FIRST LEGO League Challenge · BIOGLOW 2026–27</div><div class="bbar" style="left:26.562%;top:21.528%;width:46.875%;height:3.889%">3 · CREATE</div><div class="bx accent" style="left:26.562%;top:26.528%;width:46.875%;height:11.111%" title="OUR SOLUTION · In plain words a stranger understands. Biggest text in the centre"><div class="bh"><b>OUR SOLUTION</b></div><p>In plain words a stranger understands. Biggest text in the centre</p></div><div class="bx photo" style="left:26.562%;top:38.750%;width:33.333%;height:38.889%" title="Prototype photo or drawing · Labelled, with arrows pointing at the parts. Not decorative"><div class="bh"><b>Prototype photo or drawing</b></div><p>Labelled, with arrows pointing at the parts. Not decorative</p></div><div class="bx box" style="left:60.729%;top:38.750%;width:12.708%;height:11.806%" title="How it works · step 1"><div class="bh"><b>How it works · step 1</b></div></div><div class="bx box" style="left:60.729%;top:51.944%;width:12.708%;height:11.806%" title="How it works · step 2"><div class="bh"><b>How it works · step 2</b></div></div><div class="bx box" style="left:60.729%;top:65.139%;width:12.708%;height:11.806%" title="How it works · step 3"><div class="bh"><b>How it works · step 3</b></div></div><div class="bx box" style="left:26.562%;top:78.750%;width:46.875%;height:19.167%" title="What already exists → What we made, and what is new · Two columns, three rows. A Core Values row, so make it obvious"><div class="bh"><b>What already exists → What we made, and what is new</b></div><p>Two columns, three rows. A Core Values row, so make it obvious</p></div><div class="bvline" style="left:50.000%;top:82.222%;height:14.722%"></div><div class="bbar" style="left:76.562%;top:2.083%;width:21.875%;height:3.889%">4 · ITERATE</div><div class="bx box" style="left:76.562%;top:7.083%;width:6.875%;height:8.889%" title="Shared with #1 · Who. Date"><div class="bh"><b>Shared with #1</b></div><p>Who. Date</p></div><div class="bx box" style="left:84.062%;top:7.083%;width:6.875%;height:8.889%" title="Shared with #2 · Who. Date"><div class="bh"><b>Shared with #2</b></div><p>Who. Date</p></div><div class="bx box" style="left:91.562%;top:7.083%;width:6.875%;height:8.889%" title="Shared with #3 · Who. Date"><div class="bh"><b>Shared with #3</b></div><p>Who. Date</p></div><div class="bx box" style="left:76.562%;top:16.806%;width:21.875%;height:4.028%" title="What they said #1 · “…” with the person&#x27;s name"><div class="bh"><b>What they said #1</b></div><p>“…” with the person&#x27;s name</p></div><div class="bx box" style="left:76.562%;top:21.389%;width:21.875%;height:4.028%" title="What they said #2 · “…” with the person&#x27;s name"><div class="bh"><b>What they said #2</b></div><p>“…” with the person&#x27;s name</p></div><div class="bx box" style="left:76.562%;top:25.972%;width:21.875%;height:4.028%" title="What they said #3 · “…” with the person&#x27;s name"><div class="bh"><b>What they said #3</b></div><p>“…” with the person&#x27;s name</p></div><div class="bx photo" style="left:76.562%;top:31.250%;width:10.000%;height:12.778%" title="BEFORE"><div class="bh"><b>BEFORE</b></div></div><div class="bx photo" style="left:88.438%;top:31.250%;width:10.000%;height:12.778%" title="AFTER"><div class="bh"><b>AFTER</b></div></div><div class="barrow" style="left:87.500%;top:37.639%" aria-hidden="true">→</div><div class="bx box" style="left:76.562%;top:44.444%;width:21.875%;height:3.472%" title="The change we made from feedback"><div class="bh"><b>The change we made from feedback</b></div></div><div class="bbar" style="left:76.562%;top:50.000%;width:21.875%;height:3.889%">5 · COMMUNICATE</div><div class="bx box done" style="left:76.562%;top:55.000%;width:21.875%;height:7.778%" title="Who it helps · Animals and plants, local communities, farmers, future generations · Mahdi"><div class="bh"><b>Who it helps</b><span class="tick" aria-label="done">✓</span></div><p class="real">Animals and plants · Local communities · Farmers · Future generations</p></div><div class="bx accent done" style="left:76.562%;top:63.611%;width:21.875%;height:9.722%" title="What changes for them · Protects animal habitats and biodiversity · Mahdi"><div class="bh"><b>What changes for them</b><span class="tick" aria-label="done">✓</span></div><p class="real">Protects animal habitats and biodiversity.</p></div><div class="bx photo" style="left:76.562%;top:74.444%;width:21.875%;height:23.472%" title="TEAM PHOTO · The one that shows pride"><div class="bh"><b>TEAM PHOTO</b></div><p>The one that shows pride</p></div></div></div>
-    <p class="bnote narrow">Scroll the board sideways to see all of it.</p>
-  </div>
-</section>
-
-<section class="ez">
-  <h3 class="sub">Full round rules</h3>
-  <ul class="ez-list" style="max-width:780px">
-    <li>2 minutes 30 seconds on a phone timer. When it beeps, the round is over.</li>
-    <li>The robot starts all the way inside home. Once it leaves, nobody touches it until it's back.</li>
-    <li>Touching it outside home loses a token. You start with 6, and 5 or 6 left still scores all 50.</li>
-    <li>Don't knock the spider or snail habitats (Mission 10).</li>
-    <li>Load programs with the USB cable. Bluetooth stays off.</li>
-  </ul>
-
-  <h3 class="sub">11:00 and 12:00 · Scratch class</h3>
-  <div class="ez-box green">
-    <p>A younger class, twice: 11:00 to 12:00, then 12:00 to 1:00. Both groups get the same lesson, <b>My Favourite Moment</b>: a short, silly Scratch movie about their favourite moment in class, then a show and tell.</p>
-    <p>Open the <a href="#scratch">Scratch tab</a> on the TV and follow it from the top.</p>
-  </div>
-
-  <h3 class="sub">Coming up</h3>
-  <div class="next">
-    <div class="t">
-      <p class="d">SAT 5 DEC · LAKE COUNTY</p>
-      <h3>Qualifier</h3>
-      <p>Still being confirmed. Coach Shazia will let everyone know.</p>
-      <p style="margin-top:8px">Judging is 30 minutes, and the robot and laptop come into the room. <a href="#qualifier-judging">How judging runs</a>.</p>
-    </div>
-  </div>
-</section>
 </div>
 
 <!-- ===================== FEEDBACK ===================== -->
 <!-- End-of-season survey for the robotics team (Fri 11 Dec), and their say on the Spring 2027 plan.
      The questions are in the feedback script near the bottom of this page. Answers go to the same Google Form
      as the quizzes, one row per question: Name, Quiz = "Feedback · <question>", Score = the choice, Details = what they wrote. -->
-<div id="feedback" class="scrim" role="tabpanel" aria-labelledby="tab-feedback" hidden>
+<div id="feedback" class="scrim" role="tabpanel" aria-labelledby="tab-feedback">
 <section class="ez">
   <div class="shead"><span>FRI 11 DEC · ROBOTICS TEAM · ABOUT 20 MINUTES</span><h2>Your season, and what's next</h2></div>
   <p class="note">The BIOGLOW season is done. Tell Coach Omar what you <b>really</b> thought: what was fun, what wasn't, and what you think of the plan for spring. Be honest and be exact. “It was good” doesn't help. “Running the whole mission set in one go was the best part, because I finally saw all my code work together” does.</p>
@@ -871,281 +338,6 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
     <p>Give the team about <b>20 minutes</b>, one laptop each, on their own. Open this page at the <b>Feedback</b> tab, pick a name and go.</p>
     <p>Say it out loud: <b>honest is better than nice.</b> Nobody gets in trouble for saying something was boring.</p>
     <p>Before they close the laptop, check each screen says <b>✓ Sent</b> in green. Answers go to Coach Omar's quiz results sheet, one row per question, marked <b>Feedback</b>.</p>
-  </div>
-</section>
-</div>
-
-<!-- ===================== STUDENTS ===================== -->
-<div id="students" class="scrim" role="tabpanel" aria-labelledby="tab-students" hidden>
-<section>
-  <div class="shead"><span>ONE SECTION EACH</span><h2>The students</h2></div>
-  <p class="note" style="font-size:15px">Find your name. Two lines: what you do this Friday, and what to work on.</p>
-  <nav class="roster-nav" aria-label="Students"><a href="#s-abbas">Abbas</a><a href="#s-ali">Ali</a><a href="#s-mohamed">Mohamed</a><a href="#s-husayn">Husayn</a><a href="#s-haider">Haider</a><a href="#s-elias">Elias</a><a href="#s-mahdi">Mahdi</a><a href="#s-ammar">Ammar</a></nav>
-  <div class="studs">
-    <article class="t stud" id="s-abbas">
-      <div class="top"><div class="av red"><span>AY</span><img src="avatars/abbas.jpg" alt="" onerror="this.remove()"></div><div><h3>Siraj Abbas Yusufali</h3><p class="role">Team lead, lead technician <span class="tag t-red">Red</span></p></div></div>
-      <dl>
-        <div><dt>Friday</dt><dd>Round 2 on Red with Mohamed, then Rounds 3 and 4 with Ali. In mock judging, take the questions about our runs.</dd></div>
-        <div><dt>Work on</dt><dd class="focus">The Red bonuses: flip the LiDAR map (Mission 1) and put the rock back (Mission 3).</dd></div>
-      </dl>
-      <div class="acts"><a class="open" href="https://docs.google.com/document/d/1wNB7QGJ421HalNFvfNpxJvHfl7U-P5PjkHWa59cnJ0Y/edit">My doc</a><a class="upl" href="https://drive.google.com/drive/folders/15S9Y-OqmM3PO8rPyv8liapqtztO2SBXR">Upload</a></div>
-    </article>
-    <article class="t stud" id="s-ali">
-      <div class="top"><div class="av red"><span>AH</span><img src="avatars/ali.jpg" alt="" onerror="this.remove()"></div><div><h3>Ali Hasham</h3><p class="role">Engineer, coder <span class="tag t-red">Red</span></p></div></div>
-      <dl>
-        <div><dt>Friday</dt><dd>Round 1 on Red with Ammar, then Rounds 3 and 4 with Abbas. In mock judging, the code questions are yours.</dd></div>
-        <div><dt>Work on</dt><dd class="focus">Count how often each Red mission works in a full round, like “worked 4 out of 6”.</dd></div>
-      </dl>
-      <div class="acts"><a class="open" href="https://docs.google.com/document/d/1dOHIQcvvS8RL03KMW9oMOk5aP2qYFpJACmeoQvZ5UJE/edit">My doc</a><a class="upl" href="https://drive.google.com/drive/folders/119UiXuSIzXI2zqTuJ93zR3P_FG8pXARC">Upload</a></div>
-    </article>
-    <article class="t stud" id="s-mohamed">
-      <div class="top"><div class="av red"><span>MD</span><img src="avatars/mohamed.jpg" alt="" onerror="this.remove()"></div><div><h3>Mohamed Dharsi</h3><p class="role">Engineer, coder, Robot Design presenter <span class="tag t-red">Red</span></p></div></div>
-      <dl>
-        <div><dt>Friday</dt><dd>Round 2 on Red with Abbas, and backup on Blue in Rounds 3 and 4. In mock judging, you present Robot Design with Husayn.</dd></div>
-        <div><dt>Work on</dt><dd class="focus">Learn how Red's code works, so you can explain it to the judges.</dd></div>
-      </dl>
-      <div class="acts"><a class="open" href="https://docs.google.com/document/d/1Qrx47G4PMOvFXabgZqdT8BgaKI568sVsZK2QaBLNcSQ/edit">My doc</a><a class="upl" href="https://drive.google.com/drive/folders/1TvVgDIzde74_E3-GiwYNNpdaECpswJ3N">Upload</a></div>
-    </article>
-    <article class="t stud" id="s-husayn">
-      <div class="top"><div class="av red"><span>HB</span><img src="avatars/husayn.jpg" alt="" onerror="this.remove()"></div><div><h3>Husayn Bhimji</h3><p class="role">Builder, Robot Design board <span class="tag t-red">Red</span></p></div></div>
-      <dl>
-        <div><dt>Friday</dt><dd>Round 1 on Blue with Elias. In mock judging, you present Robot Design with Mohamed.</dd></div>
-        <div><dt>Work on</dt><dd class="focus">Explain the board without reading it. End answers with a number.</dd></div>
-      </dl>
-      <div class="acts"><a class="open" href="https://docs.google.com/document/d/128HKWgn9jfCBPE5nqenrrT2Ogdqq-IFdqY85M_gIdgQ/edit">My doc</a><a class="upl" href="https://drive.google.com/drive/folders/1Ze78p62z238QSeDCDmnq7O5kR_UxQTTO">Upload</a><a class="also" href="#p-husayn-30oct">My interview notes</a></div>
-    </article>
-    <article class="t stud" id="s-haider">
-      <div class="top"><div class="av blue"><span>HF</span><img src="avatars/haider.jpg" alt="" onerror="this.remove()"></div><div><h3>Haider Fahar</h3><p class="role">Team lead, lead technician <span class="tag t-blue">Blue</span></p></div></div>
-      <dl>
-        <div><dt>Friday</dt><dd>Round 2 on Blue with Mahdi, then Rounds 3 and 4 with Elias. In mock judging, take the questions about our runs.</dd></div>
-        <div><dt>Work on</dt><dd class="focus">Coach Elias. Tell him what to change, and keep your hands off the robot.</dd></div>
-      </dl>
-      <div class="acts"><a class="open" href="https://docs.google.com/document/d/1pViHQS0R96cX_e4O74BXVxSFkApSnrAbwsu4sqTxdPQ/edit">My doc</a><a class="upl" href="https://drive.google.com/drive/folders/1CIN_gJNWX3CxPITc7BAoVelCrUcMf0nU">Upload</a></div>
-    </article>
-    <article class="t stud" id="s-elias">
-      <div class="top"><div class="av blue"><span>EM</span><img src="avatars/elias.jpg" alt="" onerror="this.remove()"></div><div><h3>Elias Mouri</h3><p class="role">Technician <span class="tag t-blue">Blue</span></p></div></div>
-      <dl>
-        <div><dt>Friday</dt><dd>Round 1 on Blue with Husayn, then Rounds 3 and 4 with Haider. In mock judging, write down everything the judge says at the end.</dd></div>
-        <div><dt>Work on</dt><dd class="focus">Run the Blue half on your own.</dd></div>
-      </dl>
-      <div class="acts"><a class="open" href="https://docs.google.com/document/d/11o4U4CrC-saaHKzqRL53kt1spOIg3AX22SVpYvffgNY/edit">My doc</a><a class="upl" href="https://drive.google.com/drive/folders/1mfGqUSYGB4YpnxjQCSXCFSK3ZSc4j1RT">Upload</a></div>
-    </article>
-    <article class="t stud" id="s-mahdi">
-      <div class="top"><div class="av blue"><span>MJ</span><img src="avatars/mahdi.jpg" alt="" onerror="this.remove()"></div><div><h3>Mahdi Jessa</h3><p class="role">Coder, Innovation presenter <span class="tag t-blue">Blue</span></p></div></div>
-      <dl>
-        <div><dt>Friday</dt><dd>Round 2 on Blue with Haider. In mock judging, open with “Salaam Alaykum” and present the Innovation Project with Ammar.</dd></div>
-        <div><dt>Work on</dt><dd class="focus">One solution, two sentences, the same as Ammar's. Know our three websites.</dd></div>
-      </dl>
-      <div class="acts"><a class="open" href="https://docs.google.com/document/d/1XSZDEBDRHXf9jfCYWPCoID_TCdP0r_qhWjnIK0FHMWE/edit">My doc</a><a class="upl" href="https://drive.google.com/drive/folders/1XyJhvxuB4iu1GD-NZbWOZv7qnHkOIhnJ">Upload</a><a class="also" href="#p-mahdi-30oct">My interview notes</a></div>
-    </article>
-    <article class="t stud" id="s-ammar">
-      <div class="top"><div class="av blue"><span>AH</span><img src="avatars/ammar.jpg" alt="" onerror="this.remove()"></div><div><h3>Ammar Hamza</h3><p class="role">Speaker, Innovation presenter <span class="tag t-blue">Blue</span></p></div></div>
-      <dl>
-        <div><dt>Friday</dt><dd>Round 1 on Red with Ali. In mock judging, present the research and our expert with Mahdi.</dd></div>
-        <div><dt>Work on</dt><dd class="focus">Say where every fact came from: “We found this on…”.</dd></div>
-      </dl>
-      <div class="acts"><a class="open" href="https://docs.google.com/document/d/1slp2pqW3GPvyAtA6u7eKwWFSNTW1BRYi2_MjC4t87h4/edit">My doc</a><a class="upl" href="https://drive.google.com/drive/folders/1I34ITvZsYGcbDpuTvboV30E-frNyTPk8">Upload</a><a class="also" href="#p-ammar-30oct">My interview notes</a></div>
-    </article>
-  </div>
-  <p class="note" style="margin-top:16px;font-size:15px"><b>Friday 20 November: practise the qualifier.</b> Our four rounds at 9:05, then a 30-minute mock judging at 10:00. Bring your best answers.</p>
-</section>
-</div>
-
-<!-- ===================== PRESENTATIONS ===================== -->
-<!-- MOCK INTERVIEW LOG: newest session first, one <details> per student. Give each an id of p-<name>-<date>
-     and point that student's "My interview notes" link in Students at their newest one. -->
-<div id="presentations" class="scrim" role="tabpanel" aria-labelledby="tab-presentations" hidden>
-<section class="ez">
-  <div class="shead"><span>JUDGING INTERVIEWS</span><h2>Presentations</h2></div>
-  <p class="note">Find your name in the log at the bottom. Read your <b>Next time</b> lines out loud until you don't need to read them.</p>
-  <div class="scores">
-    <div class="best"><b>8</b><span>Answers said clearly</span></div>
-    <div><b>21</b><span>Got there with help</span></div>
-    <div><b>3</b><span>Couldn't answer yet</span></div>
-    <div class="goal"><b>All ✓</b><span>The goal at the 30-minute mock judging, 20 November</span></div>
-  </div>
-
-  <h3 class="sub">Every answer, three steps</h3>
-  <div class="ez-steps">
-    <div><b>1 · Picture it</b><span>Think of one real moment: a round, a test, a conversation.</span></div>
-    <div><b>2 · Say it</b><span>Say what happened, with names. “Haider wrote it”, not “our coders”.</span></div>
-    <div><b>3 · Prove it</b><span>End with a number, a website, or what our expert said.</span></div>
-  </div>
-
-  <h3 class="sub">Five rules</h3>
-  <ul class="ez-list" style="max-width:780px">
-    <li><b>Start with a name, a mission or a number.</b> Not “um, like”.</li>
-    <li><b>Introduce yourself once.</b> “My name is ___, and I'm a ___ on the ___ team.”</li>
-    <li><b>Say it once.</b> No repeating.</li>
-    <li><b>Say who did it.</b> Never “some people”.</li>
-    <li><b>Always say “our expert, Mr. Hussain”.</b> Never just his name.</li>
-  </ul>
-
-  <h3 class="sub" id="qualifier-judging">At the qualifier · 30 minutes of judging</h3>
-  <p class="note">From the qualifier coaches' meeting. It's longer than the scrimmage: five minutes to present each part, then five minutes of the judges' questions.</p>
-  <ol class="ez-time">
-    <li><b class="at">Early</b><div><span class="what">Be at the judging room 10 minutes before our time.</span>
-      <span class="more">A queuer helps keep each room on time, so every part ends when its time is up.</span></div></li>
-    <li><b class="at">2 min</b><div><span class="what">Welcome.</span>
-      <span class="more">Set up the trifolds, the robot and the laptop while we talk. Everyone says their one sentence.</span></div></li>
-    <li><b class="at">5 min</b><div><span class="what">Innovation Project: we present.</span>
-      <span class="more">The problem, our research and our expert, our solution, and what we changed.</span></div></li>
-    <li><b class="at">5 min</b><div><span class="what">Innovation Project: their questions.</span>
-      <span class="more">Anyone can answer. Say who did it.</span></div></li>
-    <li><b class="at">5 min</b><div><span class="what">Robot Design: we present.</span>
-      <span class="more">Show the robot, the attachments and our code on the laptop.</span></div></li>
-    <li><b class="at">5 min</b><div><span class="what">Robot Design: their questions.</span>
-      <span class="more">Anyone can answer. End with a number from the test log.</span></div></li>
-    <li><b class="at">8 min</b><div><span class="what">Final thoughts and feedback.</span>
-      <span class="more">Up to 8 minutes. We can add anything we missed, then the judges tell us how we did. Elias writes it down.</span></div></li>
-  </ol>
-  <p class="note" style="margin-top:12px">After we leave, the judges take 10 minutes to fill in our rubrics together.</p>
-  <div class="ez-box blue">
-    <p><b>Take into the judging room</b></p>
-    <ul>
-      <li>The robot and its attachments</li>
-      <li>The laptop, charged, with our code open. Don't count on a plug or a TV, and be ready to explain without it.</li>
-      <li>The Innovation Project trifold and any props</li>
-      <li>The Robot Design trifold, printed code and the test log</li>
-    </ul>
-  </div>
-
-  <div class="ez-box green" id="one-story">
-    <p><b>Our solution, in two sentences.</b> Everyone says the same words, on the board, on the slides and in every answer.</p>
-    <p class="say">“When a tree has to come down, plant two new trees for every one, before the cutting starts. Where you can, cut it only halfway and leave the trunk standing, so animals still have a home while the new trees grow.”</p>
-    <p>Mahdi's board draft calls it “Forest Guardian” instead. Mahdi and Ammar: pick one on Friday, and then everyone uses it.</p>
-  </div>
-
-  <div class="ez-two">
-    <div>
-      <h3 class="sub">What we do well</h3>
-      <ul class="ez-list">
-        <li>We know our stuff.</li>
-        <li>We have real stories, like the robot that kept pulling left.</li>
-        <li>Our problem comes across clearly.</li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="sub">What to fix</h3>
-      <ul class="ez-list">
-        <li>Prove it: give numbers, and name the websites.</li>
-        <li>Get the intro right the first time.</li>
-        <li>Say who did it.</li>
-        <li>Say we use sensors: the motors measure every distance we drive.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="sub">Interview log</h3>
-  <div class="marks" aria-label="What the marks mean">
-    <span><span class="mk y">✓</span>Said it clearly</span>
-    <span><span class="mk h">~</span>Got there with help</span>
-    <span><span class="mk n">✗</span>Couldn't answer yet</span>
-    <span><span class="mk x">–</span>Not asked yet</span>
-  </div>
-
-  <h4 class="ivday">Friday 30 October · Coach Omar asked</h4>
-  <div class="ivs">
-
-    <details class="kid iv" id="p-husayn-30oct">
-      <summary><span class="nm">Husayn</span><span class="tags"><span class="tag t-red">Red</span><span class="tag t-grey">Robot Design</span></span><span class="chev" aria-hidden="true"></span><span class="sum">1 ✓ · 6 ~ · 2 ✗ · 4 not asked yet</span></summary>
-      <div class="verdict">
-        <p><b>Best part</b>You got the order right first time, and your story about the robot drifting left really happened to us. You know this stuff.</p>
-        <p class="fix"><b>Fix first</b>Names and numbers. You keep the test log, so every answer can end with a number. Start with a mission name instead of “um, like”.</p>
-      </div>
-      <ol>
-        <li><span class="mk h">~</span><div><p class="ask">Introduce yourself.</p><p class="heard"><b>You said</b>A presenter on the Blue team, after a few tries.</p><p class="try"><b>Next time</b><q>My name is Husayn, and I'm a presenter on the Red team.</q> You're on Red. Say it once, then stop.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">1. Which missions did you choose, and why those?</p><p class="heard"><b>You said</b>Forest Elder, Drone Survey and Leafcutter Frenzy, because they were easy points, good points, or close to the others. You needed the paper.</p><p class="try"><b>Next time</b><q>In September we each rated the missions for points and how hard they are, and we started with the easy, high-point ones. Leafcutter Frenzy is our biggest: 40 points, and we got all 40 in every scrimmage round.</q> Then know Red's four by heart: Drone Survey, Flip the Rock, Reaching Roots, Tangled.</p></div></li>
-        <li><span class="mk x">–</span><div><p class="ask">2. Which missions did you skip, and why?</p><p class="heard"><b>You said</b>We went through it together instead.</p><p class="try"><b>Next time</b><q>We skipped Lucky Leaves because the leaves go in random spots, so you can do all the work and still get zero. Half of Humongous Fungus depends on the other team. We started early on the easy missions, so now we have time for harder ones like Forest Elder.</q> Check with Abbas, who's writing the skipped missions on the board, so you both say the same thing.</p></div></li>
-        <li><span class="mk y">✓</span><div><p class="ask">3. How did you decide the order?</p><p class="heard"><b>You said</b>The ones on the way and closest to the robot go first.</p><p class="try"><b>Next time</b>That's right. Add one thing: Blue goes easiest to hardest. Window to the Past is the easiest, so it's first. Forest Elder is the hardest, so it's last. If the hard one goes wrong, the points are already in.</p></div></li>
-        <li><span class="mk x">–</span><div><p class="ask">4. Show me one attachment. What does it do, and who built it?</p><p class="try"><b>Next time</b>Pick one you built. Hold it up and point while you talk: which mission, what it does, why it's that shape, and who built it.</p></div></li>
-        <li><span class="mk n">✗</span><div><p class="ask">5. How does the robot know where it is? Do you use any sensors?</p><p class="heard"><b>You said</b>We just use code. The robot doesn't know where it's going.</p><p class="try"><b>Next time</b>That tells a judge we have no sensors, and we do. <q>Every move in our code is a distance, like ‘drive 37 centimetres’. The motors have rotation sensors that count how far the wheels turn, so the robot stops right there.</q> Ask Ali whether our turns use the gyro sensor in the hub. If they do, say that too.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">6. Tell me about something that failed. What did you change?</p><p class="heard"><b>You said</b>The robot started drifting to the left, so our code didn't match any more.</p><p class="try"><b>Next time</b>Great start. Finish it: what we changed, and what happened after. Mahdi says he and Mohamed took the robot apart and rebuilt it, and that fixed the drift, so check with them and end your story there. Or use Tangled:<q>It kept going too far right. Ali moved it a little left, then more, and it worked. Then it scored 30 in all three scrimmage rounds.</q></p></div></li>
-        <li><span class="mk x">–</span><div><p class="ask">7. How many times have you tested your best mission? How often does it work?</p><p class="try"><b>Next time</b>This one's yours, because you keep the test log. <q>Leafcutter Frenzy got all 40 points in all three scrimmage rounds. Tangled worked 2 out of 4 times in practice, then 3 out of 3 at the scrimmage.</q></p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">8. How do you line the robot up the same way every time?</p><p class="heard"><b>You said</b>Some people on our team are very good at that.</p><p class="try"><b>Next time</b>Say how, not who. <q>Every launch has its own spot, and we have a photo of each one. For one, the back goes against the wall and the crossbar sits on the red arc. Whoever launches lines it up exactly like the photo.</q> The photos are on the <a href="#scrimmage">Scrimmage</a> tab.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">9. How does the robot get from the Blue side to the Red side?</p><p class="heard"><b>You said</b>Our coders send it over to the other side.</p><p class="try"><b>Next time</b>Say who, and why. <q>Haider wrote a program just for that. After Blue's last mission, the robot drives itself to Red home, because you can't carry it between the two sides. Then Red finishes.</q></p></div></li>
-        <li><span class="mk x">–</span><div><p class="ask">10. Who did what on the robot?</p><p class="try"><b>Next time</b>Everyone answers for themselves, so have yours ready: <q>I'm a builder, I keep our test log, and I put the Robot Design board together.</q></p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">11. What would you improve with more time?</p><p class="heard"><b>You said</b>Our presentation, our code and our attachments. Some attachments take a few tries.</p><p class="try"><b>Next time</b>Picture a real moment first. <q>At the scrimmage, Red finished a round with 30 seconds left and nothing to run, so we'd add a mission there. Ali and Abbas are building it now. And Forest Elder: it's worth 30 points and it scored zero in all three rounds.</q></p></div></li>
-        <li><span class="mk n">✗</span><div><p class="ask">12. What did you learn from building this robot?</p><p class="heard"><b>You said</b>There are lots of robot designs. Some fail and some succeed.</p><p class="try"><b>Next time</b>Make it about something that really happened. <q>I didn't think a few centimetres mattered. Forest Elder went about 3 centimetres too far, and it scored zero at the scrimmage. And one extra touch outside home cost us 15 points in one round.</q></p></div></li>
-      </ol>
-    </details>
-
-    <details class="kid iv" id="p-ammar-30oct">
-      <summary><span class="nm">Ammar</span><span class="tags"><span class="tag t-blue">Blue</span><span class="tag t-grey">Innovation</span></span><span class="chev" aria-hidden="true"></span><span class="sum">2 ✓ · 8 ~ · 2 not asked yet</span></summary>
-      <div class="verdict">
-        <p><b>Best part</b>You talk easily and you never froze. Your best answer is the story of how the idea changed, from cutting trees halfway to planting two for every one. Tell it every time.</p>
-        <p class="fix"><b>Fix first</b>Sources. Name the three websites, not just the expert. Always say “our expert, Mr. Hussain”, never his name on its own. And say things once.</p>
-      </div>
-      <ol>
-        <li><span class="mk h">~</span><div><p class="ask">Introduce yourself.</p><p class="heard"><b>You said</b>A lot of extra words and the Blue team twice, then on the third try: “My name's Ammar, and I'm the spokesperson for the Blue team.”</p><p class="try"><b>Next time</b>That third one was perfect. Say exactly that, then stop.</p></div></li>
-        <li><span class="mk y">✓</span><div><p class="ask">1. What problem did you pick, and why does it matter?</p><p class="heard"><b>You said</b>Deforestation, because it hurts people, farmers and animals. A bear could end up in your house.</p><p class="try"><b>Next time</b>Keep the bear, it makes people listen. Say the problem in one line first: <q>We picked deforestation, which means cutting down forests.</q> Then the reasons in the next answer.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">2. Who is hurt by deforestation, and why is it so bad?</p><p class="heard"><b>You said</b>Animals lose their homes and die. Bears come into our neighbourhoods. Farmers lose their crops, so there's less food.</p><p class="try"><b>Next time</b>Animals and crops were good. Add the planet: <q>Animals lose their homes. Farmers lose the soil and the bees their crops need, so there's less food. And trees take in carbon dioxide and give us oxygen, so cutting them down makes climate change worse.</q></p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">3. Where did you get your information? Name a source.</p><p class="heard"><b>You said</b>Mainly from Mr. Hussain. You said it twice and didn't name a website.</p><p class="try"><b>Next time</b>The expert counts, but judges want more than one source. <q>We used National Geographic, WWF and the World Health Organization, and we talked to our expert, Mr. Hussain.</q> Then give one fact and where it came from: “On WWF we found…”. Pick that fact from the sources slide before the next practice.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">4. What do people already do about it?</p><p class="heard"><b>You said</b>People ask them to cut down only half the tree, but they don't listen.</p><p class="try"><b>Next time</b>Name real things people do: some places cut only some of the trees and leave the rest, some plant new trees after cutting, and some forests are protected by law. <q>But replanting usually happens after the trees are gone, and a new tree takes years to grow.</q> That leads straight into our solution. Find which of our sources says it, so you can name it.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">5. What is your solution, and how does it work?</p><p class="heard"><b>You said</b>First, cut trees halfway. Then, with help: for every tree cut down, plant two, and start planting before the cutting.</p><p class="try"><b>Next time</b>Say only the final version, in two sentences: <q>For every tree that's cut down, plant two, and plant them before the cutting starts. Trees take years to grow, so the animals have a new forest to move into instead of our neighbourhoods.</q> Mahdi's version also leaves half the trunk standing for animals, so agree the two sentences together: see <a href="#one-story">the note at the top</a>.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">6. Is your idea new, or does it build on something that exists?</p><p class="heard"><b>You said</b>It's new. Then the story: someone suggested cutting trees halfway, a teammate said a half-cut tree is already dead, so we changed it to planting two.</p><p class="try"><b>Next time</b>Replanting already exists, so say it builds on it: <q>What's new is two for one, planted before the cutting, so the new forest is ready in time.</q> Then tell the halfway story, all of it, including what our expert said (<a href="#one-story">the note at the top</a>). It shows we changed our idea when it didn't work.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">7. Who did you share your idea with? What did they say?</p><p class="heard"><b>You said</b>First the Red team. On the second try, our expert, with his picture.</p><p class="try"><b>Next time</b>Introduce him before you name him: <q>We shared it with a few people, and the one who helped most was our expert, Mr. Hussain. He's <span class="fill">his job</span>, and he knows about forests because <span class="fill">why</span>.</q> Hold up his picture. <q>He said it was a good idea, because the animals would have somewhere to go instead of coming into the city.</q> Judges usually ask what he does, so know his real job.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">8. What did your expert tell you, and what did you change because of it?</p><p class="heard"><b>You said</b>Forests are being cut down to build new roads, homes, malls and supermarkets.</p><p class="try"><b>Next time</b>Good fact. Put his name on it: <q>Our expert, Mr. Hussain, told us forests are cut down for roads, homes, malls and supermarkets.</q> Judges always ask the second half too: what did we change because of him? Mahdi has the answer: we told him about cutting whole trees and planting more, and he said that if you cut a tree halfway, animals can live in what's left.</p></div></li>
-        <li><span class="mk x">–</span><div><p class="ask">9. What did your survey show?</p><p class="try"><b>Next time</b>Know two numbers from the survey slide: how many people answered, and what most of them said.</p></div></li>
-        <li><span class="mk x">–</span><div><p class="ask">10. How would someone actually build and use your solution?</p><p class="try"><b>Next time</b>Say who does it, where and when. For example: a company that wants to build plants two young trees nearby for every tree it will cut, and only then cuts. Decide with Mahdi who plants them and who checks.</p></div></li>
-        <li><span class="mk y">✓</span><div><p class="ask">11. How did the whole team work on this?</p><p class="heard"><b>You said</b>One person found the information, you made the slides and the board, and Mohamed helped too.</p><p class="try"><b>Next time</b>Good: you named people and their parts. Name everyone that way, including who found the information.</p></div></li>
-      </ol>
-    </details>
-
-    <details class="kid iv" id="p-mahdi-30oct">
-      <summary><span class="nm">Mahdi</span><span class="tags"><span class="tag t-blue">Blue</span><span class="tag t-grey">Innovation</span></span><span class="chev" aria-hidden="true"></span><span class="sum">5 ✓ · 7 ~ · 1 ✗ · 1 not asked yet</span></summary>
-      <div class="verdict">
-        <p><b>Best part</b>Your answer about soil was specific and clear, and it explains exactly why farmers get hurt. And you said what changed because of the expert, which is the question judges always ask.</p>
-        <p class="fix"><b>Fix first</b>Know the three sources by heart. You found them, so they should come out without thinking. Then agree the solution with Ammar: see <a href="#one-story">the note at the top</a>.</p>
-      </div>
-      <ol>
-        <li><span class="mk h">~</span><div><p class="ask">Introduce yourself.</p><p class="heard"><b>You said</b>Your name and the Blue team, but no role. On the second try: “My name is Mahdi Jessa. I'm part of the Blue team, and I'm a presenter for the Innovation Project.”</p><p class="try"><b>Next time</b>That second one was right. Say it every time.</p></div></li>
-        <li><span class="mk y">✓</span><div><p class="ask">1. What problem did you pick, and why does it matter?</p><p class="heard"><b>You said</b>Deforestation, one of the biggest problems right now. There's less oxygen and animals lose their homes. Would you like a bear on your car? I don't think we should cut down trees.</p><p class="try"><b>Next time</b>Good. Drop the last line, because our solution says people can cut trees as long as they plant more. Say oxygen the way Ammar does: <q>Trees take in carbon dioxide and give us oxygen.</q></p></div></li>
-        <li><span class="mk y">✓</span><div><p class="ask">2. Who is hurt by deforestation, and why is it so bad?</p><p class="heard"><b>You said</b>Tree roots hold the soil. Without trees, rain washes the soil away, so farmers' crops can't grow.</p><p class="try"><b>Next time</b>Really good. Say where you learned it, like “On National Geographic we read…”, if that's where it came from. Then finish with people: no soil, no crops, less food.</p></div></li>
-        <li><span class="mk n">✗</span><div><p class="ask">3. Where did you get your information? Name a source.</p><p class="heard"><b>You said</b>“I don't know”, then National Geographic.</p><p class="try"><b>Next time</b>You found our sources, so know them cold: <q>We read National Geographic, WWF and the World Health Organization, and we talked to our expert, Mr. Hussain.</q> Your idea of a sources slide with each one highlighted is a good one. Ammar is making it.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">Tell me about your expert.</p><p class="heard"><b>You said</b>His full name, and that he's very into nature. You asked him how and why deforestation happens: wood for building, for cooking, and to make houses.</p><p class="try"><b>Next time</b>Start with how you found him, then say what he does, not what he likes. LeBron isn't “into basketball”: basketball is what he does. <q>We asked around, and the expert we went with is Mr. Hussain. He <span class="fill">the work he does</span>.</q> Then what he told you.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">4. What do people already do about it?</p><p class="heard"><b>You said</b>Not much. People protest and ask builders to stop. We want to do something hands-on: if you cut a tree, plant some back.</p><p class="try"><b>Next time</b>People will always need homes, so stopping all building won't work. <q>Some people protest or ask builders to stop, but people still need homes. So instead of stopping building, we want to make it less harmful: if you cut a tree, you plant more.</q> Don't say “not much”: name what you found in your research, like replanting and protected forests.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">5. What is your solution, and how does it work?</p><p class="heard"><b>You said</b>Cut the tree but plant more back, so animals can live near the trees. If we have to, cut only half the tree so animals can use the other half.</p><p class="try"><b>Next time</b>Say why half straight away: the trunk that's left is still a home for animals. Then use the two sentences you and Ammar agree on (<a href="#one-story">the note at the top</a>).</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">6. Is your idea new, or does it build on something that exists?</p><p class="heard"><b>You said</b>Cutting half is a new idea our whole team discussed. Other people have planted trees back, but we want to make it really big.</p><p class="try"><b>Next time</b>Say you did research: <q>In our research we didn't find anyone cutting trees halfway, so that part is our team's idea. We did find people planting new trees, and we liked it, so we built on it.</q> If a judge says it already exists, that's good news: it means it works.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">7. Who did you share your idea with? What did they say?</p><p class="heard"><b>You said</b>First, only that the teams shared ideas. On the second try, the teams and our expert, who told us how to plant properly and to cut at a height animals can use.</p><p class="try"><b>Next time</b>Team first, then the expert, every time: <q>We shared it with the Red team, and with our expert, Mr. Hussain.</q> Then what he said.</p></div></li>
-        <li><span class="mk y">✓</span><div><p class="ask">8. What did your expert tell you, and what did you change because of it?</p><p class="heard"><b>You said</b>We first told him about cutting the whole tree and planting more. He said that if you cut a tree halfway, animals can use what's left as a home.</p><p class="try"><b>Next time</b>That's exactly what judges want: what he said and what we changed. Start with “Our expert, Mr. Hussain”. Ammar needs this answer too.</p></div></li>
-        <li><span class="mk x">–</span><div><p class="ask">9. What did your survey show?</p><p class="try"><b>Next time</b>Know two numbers from the survey slide: how many people answered, and what most of them said.</p></div></li>
-        <li><span class="mk y">✓</span><div><p class="ask">10. How would someone actually build and use your solution?</p><p class="heard"><b>You said</b>Companies that cut trees for wood and houses carry seeds, and plant new ones every time they cut, so animals don't lose their homes.</p><p class="try"><b>Next time</b>Good and practical. Add the numbers you and Ammar agree on, like two trees for every one cut.</p></div></li>
-        <li><span class="mk h">~</span><div><p class="ask">11. How did the whole team work on this? What did you do with feedback?</p><p class="heard"><b>You said</b>Innovation was you and Ammar, Robot Design was Husayn and Mohamed, and everyone ran Blue or Red missions. We shared ideas with the other team and used their feedback to make it better.</p><p class="try"><b>Next time</b>“We made it better” needs an example: who gave feedback, what they said, and what you changed.</p></div></li>
-        <li><span class="mk y">✓</span><div><p class="ask">Tell me about a time something failed. How did you fix it?</p><p class="heard"><b>You said</b>The robot kept pulling to the left. You and Mohamed took it apart, rebuilt it, and it was fixed.</p><p class="try"><b>Next time</b>Good story, with names in it. Add how you knew it was fixed: it drove straight, or a mission started working again. Husayn tells the start of this story, so tell him how it ended.</p></div></li>
-      </ol>
-    </details>
-
-  </div>
-  <p class="note" style="margin-top:16px"><b>Next:</b> on Friday 20 November everyone does a 30-minute mock judging, timed like the qualifier, with the robot, the laptop and both boards.</p>
-</section>
-</div>
-
-<!-- ===================== QUIZZES ===================== -->
-<div id="quiz" class="scrim" role="tabpanel" aria-labelledby="tab-quiz" hidden>
-<section class="ez">
-  <div class="shead"><span>FRI 13 NOV · QUIZ DAY · 9:05</span><h2>Quizzes</h2></div>
-  <p class="note">Pick your name first, then do all three parts. When you finish a part, your score goes to Coach Omar and a ✓ appears next to your name. No notes, and no helping each other.</p>
-  <div class="ez-who">
-    <label for="quiz-who">Your name</label>
-    <select id="quiz-who"><option value="">Pick your name</option><option>Abbas</option><option>Ali</option><option>Mohamed</option><option>Husayn</option><option>Haider</option><option>Elias</option><option>Mahdi</option><option>Ammar</option></select>
-    <span class="sent" id="quiz-sent" aria-live="polite"></span>
-  </div>
-  <div id="quiz-body" class="quizlock">
-
-  <div class="six">
-    <div class="qhead"><h3>1 · Name all six</h3></div>
-    <p class="note" style="margin:6px 0 0">Type the six FIRST Core Values from memory, in any order.</p>
-    <form id="six-form" autocomplete="off"><input id="six-in" type="text" aria-label="The six Core Values" placeholder="Discovery, …"><button class="btn" type="submit">Check</button></form>
-    <div class="got" id="six-got" aria-live="polite"></div>
-  </div>
-
-  <div class="qhead"><h3>2 · Core Values</h3><span><span class="qscore" id="cv-score" aria-live="polite"></span> <button class="btn ghost" type="button" data-reset="cv">Start over</button></span></div>
-  <div class="quiz" id="cv"></div>
-
-  <div class="qhead"><h3>3 · What would you do?</h3><span><span class="qscore" id="wwyd-score" aria-live="polite"></span> <button class="btn ghost" type="button" data-reset="wwyd">Start over</button></span></div>
-  <p class="note" style="margin:6px 0 0">Real situations from robot game, judging and the pits. Pick what you'd actually do.</p>
-  <div class="quiz" id="wwyd"></div>
   </div>
 </section>
 </div>
@@ -1213,417 +405,6 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 </section>
 </div>
 
-<!-- ===================== SCRIMMAGE ===================== -->
-<div id="scrimmage" class="scrim" role="tabpanel" aria-labelledby="tab-scrimmage" hidden>
-<section>
-  <div class="shead"><span>SAT 24 OCT · MONTVERDE ACADEMY</span><h2>How we scored</h2></div>
-  <p class="note">Three official rounds, and only the best one counts, so our scrimmage score is <b>250</b>. The sheets don't say which round was which, so they're shown in the order they were scanned. Tap a sheet to see it full size.</p>
-  <div class="sheets">
-    <figure><a href="scrimmage/sheet-1.jpg"><img src="scrimmage/sheet-1.jpg" alt="Score sheet from table 18: 240 points" loading="lazy"></a><figcaption><b>240</b>Table 18 · 5 tokens left</figcaption></figure>
-    <figure><a href="scrimmage/sheet-2.jpg"><img src="scrimmage/sheet-2.jpg" alt="Score sheet from table 2B: 250 points" loading="lazy"></a><figcaption><b>250</b>Table 2B · 5 tokens left · our best</figcaption></figure>
-    <figure><a href="scrimmage/sheet-3.jpg"><img src="scrimmage/sheet-3.jpg" alt="Score sheet from table 1A: 215 points" loading="lazy"></a><figcaption><b>215</b>Table 1A · 4 tokens left</figcaption></figure>
-  </div>
-
-  <h3 class="sub">Mission by mission</h3>
-  <div class="tablewrap">
-    <table class="runs">
-      <thead><tr><th>Mission</th><th class="n">240</th><th class="n">250</th><th class="n">215</th><th class="n">Possible</th></tr></thead>
-      <tbody>
-        <tr><th>Equipment inspection</th><td class="n full">20</td><td class="n full">20</td><td class="n full">20</td><td class="n">20</td></tr>
-        <tr><th>Precision tokens<small>5, 5 and 4 left</small></th><td class="n full">50</td><td class="n full">50</td><td class="n">35</td><td class="n">50</td></tr>
-        <tr><th>01 Drone Survey<small>Drone up every time, LiDAR bonus never</small></th><td class="n">20</td><td class="n">20</td><td class="n">20</td><td class="n">30</td></tr>
-        <tr><th>03 Flip the Rock<small>Flag down every time, rock never put back</small></th><td class="n">20</td><td class="n">20</td><td class="n">20</td><td class="n">30</td></tr>
-        <tr><th>05 Reaching Roots<small>Partly out once</small></th><td class="n zero">0</td><td class="n">10</td><td class="n zero">0</td><td class="n">20</td></tr>
-        <tr><th>06 Leafcutter Frenzy<small>All four fragments, every round</small></th><td class="n full">40</td><td class="n full">40</td><td class="n full">40</td><td class="n">40</td></tr>
-        <tr><th>08 Tangled</th><td class="n full">30</td><td class="n full">30</td><td class="n full">30</td><td class="n">30</td></tr>
-        <tr><th>10 Fragile Microhabitats</th><td class="n full">20</td><td class="n full">20</td><td class="n full">20</td><td class="n">20</td></tr>
-        <tr><th>11 Window to the Past</th><td class="n full">20</td><td class="n full">20</td><td class="n full">20</td><td class="n">20</td></tr>
-        <tr><th>12 Forest Elder<small>Never scored</small></th><td class="n zero">0</td><td class="n zero">0</td><td class="n zero">0</td><td class="n">30</td></tr>
-        <tr><th>15 Biocentric Architecture<small>Canopy every time, compost hatch twice, skylight never. City dock</small></th><td class="n">20</td><td class="n">20</td><td class="n">10</td><td class="n">40</td></tr>
-      </tbody>
-      <tfoot><tr><th>Total</th><td class="n">240</td><td class="n">250</td><td class="n">215</td><td class="n">330</td></tr></tfoot>
-    </table>
-  </div>
-  <p class="note" style="margin-top:12px">Gracious Professionalism at the table: 4, 3 and 4 out of 4. Missions 02, 04, 07, 09, 13 and 14 weren't attempted.</p>
-
-  <h3 class="sub">Where the next 80 points are</h3>
-  <ul class="plain">
-    <li><b>Forest Elder, 30.</b> Zero in every round.</li>
-    <li><b>The garden skylight, 20.</b> It's 10 on its own, plus the 10-point bonus, because our model sits on the City dock.</li>
-    <li><b>Three Red bonuses, 30.</b> Flip the LiDAR map, put the rock back, push the roots all the way out.</li>
-    <li><b>Tokens.</b> The first touch outside home is free. The second costs 15, which is what happened in the 215 round. Wait the extra two seconds for the robot to come home.</li>
-    <li>Then the new mission, in the 30 seconds we have left over.</li>
-  </ul>
-</section>
-
-<section>
-  <div class="shead"><span>WHAT WE PLANNED</span><h2>Scrimmage day</h2></div>
-  <p class="note">17235 7th St, Montverde. Park in the Eagle's Nest lot and check in at the side entrance by the cafeteria. There's a practice round, then three official rounds, and only the best official round counts. Our judging and match times come at check-in.</p>
-  <div class="sched">
-    <div><b>8:00</b><span>Check-in, pits open</span></div>
-    <div><b>8:30</b><span>Coaches meeting</span></div>
-    <div><b>8:45</b><span>Practice round</span></div>
-    <div><b>9:00</b><span>Judging starts</span></div>
-    <div><b>12:00</b><span>Done, cleanup</span></div>
-  </div>
-
-  <h3 class="sub">Your job today</h3>
-  <p class="note" style="margin:8px 0 0">Tap your name. Everyone also says a one-sentence welcome in judging, with your Core Value.</p>
-  <div class="kids">
-    <details class="kid">
-      <summary><span class="nm">Abbas</span><span class="tag t-red">Red</span><span class="chev" aria-hidden="true"></span><span class="sum">Rounds 1 and 3 · technician</span></summary>
-      <dl><div><dt>Your job</dt><dd>Red technician in Rounds 1 and 3, with Mohamed and then Ali. Before your first round, check with Ali that both robots are charged, every program is on the hub and Bluetooth is off.</dd></div><div><dt>Main focus</dt><dd>The Red half, launched the same way every time. You're one of the two people who know the whole run, so help whoever is next to you.</dd></div><div><dt>A win today</dt><dd class="win">The Red half runs in both your rounds, and in judging you can explain why we picked our missions.</dd></div></dl>
-    </details>
-    <details class="kid">
-      <summary><span class="nm">Ali</span><span class="tag t-red">Red</span><span class="chev" aria-hidden="true"></span><span class="sum">Rounds 2 and 3 · code</span></summary>
-      <dl><div><dt>Your job</dt><dd>Red technician in Rounds 2 and 3, with Husayn and then Abbas. You know the code best, so you fix programs in the pit between rounds.</dd></div><div><dt>Main focus</dt><dd>The code. Every program loads over the USB cable and runs.</dd></div><div><dt>A win today</dt><dd class="win">No round is lost to a program problem, and you explain one piece of our code to the judges in your own words.</dd></div></dl>
-    </details>
-    <details class="kid">
-      <summary><span class="nm">Mohamed</span><span class="tag t-red">Red</span><span class="chev" aria-hidden="true"></span><span class="sum">Round 1 · Robot Design presenter</span></summary>
-      <dl><div><dt>Your job</dt><dd>Robot Design presenter: our missions and why, one thing that failed and how we fixed it, and the closing line. You may open judging with “Salaam Alaykum.” Red technician with Abbas in Round 1.</dd></div><div><dt>Main focus</dt><dd>The Robot Design slides. Go through them with Coach Omar before judging.</dd></div><div><dt>A win today</dt><dd class="win">You can say every slide in your own words. Anything you can't explain comes out.</dd></div></dl>
-    </details>
-    <details class="kid">
-      <summary><span class="nm">Husayn</span><span class="tag t-red">Red</span><span class="chev" aria-hidden="true"></span><span class="sum">Round 2 · Robot Design presenter</span></summary>
-      <dl><div><dt>Your job</dt><dd>Robot Design presenter: who did what, then the robot, one attachment and one sensor. Red technician with Ali in Round 2.</dd></div><div><dt>Main focus</dt><dd>Showing the robot. Hold it up and point at the parts while you talk.</dd></div><div><dt>A win today</dt><dd class="win">You explain one attachment and one sensor without reading.</dd></div></dl>
-    </details>
-    <details class="kid">
-      <summary><span class="nm">Haider</span><span class="tag t-blue">Blue</span><span class="chev" aria-hidden="true"></span><span class="sum">Rounds 1 and 3 · the transition</span></summary>
-      <dl><div><dt>Your job</dt><dd>Blue technician in Rounds 1 and 3, with Ammar and then Elias, and maybe Round 2 too. You coded the transition, so you own it. Run the 8:45 practice round with Elias.</dd></div><div><dt>Main focus</dt><dd>The Blue half, and the transition that carries the robot to the Red side.</dd></div><div><dt>A win today</dt><dd class="win">The transition lands the robot on the Red side every round, and Elias feels ready by Round 2.</dd></div></dl>
-    </details>
-    <details class="kid">
-      <summary><span class="nm">Elias</span><span class="tag t-blue">Blue</span><span class="chev" aria-hidden="true"></span><span class="sum">Rounds 2 and 3 · technician</span></summary>
-      <dl><div><dt>Your job</dt><dd>Blue technician in Rounds 2 and 3, with Mahdi and then Haider. Run the Blue half with Haider in the 8:45 practice round.</dd></div><div><dt>Main focus</dt><dd>Learning your launches in the practice round. Ask Haider anything.</dd></div><div><dt>A win today</dt><dd class="win">You run your half in the practice round and in at least one official round.</dd></div></dl>
-    </details>
-    <details class="kid">
-      <summary><span class="nm">Mahdi</span><span class="tag t-blue">Blue</span><span class="chev" aria-hidden="true"></span><span class="sum">Round 2 · Innovation presenter</span></summary>
-      <dl><div><dt>Your job</dt><dd>Innovation Project presenter. You open and close it, and you may open judging with “Salaam Alaykum.” Blue technician with Elias in Round 2.</dd></div><div><dt>Main focus</dt><dd>Before judging, add our solution and a sketch of it to the slides, with Ammar and Sakina.</dd></div><div><dt>A win today</dt><dd class="win">The judges hear the problem and our solution in your words, inside five minutes, and you pass questions to teammates.</dd></div></dl>
-    </details>
-    <details class="kid">
-      <summary><span class="nm">Ammar</span><span class="tag t-blue">Blue</span><span class="chev" aria-hidden="true"></span><span class="sum">Round 1 · Innovation presenter</span></summary>
-      <dl><div><dt>Your job</dt><dd>Innovation Project presenter: the research and what our expert told us. Blue technician with Haider in Round 1.</dd></div><div><dt>Main focus</dt><dd>The research slide. Know where each fact came from.</dd></div><div><dt>A win today</dt><dd class="win">You explain one source and the expert's advice without reading.</dd></div></dl>
-    </details>
-  </div>
-
-  <h3 class="sub">Robot game</h3>
-  <p class="note" style="margin:8px 0 0">Blue starts. Haider's transition drives the robot across to the Red side, and Red finishes. Two people stand at each side.</p>
-  <div class="tablewrap">
-    <table class="runs">
-      <thead><tr><th>Round</th><th class="b">Blue · starts</th><th class="r">Red · finishes</th></tr></thead>
-      <tbody>
-        <tr><th>1</th><td>Haider, Ammar</td><td>Abbas, Mohamed</td></tr>
-        <tr><th>2</th><td>Elias, Mahdi<small>Haider may take Elias's place</small></td><td>Ali, Husayn</td></tr>
-        <tr><th>3</th><td>Haider, Elias</td><td>Ali, Abbas</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <ul class="plain">
-    <li>Be at the table 10 minutes before each round.</li>
-    <li>Stay on your side for the whole match.</li>
-    <li>Nothing can be passed between the two sides, so each side packs its own attachments.</li>
-    <li>Don't touch the robot when it's outside home, because it costs us a token.</li>
-    <li><b>Bluetooth off.</b> Load programs with the USB cable. Bluetooth on in the competition area can get us disqualified.</li>
-    <li>If a round clashes with judging, tell the queuer and go to judging. We run the round afterwards.</li>
-    <li><b>Round 1 is the safe run.</b></li>
-  </ul>
-
-  <h3 class="sub">Launch positions</h3>
-  <p class="note" style="margin:8px 0 0">Shazia's photos from practice. Line the robot up exactly like this before each launch. Tap a photo to see it full size.</p>
-  <div class="aligns">
-    <figure><a href="scrimmage/align-1.jpg"><img src="scrimmage/align-1.jpg" alt="Robot in a home area, wheel on the mat's edge line, crossbar on the red arc" loading="lazy"></a><figcaption><b>1</b>Wheel on the mat's edge line, crossbar on the red arc</figcaption></figure>
-    <figure><a href="scrimmage/align-2.jpg"><img src="scrimmage/align-2.jpg" alt="Robot with its back against the wall, crossbar on the red arc" loading="lazy"></a><figcaption><b>2</b>Back against the wall, crossbar on the red arc</figcaption></figure>
-    <figure><a href="scrimmage/align-3.jpg"><img src="scrimmage/align-3.jpg" alt="Robot with its back against the side wall, crossbar on the red arc" loading="lazy"></a><figcaption><b>3</b>Back against the side wall, crossbar on the red arc</figcaption></figure>
-    <figure><a href="scrimmage/align-4.jpg"><img src="scrimmage/align-4.jpg" alt="Robot beside the wall, partly off the mat" loading="lazy"></a><figcaption><b>4</b>Wheel side by the wall, partly off the mat</figcaption></figure>
-    <figure><a href="scrimmage/align-5.jpg"><img src="scrimmage/align-5.jpg" alt="Robot facing the red arc with the arm tip on the line, no crossbar" loading="lazy"></a><figcaption><b>5</b>Arm tip on the red arc, no crossbar</figcaption></figure>
-  </div>
-
-  <h3 class="sub">Judging · 20 minutes</h3>
-  <ol class="plain">
-    <li><b>Welcome, about a minute.</b> Mahdi or Mohamed: “Salaam Alaykum, which means peace be upon you.” Then each of the eight says one sentence: name, role, and one Core Value that helped. For example: “I'm Abbas, one of our technicians. My Core Value is Inclusion: we each bring something different, and we built one robot together.”</li>
-    <li><b>Innovation Project, 5 minutes.</b> Mahdi and Ammar present the slides, notes and pictures. Then the judges ask questions, and anyone can answer.</li>
-    <li><b>Robot Design, 5 minutes.</b> Mohamed and Husayn present the slides, the code and photos of the robot. Then the judges ask questions, and anyone can answer. Code questions suit Ali, and questions about runs suit Abbas or Haider.</li>
-  </ol>
-  <p class="note" style="margin-top:14px">Everyone goes in. Up to five adults can watch, coaches included, and you decide whether parents come in. Adults stay silent, nobody stands behind the judges, phones are off and there's no filming. Be ready to talk without the slides in case there's no screen.</p>
-
-  <h3 class="sub">Where things go</h3>
-  <div class="sides">
-    <div class="t"><h3>Pit</h3><p>Coaches and team only. The robot, attachments and laptop stay here. There's a charging station, so leave power strips at home.</p></div>
-    <div class="t"><h3>Tailgating area</h3><p>The picnic area outside Lindor Hall. Parents, food and drink, and presentation practice. No robot or robot laptop out here, and no food or drink in the gym. Parents can watch the robot game from the stands.</p></div>
-  </div>
-
-  <h3 class="sub">Coaches</h3>
-  <ul class="plain">
-    <li>Upload the team roster before check-in.</li>
-    <li>One coach goes to the 8:30 meeting while the other sets up the pit. Ask whether slides on a screen are allowed in judging, because the packet says no presentations.</li>
-    <li>At the table, stand behind the line with the team and don't direct the run.</li>
-    <li>Don't handle the robot, attachments or laptop. If something breaks, tell an official first.</li>
-    <li>Collect the judges' feedback sheets before you leave.</li>
-  </ul>
-
-  <h3 class="sub">Pack</h3>
-  <div class="pack"><span>Both robots, charged</span><span>Charging cables</span><span>USB cable</span><span>Laptop and charger</span><span>Copies of our code</span><span>Attachments, one bag per side</span><span>A box to carry the robot</span><span>Screen and cable</span><span>Core Values name tags</span><span>Team T-shirts</span><span>Water and snacks</span><span>A game for downtime</span></div>
-  <p class="note" style="margin-top:12px">Lunch orders closed on 20 October. The concession stand is open.</p>
-</section>
-</div>
-
-<div id="season" role="tabpanel" aria-labelledby="tab-season" hidden>
-<!-- ===================== CURRENT STATUS ===================== -->
-<nav class="links" aria-label="Page sections"><a href="#status">Current status</a><a href="#readiness">Judging &amp; event prep</a><a href="#boards">Trifold designs (This week)</a><a href="#order">Run order</a><a href="#missions">Missions</a><a href="#team">Team roles</a><a href="#lesson-plan">Lesson plan</a><a href="#links">Resources</a></nav>
-<section id="status">
-  <span id="today" aria-hidden="true"></span>
-  <div class="shead"><span>SEASON HUB</span><h2>Where we stand</h2></div>
-  <p class="note">Our working status, evidence and next steps. <b>Team evidence last recorded: 21 November 2026</b> (the qualifier practice-match score sheet). Friday 20 November: Round 1 practice time. Before that, 30 October (three mock interviews, Elias's class notes, and Mahdi's talking points and trifold draft). Scrimmage score sheets: 24 October. Coach feedback: 29 October. Coach-call alignment reviewed: 15 October. Open items mean no later completion is recorded here.</p>
-  <!-- STATUS SUMMARY: update dated evidence here as the season progresses. -->
-  <div class="tasks">
-    <div class="t"><h3>Robot game</h3><p>Scrimmage rounds: 240, 250 and 215. <b>Best official score: 250.</b> M06, M08, M10 and M11 scored in every round, and M15 scored in part.</p><p class="flag">M12 never scored. The M01, M03 and M15 bonuses were missed every round, and one round ended 30 seconds early with nothing left to run.</p><p class="flag">30 October: Elias's notes say Blue tried Humongous Fungus (M07) and Red tried Reaching Roots (M05). No tries, times or match scores were written down, so 300 is still untested.</p><p><b>Qualifier practice match, 21 November: 230</b> (<a href="qualifier/practice-match.jpg">score sheet</a>). All 6 tokens kept. It scored inspection, M01, two M02 seeds, M03, all four M06 fragments, M10, M11, and the M15 canopy and compost hatch.</p><p class="flag">In the practice match M05, M08 and M12 scored nothing, and the M01 and M03 bonuses were missed again.</p></div>
-    <div class="t"><h3>Innovation Project</h3><p>Deforestation. At the scrimmage the problem came across clearly, and it did again from both Ammar and Mahdi in the 30 October mock interviews.</p><p class="flag">The solution still comes out three ways: Ammar says plant two for every tree cut, Mahdi adds cutting trees halfway, and Mahdi's trifold draft says Forest Guardian. Still needed: one agreed solution with a drawing, all three sources named, and what the survey showed.</p></div>
-    <div class="t"><h3>Boards &amp; evidence</h3><p>Robot Design presented well. Judges asked mostly about process, and liked “worked 7 out of 9”. A full Innovation draft is in Mahdi's folder as of 30 October.</p><p class="flag">Words for both boards were due 30 October. The Innovation draft still needs the expert's photo, the prototype drawing, feedback quotes and the team photo. No new Robot Design words reached Drive: why we picked each mission, a success count per mission, sensor use and what each student learned. Printing is 6 November.</p></div>
-    <div class="t"><h3>Event readiness</h3><p>Scrimmage done, 24 October at Montverde. Qualifier: Saturday 21 November. Three mock interviews done on 30 October.</p><p class="flag">Every student introduces themselves and their role in judging. In all three mock interviews the intro took more than one try. Core Values learned by 6 November and quizzed on 13 November.</p></div>
-  </div>
-  <h3>Evidence by contributor</h3>
-  <p class="note">These are continuing responsibilities and the latest recorded evidence, rather than assignments for a particular lesson. Everyone should understand the work and be able to answer in their own words.</p>
-  <div class="tasks"><div class="t"><div class="who"><h3>Siraj Abbas Yusufali</h3></div><p class="job">Red strategy</p><p><b>Recorded:</b> Order recorded: M1 → M3 → M5 → M8. M3 and M8 have timings.</p><p class="flag">Open: M1/M5 timings, a complete timed run, and reasons for mission choices.</p><div class="acts"><a class="open" href="https://docs.google.com/document/d/1wNB7QGJ421HalNFvfNpxJvHfl7U-P5PjkHWa59cnJ0Y/edit">9 Oct notes</a><a class="upl" href="https://drive.google.com/drive/folders/15S9Y-OqmM3PO8rPyv8liapqtztO2SBXR">Upload</a></div></div><div class="t"><div class="who"><h3>Ali Hasham</h3></div><p class="job">Code and iteration</p><p><b>Recorded:</b> M8 is coded; two of four logged attempts worked. Two code screenshots were recorded as uploaded.</p><p class="flag">Open: explain sensor choices and repeat tests before calling the mission reliable.</p><div class="acts"><a class="open" href="https://docs.google.com/document/d/1dOHIQcvvS8RL03KMW9oMOk5aP2qYFpJACmeoQvZ5UJE/edit">9 Oct notes</a><a class="upl" href="https://drive.google.com/drive/folders/119UiXuSIzXI2zqTuJ93zR3P_FG8pXARC">Upload</a></div></div><div class="t"><div class="who"><h3>Mohamed Dharsi</h3></div><p class="job">Robot Design evidence</p><p><b>Recorded:</b> Attachment and contribution evidence feeds the Robot Design board. A trifold PDF was recorded in Uploads. On 30 October he took the team's headshots, which are in his Drive folder.</p><p class="flag">Open: worksheet content, mounted/detached attachment photos, M5 in the board mission list, and a mock interview on Robot Design.</p><div class="acts"><a class="open" href="https://docs.google.com/document/d/1Qrx47G4PMOvFXabgZqdT8BgaKI568sVsZK2QaBLNcSQ/edit">9 Oct notes</a><a class="upl" href="https://drive.google.com/drive/folders/1TvVgDIzde74_E3-GiwYNNpdaECpswJ3N">Upload</a><a class="also" href="https://docs.google.com/document/d/1ZLoRlz3TTNJrazjVlkmsDj8WmkXwQRFKUd25ErwbSP8/edit">Robot Design worksheet</a></div></div><div class="t"><div class="who"><h3>Husayn Bhimji</h3></div><p class="job">Test evidence and board assembly</p><p><b>Recorded:</b> Test-log owner; assigned Robot Design assembly on 9 October, with completion unverified. Robot Design mock interview on 30 October: 1 clear, 6 with help, 2 not yet.</p><p class="flag">Open: confirm the editable Canva link, connect each failed test to a change and retest, and end interview answers with test-log numbers.</p><div class="acts"><a class="open" href="https://docs.google.com/document/d/128HKWgn9jfCBPE5nqenrrT2Ogdqq-IFdqY85M_gIdgQ/edit">9 Oct notes</a><a class="upl" href="https://drive.google.com/drive/folders/1Ze78p62z238QSeDCDmnq7O5kR_UxQTTO">Upload</a><a class="also" href="https://docs.google.com/document/d/15oK34SSJ_E3OepyNDXHUFO56lJogg4lT1tlgtO08lhg/edit">9 Oct brief</a></div></div><div class="t"><div class="who"><h3>Haider Fahar</h3></div><p class="job">Blue testing and contributions</p><p><b>Recorded:</b> Blue order: M11 → M6 → M12. Earlier notes include individual mission timings.</p><p class="flag">Open: verify the M12 support tie, version comparisons, success counts and full-run timing.</p><div class="acts"><a class="open" href="https://docs.google.com/document/d/1pViHQS0R96cX_e4O74BXVxSFkApSnrAbwsu4sqTxdPQ/edit">9 Oct notes</a><a class="upl" href="https://drive.google.com/drive/folders/1CIN_gJNWX3CxPITc7BAoVelCrUcMf0nU">Upload</a></div></div><div class="t"><div class="who"><h3>Elias Mouri</h3></div><p class="job">Feedback and shared evidence</p><p><b>Recorded:</b> Three Blue attempts recorded: M15, M11 and M6. Team photo captions exist. His 30 October notes list the missions each squad tried: Humongous Fungus (M07) for Blue, Reaching Roots (M05) for Red.</p><p class="flag">Open: verify the photos reached Drive; record outside feedback and what changed because of it; write down how each try went, not only which mission.</p><div class="acts"><a class="open" href="https://docs.google.com/document/d/11o4U4CrC-saaHKzqRL53kt1spOIg3AX22SVpYvffgNY/edit">9 Oct notes</a><a class="upl" href="https://drive.google.com/drive/folders/1mfGqUSYGB4YpnxjQCSXCFSK3ZSc4j1RT">Upload</a><a class="also" href="https://docs.google.com/document/d/1OHQPwfWzt2__UqWeIxej7ktd8V7bdNNXIBSi63o1II0/edit">30 Oct notes</a></div></div><div class="t"><div class="who"><h3>Mahdi Jessa</h3></div><p class="job">Innovation story</p><p><b>Recorded:</b> By 30 October his talking points have the welcome, problem, handover, beneficiaries, three source links, the 45-second close and his expert's answers to five questions. A trifold draft is in his Drive folder. Innovation mock interview on 30 October: 5 clear, 7 with help, 1 not yet.</p><p class="flag">Open: name all three sources without notes; agree one solution with Ammar (the draft says Forest Guardian, the interviews say plant two and cut halfway); a drawing; the two answers, hand-off words, timings and sources table in his talking points.</p><div class="acts"><a class="open" href="https://docs.google.com/document/d/1XSZDEBDRHXf9jfCYWPCoID_TCdP0r_qhWjnIK0FHMWE/edit">9 Oct notes</a><a class="upl" href="https://drive.google.com/drive/folders/1XyJhvxuB4iu1GD-NZbWOZv7qnHkOIhnJ">Upload</a><a class="also" href="https://docs.google.com/document/d/1rplhFlAihIRmTJcQqf1YQqWsAzwNYiswJ3m-Fu4lShk/edit">Talking points</a></div></div><div class="t"><div class="who"><h3>Ammar Hamza</h3></div><p class="job">Research and Innovation layout</p><p><b>Recorded:</b> An Innovation board export and two Canva links were recorded on 9 October. Innovation mock interview on 30 October: 2 clear, 8 with help.</p><p class="flag">Open: identify the current editable board; explain what each source taught us, naming the websites as well as the expert; agree one solution with Mahdi. A layout is not evidence of a finished solution.</p><div class="acts"><a class="open" href="https://docs.google.com/document/d/1slp2pqW3GPvyAtA6u7eKwWFSNTW1BRYi2_MjC4t87h4/edit">9 Oct notes</a><a class="upl" href="https://drive.google.com/drive/folders/1I34ITvZsYGcbDpuTvboV30E-frNyTPk8">Upload</a><a class="also" href="https://docs.google.com/document/d/1qo6qKSKT20nkucYAe6RT_cUtsyQdS_knkMuzsu99-Bk/edit">9 Oct brief</a></div></div></div>
-  <div class="upload">
-    <div class="uphead">
-      <h3>Upload photos and screenshots</h3>
-      <p>Pick your name. It opens your own Uploads folder in Drive. Click <b>New → File upload</b>, or drag the file in, and name it after what it shows. Add the date, what changed and why to your engineering notebook or the relevant log.</p>
-    </div>
-    <div class="sqs">
-      <div class="sq">
-        <span class="tag t-red">Red</span>
-        <div class="names">
-          <a class="up red" href="https://drive.google.com/drive/folders/15S9Y-OqmM3PO8rPyv8liapqtztO2SBXR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Abbas</a>
-          <a class="up red" href="https://drive.google.com/drive/folders/119UiXuSIzXI2zqTuJ93zR3P_FG8pXARC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Ali</a>
-          <a class="up red" href="https://drive.google.com/drive/folders/1TvVgDIzde74_E3-GiwYNNpdaECpswJ3N"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Mohamed</a>
-          <a class="up red" href="https://drive.google.com/drive/folders/1Ze78p62z238QSeDCDmnq7O5kR_UxQTTO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Husayn</a>
-        </div>
-      </div>
-      <div class="sq">
-        <span class="tag t-blue">Blue</span>
-        <div class="names">
-          <a class="up blue" href="https://drive.google.com/drive/folders/1CIN_gJNWX3CxPITc7BAoVelCrUcMf0nU"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Haider</a>
-          <a class="up blue" href="https://drive.google.com/drive/folders/1mfGqUSYGB4YpnxjQCSXCFSK3ZSc4j1RT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Elias</a>
-          <a class="up blue" href="https://drive.google.com/drive/folders/1XyJhvxuB4iu1GD-NZbWOZv7qnHkOIhnJ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Mahdi</a>
-          <a class="up blue" href="https://drive.google.com/drive/folders/1I34ITvZsYGcbDpuTvboV30E-frNyTPk8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Ammar</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</section>
-
-<section id="readiness">
-  <div class="shead"><span>COACH CALL</span><h2>Show how we learned</h2></div>
-  <p class="note">The judges want to hear the students' process: what we tried, what happened, what we changed and what we learned. A clear drawing and an honest explanation can be useful even while the project is unfinished.</p>
-  <div class="tasks">
-    <div class="t"><h3>Own the explanation</h3><p>Use Identify → Design → Create → Iterate → Communicate as prompts. Practise answering from the rubric, beyond memorising a script. Students handle questions; coaches and observing parents stay silent.</p></div>
-    <div class="t"><h3>Make it work on paper</h3><p>Bring readable drawings, code screenshots and a brief evidence pack. The qualifier asks for the robot and computer in judging, so bring the laptop charged, with the code open offline. No venue TV or power is promised; practise the same explanation with it switched off.</p></div>
-    <div class="t"><h3>Name the six values</h3><p><b>Discovery, Innovation, Impact, Inclusion, Teamwork and Fun.</b> Each student should be ready with a real team example. Support one another while presenting; the behaviour matters too.</p></div>
-    <div class="t"><h3>Turn setbacks into evidence</h3><p>M8's rightward miss and alignment changes already tell a useful story. Keep the failed version, the change and the retest result. Record team/expert conversations as: who, when, advice, what we changed, result.</p></div>
-    <div class="t"><h3>Practise a legal match</h3><p>No hand transfers between homes, no switching sides and no hand-resetting field models during a match. Same-side technician swaps must keep at most two at a home. Only students handle robots and programming; leave computers/tablets in the pit.</p></div>
-    <div class="t"><h3>Check the field</h3><p>Choose and verify the M13–15 model/dock layout before the start. The call described a queue selection sheet; confirm the procedure with our event. Check no-equipment mission conditions before trying detached mechanisms.</p></div>
-  </div>
-  <p class="note"><b>14 October official update:</b> prepare for both taped and untaped trees on M8/M9. Autonomous use of the built-in latch to release interchangeable dock models is allowed. <a href="https://firstinspires.blob.core.windows.net/fll/challenge/2026-27/fll-challenge-bioglow-updates.pdf">Read the current Challenge Updates</a>.</p>
-</section>
-
-<section id="lesson-plan">
-  <div class="shead"><span>LESSON PLAN</span><h2>Next session</h2></div>
-  <!-- The plan itself lives in the This week tab (#week). Keep this pointer; never change the status evidence date merely because a plan is posted. -->
-  <p class="note">The plan for Friday 20 November (the four rounds and a 30-minute mock judging) is in the <a href="#week">This week</a> tab. Each student's own part is in <a href="#students">Students</a>.</p>
-</section>
-
-<!-- ===================== RUN ORDER ===================== -->
-<section id="order">
-  <div class="shead"><span>01</span><h2>Run order</h2></div>
-  <div class="track">
-    <h3>Who runs each round</h3>
-    <div class="meta">Coach Omar's order, 20 November · Blue starts, Red finishes · two at each side</div>
-    <div class="scrim"><div class="tablewrap" style="margin-top:0">
-      <table class="runs">
-        <thead><tr><th>Round</th><th class="b">Blue · starts</th><th class="r">Red · finishes</th></tr></thead>
-        <tbody>
-          <tr><th>1<small>Practice</small></th><td>Elias, Husayn</td><td>Ali, Ammar</td></tr>
-          <tr><th>2</th><td>Haider, Mahdi</td><td>Abbas, Mohamed</td></tr>
-          <tr><th>3</th><td>Haider, Elias<small>Mohamed is the backup</small></td><td>Abbas, Ali</td></tr>
-          <tr><th>4</th><td>Haider, Elias<small>Mohamed is the backup</small></td><td>Abbas, Ali<small>Same pairs as Round 3</small></td></tr>
-        </tbody>
-      </table>
-    </div></div>
-    <div class="gapnote"><b>All eight run in Rounds 1 and 2.</b> Rounds 3 and 4 use the same pairs, with Mohamed as the backup.</div>
-    <div class="gapnote"><b>Qualifier practice match, 21 November: 230.</b> Table 2B, all 6 tokens kept. The practice match doesn't count toward our ranking. <a href="qualifier/practice-match.jpg">Score sheet</a></div>
-    <div class="gapnote"><b>Friday practice, 20 November: Round 1 took about 5 minutes, twice the limit.</b> Blue (Elias and Husayn) took 2:23 on its own. In a real 2:30 match that leaves Red 7 seconds.</div>
-  </div>
-
-  <p class="note">Latest recorded squad orders, as of 9 October. Both must fit in the same 2:30 match with returns and attachment changes. Individual timings do not establish a complete match result.</p>
-
-  <div class="track">
-    <h3>Blue <span class="tag t-blue">90 points</span></h3>
-    <div class="meta">Order recorded, two missions timed</div>
-    <div class="seq">
-      <div class="step"><div class="s">FIRST</div><div class="n">11 Window to the Past</div><div class="d">20 pts</div></div>
-      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="step"><div class="s">SECOND</div><div class="n">06 Leafcutter Frenzy</div><div class="d">40 pts / 7.10s and 8.99s</div></div>
-      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="step"><div class="s">THIRD</div><div class="n">12 Forest Elder</div><div class="d">30 pts / 7 to 8s</div></div>
-    </div>
-  </div>
-
-  <div class="track">
-    <h3>Red <span class="tag t-red">110 points</span></h3>
-    <div class="meta">Order recorded by Abbas on 9 October, two legs timed</div>
-    <div class="seq">
-      <div class="step"><div class="s">FIRST</div><div class="n">01 Drone Survey</div><div class="d">30 pts</div></div>
-      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="step"><div class="s">SECOND</div><div class="n">03 Flip the Rock</div><div class="d">30 pts / 4 to 5s</div></div>
-      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="step"><div class="s">THIRD</div><div class="n">05 Reaching Roots</div><div class="d">20 pts</div></div>
-      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="step"><div class="s">FOURTH</div><div class="n">08 Tangled</div><div class="d">30 pts / 7.95s and 8.78s</div></div>
-    </div>
-    <div class="gapnote"><b>Red has an order. Now it needs times.</b> Flip the Rock and Tangled have times. Drone Survey and Reaching Roots don't, so nobody knows yet whether all four fit inside 2:30. Time those two, then one full run.</div>
-  </div>
-
-  <div class="track">
-    <h3>Running throughout</h3>
-    <div class="meta">No code, no launch</div>
-    <div class="seq">
-      <div class="step"><div class="s">PRE MATCH</div><div class="n">Equipment inspection</div><div class="d">20 pts</div></div>
-      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="step"><div class="s">WHOLE MATCH</div><div class="n">10 Fragile Microhabitats</div><div class="d">20 pts if untouched</div></div>
-      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="step"><div class="s">WHOLE MATCH</div><div class="n">Precision tokens</div><div class="d">50 pts if 5 or 6 left</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== MISSIONS ===================== -->
-<section id="missions">
-  <div class="shead"><span>02</span><h2>All fifteen missions</h2></div>
-  <p class="note">Click a mission to flip it. Seven active missions plus untouched M10 are in the plan; M15 has been explored. <b>The conditional plan ceiling is 290. It is not a demonstrated match score.</b></p>
-
-  <div class="mgrid">
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Mission 1"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">01</span><span class="mpts">30</span></div><h4>Drone Survey</h4><p class="cond">Drone off the mat 20, LiDAR map flipped with the scan marker in the survey area plus 10.</p><div class="tags"><span class="tag t-red">Red</span><span class="tag t-green">Coded</span></div></div>
-      <div class="face back"><p>Red rates this easy, though the bonus is the harder half. Back in September, Elias and Ali both wrote it off as low value and hard, yet it stayed in the plan.</p><div class="mlab">CODE</div><div class="shot"><img src="code/m01.png" alt="" onerror="this.parentNode.textContent='Save as docs/code/m01.png'"></div></div>
-    </div></div>
-
-    <div class="flip mcard skip" tabindex="0" role="button" aria-label="Mission 2"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">02</span><span class="mpts">30</span></div><h4>Exploding Seeds</h4><p class="cond">10 for each of three seeds no longer touching the stalk.</p><div class="tags"><span class="tag t-grey">Not in plan</span></div></div>
-      <div class="face back"><p>Rated "mid value, relatively easy, 30 points for not much work" by both Elias and Ali. Nobody has tried it.</p></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Mission 3"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">03</span><span class="mpts">30</span></div><h4>Flip the Rock</h4><p class="cond">Research flag down 20, rock returned to its starting position plus 10.</p><div class="tags"><span class="tag t-red">Red</span><span class="tag t-green">Coded</span></div></div>
-      <div class="face back"><p>Red rates this hard. Measured at 4 to 5 seconds, the fastest timing we have.</p><div class="mlab">CODE</div><div class="shot"><img src="code/m03.png" alt="" onerror="this.parentNode.textContent='Save as docs/code/m03.png'"></div></div>
-    </div></div>
-
-    <div class="flip mcard skip" tabindex="0" role="button" aria-label="Mission 4"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">04</span><span class="mpts">30</span></div><h4>Lucky Leaves</h4><p class="cond">First leaf off the nest 10, second leaf off with the katydid still in place plus 20.</p><div class="tags"><span class="tag t-grey">Not in plan</span></div></div>
-      <div class="face back"><p><b>The only mission that can score zero after you do the work.</b> The leaves are randomised and you are not told where the katydid starts. If it ends up completely outside the leaf habitat, the whole mission scores nothing. Late season at the earliest.</p></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Mission 5"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">05</span><span class="mpts">20</span></div><h4>Reaching Roots</h4><p class="cond">Partially extended 10, or completely extended 20.</p><div class="tags"><span class="tag t-red">Red</span><span class="tag t-green">Coded</span></div></div>
-      <div class="face back"><p><b>There is no bonus here.</b> The Red game plan has it as 10 plus a 10 bonus. It scores 10 or 20, never both. Aiming for a bonus that does not exist means building the wrong attachment.</p><div class="mlab">CODE</div><div class="shot"><img src="code/m05.png" alt="" onerror="this.parentNode.textContent='Save as docs/code/m05.png'"></div></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Mission 6"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">06</span><span class="mpts">40</span></div><h4>Leafcutter Frenzy</h4><p class="cond">Ant touching the nest, then 10 for each of four leaf fragments inside it.</p><div class="tags"><span class="tag t-blue">Blue</span><span class="tag t-green">Coded</span></div></div>
-      <div class="face back"><p>Highest value mission on the plan, with recorded timings of <b>7.10s</b> and <b>8.99s</b>. Every student rated it top tier.</p><div class="mlab">CODE</div><div class="shot"><img src="code/m06.png" alt="" onerror="this.parentNode.textContent='Save as docs/code/m06.png'"></div></div>
-    </div></div>
-
-    <div class="flip mcard skip" tabindex="0" role="button" aria-label="Mission 7"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">07</span><span class="mpts">40</span></div><h4>Humongous Fungus</h4><p class="cond">Mycelium fully extended 20, plus 10 for each connection with the opposing team's extended root.</p><div class="tags"><span class="tag t-grey">Not in plan</span></div></div>
-      <div class="face back"><p>Only 20 of this is in our control. The other 20 depends on the opposing team fully extending their root, so treat it as a 20 point mission with upside.</p></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Mission 8"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">08</span><span class="mpts">30</span></div><h4>Tangled</h4><p class="cond">Vine touching the mat. One action.</p><div class="tags"><span class="tag t-red">Red</span><span class="tag t-green">Coded</span></div></div>
-      <div class="face back"><p><b>Best points per line of code on the whole board.</b> Ali coded it on 9 October and it runs fourth for Red. Four logged runs: too many rotations, then too far right, then two that worked once he moved it left. Timed at 7.95s and 8.78s.</p><div class="mlab">CODE</div><div class="shot"><img src="code/m08.png" alt="" onerror="this.parentNode.textContent='Save as docs/code/m08.png'"></div></div>
-    </div></div>
-
-    <div class="flip mcard skip" tabindex="0" role="button" aria-label="Mission 9"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">09</span><span class="mpts">30</span></div><h4>Research Platform</h4><p class="cond">Platform raised 10, camera trap deployed 10, seed off the tree 10.</p><div class="tags"><span class="tag t-gold">Best unclaimed</span></div></div>
-      <div class="face back"><p><b>Thirty points in one location.</b> Three separate conditions clustered together, so even two of the three is worth the trip. Elias and Ali both called it "solid value, multiple bonuses." The strongest mission we are not attempting.</p></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Mission 10"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">10</span><span class="mpts">20</span></div><h4>Fragile Microhabitats</h4><p class="cond">Spider and snail habitats left in their starting positions, 10 each.</p><div class="tags"><span class="tag t-green">Free</span></div></div>
-      <div class="face back"><p>No code and no launch. Twenty points for not hitting anything, which means every other route has to stay clear of them. Three students wrote this down as 30 points. It is 20.</p></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Mission 11"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">11</span><span class="mpts">20</span></div><h4>Window to the Past</h4><p class="cond">Root cover down, touching the mat.</p><div class="tags"><span class="tag t-blue">Blue</span><span class="tag t-green">Coded</span></div></div>
-      <div class="face back"><p>Rated 3 out of 10, the easiest on the plan, and first in the Blue run order. Ali and Elias both logged it as Mission 7 by mistake, which is Humongous Fungus.</p><div class="mlab">CODE</div><div class="shot"><img src="code/m11.png" alt="" onerror="this.parentNode.textContent='Save as docs/code/m11.png'"></div></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Mission 12"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">12</span><span class="mpts">30</span></div><h4>Forest Elder</h4><p class="cond">Cane raised touching the tree 20, support tie around the post 10.</p><div class="tags"><span class="tag t-blue">Blue</span><span class="tag t-green">Coded</span></div></div>
-      <div class="face back"><p>Rated 8 out of 10, the hardest on the plan. <b>The Blue game plan logs this as 20 points. It is 30.</b> The support tie is a separate scoring line, not a bonus, so they are writing off 10 points they could have.</p><div class="mlab">CODE</div><div class="shot"><img src="code/m12.png" alt="" onerror="this.parentNode.textContent='Save as docs/code/m12.png'"></div></div>
-    </div></div>
-
-    <div class="flip mcard skip" tabindex="0" role="button" aria-label="Mission 13"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">13</span><span class="mpts">30</span></div><h4>Keystone Species</h4><p class="cond">Our own keystone species model on the restoration platform, young trees raised.</p><div class="tags"><span class="tag t-grey">Not in plan</span></div></div>
-      <div class="face back"><p>We build the model ourselves from bag 20. It counts as equipment and goes through pre match inspection, so the referee will ask us to identify it.</p></div>
-    </div></div>
-
-    <div class="flip mcard skip" tabindex="0" role="button" aria-label="Mission 14"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">14</span><span class="mpts">40</span></div><h4>Seeds of Renewal</h4><p class="cond">5 for each of four seeds in the replantation station, plus 5 each if also touching the mat.</p><div class="tags"><span class="tag t-grey">Not in plan</span></div></div>
-      <div class="face back"><p>Forty points but spread across eight separate conditions, so partial credit comes easily. Mohamed and Ammar both logged it as 30.</p></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Mission 15"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">15</span><span class="mpts">40</span></div><h4>Biocentric Architecture</h4><p class="cond">Canopy raised 10, skylight in 10, compost hatch open 10, plus a 10 environmental bonus.</p><div class="tags"><span class="tag t-blue">Blue</span><span class="tag t-gold">Tried 9 Oct</span></div></div>
-      <div class="face back"><p>Blue tried it on 9 October; the window part was not working in that record. They tried making the robot turn, and it didn't work. Not in the plan or the run order as of 9 October.</p><p>Do all three actions and <b>the dock position stops mattering</b>, because the bonus scores from whichever dock the model sits on. Mohamed and Ammar both logged this as 60 points. It is 40.</p></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Equipment inspection"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">PRE</span><span class="mpts">20</span></div><h4>Equipment inspection</h4><p class="cond">Robot and all equipment inside one launch area, under 12 inches.</p><div class="tags"><span class="tag t-grey">Drill</span></div></div>
-      <div class="face back"><p>Worth the same as Window to the Past and takes thirty seconds to practise. The pack down should be identical every single time.</p></div>
-    </div></div>
-
-    <div class="flip mcard" tabindex="0" role="button" aria-label="Precision tokens"><div class="in">
-      <div class="face front"><div class="mtop"><span class="mnum">ALL</span><span class="mpts">50</span></div><h4>Precision tokens</h4><p class="cond">Six at the start. Six or five left both pay 50.</p><div class="tags"><span class="tag t-grey">Drill</span></div></div>
-      <div class="face back"><p><b>The first interruption outside home still loses a token; five remaining retains 50 points.</b> The second costs 15, a substantial loss against a 20-point mission. After that: 4 tokens is 35, 3 is 25, 2 is 15, 1 is 10. Wait the extra two seconds for the robot to come home.</p></div>
-    </div></div>
-
-  </div>
-</section>
-
-<!-- ===================== PEOPLE ===================== -->
-<section id="team">
-  <div class="shead"><span>03</span><h2>The eight</h2></div>
-  <p class="note">Squad colour is the home area at the table. Rule 11 locks sides for the whole match, so it applies to bench members too. Photos go in <code>docs/avatars/</code>, initials show until then.</p>
-
-  <div class="people">
-    <div class="p"><div class="av red"><span>AY</span><img src="avatars/abbas.jpg" alt="" onerror="this.remove()"></div><h3>Siraj Abbas Yusufali</h3><p class="role">Team lead, lead technician <span class="tag t-red">Red</span></p><dl><dt>Owns</dt><dd>Mission board accuracy</dd><dt>Speaks</dt><dd>Robot design questions</dd></dl></div>
-    <div class="p"><div class="av red"><span>AH</span><img src="avatars/ali.jpg" alt="" onerror="this.remove()"></div><h3>Ali Hasham</h3><p class="role">Engineer, coder <span class="tag t-red">Red</span></p><dl><dt>Owns</dt><dd>Code and weekly screenshots</dd><dt>Speaks</dt><dd>Robot design questions</dd></dl></div>
-    <div class="p"><div class="av red"><span>MD</span><img src="avatars/mohamed.jpg" alt="" onerror="this.remove()"></div><h3>Mohamed Dharsi</h3><p class="role">Engineer, attachment runner <span class="tag t-red">Red</span></p><dl><dt>Owns</dt><dd>Robot Design board</dd><dt>Speaks</dt><dd>Robot design explanation</dd></dl></div>
-    <div class="p"><div class="av red"><span>HB</span><img src="avatars/husayn.jpg" alt="" onerror="this.remove()"></div><h3>Husayn Bhimji</h3><p class="role">Builder, field checker <span class="tag t-red">Red</span></p><dl><dt>Owns</dt><dd>Test log</dd><dt>Speaks</dt><dd>Innovation, the solution</dd></dl></div>
-    <div class="p"><div class="av blue"><span>HF</span><img src="avatars/haider.jpg" alt="" onerror="this.remove()"></div><h3>Haider Fahar</h3><p class="role">Team lead, lead technician <span class="tag t-blue">Blue</span></p><dl><dt>Owns</dt><dd>Who built what grid</dd><dt>Speaks</dt><dd>Robot design, testing</dd></dl></div>
-    <div class="p"><div class="av blue"><span>EM</span><img src="avatars/elias.jpg" alt="" onerror="this.remove()"></div><h3>Elias Mouri</h3><p class="role">Technician <span class="tag t-blue">Blue</span></p><dl><dt>Owns</dt><dd>Outside feedback sessions</dd><dt>Speaks</dt><dd>Innovation, feedback loop</dd></dl></div>
-    <div class="p"><div class="av blue"><span>MJ</span><img src="avatars/mahdi.jpg" alt="" onerror="this.remove()"></div><h3>Mahdi Jessa</h3><p class="role">Coder, scorekeeper <span class="tag t-blue">Blue</span></p><dl><dt>Owns</dt><dd>Innovation Project board</dd><dt>Speaks</dt><dd>Innovation, opens and closes</dd></dl></div>
-    <div class="p"><div class="av blue"><span>AH</span><img src="avatars/ammar.jpg" alt="" onerror="this.remove()"></div><h3>Ammar Hamza</h3><p class="role">Speaker, spotter <span class="tag t-blue">Blue</span></p><dl><dt>Owns</dt><dd>Resource log</dd><dt>Speaks</dt><dd>Welcome hook and research</dd></dl></div>
-  </div>
-</section>
-
-<!-- ===================== LINKS ===================== -->
-<section id="links">
-  <div class="shead"><span>04</span><h2>Links</h2></div>
-  <div class="links">
-    <a href="playbook.html"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Competition playbook</a>
-    <a href="https://docs.google.com/document/d/1ZLoRlz3TTNJrazjVlkmsDj8WmkXwQRFKUd25ErwbSP8/edit"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Robot Design worksheet</a>
-    <a href="https://docs.google.com/document/d/149YngrU4bE_TaGoyIruTsGdBIst8P9yr-seHrXHwRXI/edit"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 3.5-3.5"/><path d="M4 16l2 2 3.5-3.5"/><path d="M13 7.5h7M13 16.5h7"/></svg>Test log</a>
-    <a href="https://docs.google.com/document/d/1fTUqWW-bQ3TRK-h1cYRO67gMVXMQEez71lJiLBjUzA4/edit"><svg viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4L11 8.5h8.5A1.5 1.5 0 0 1 21 10v7.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Resource log</a>
-    <a href="https://eventhub.firstinspires.org/scoresheet"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 11.5h0M12 11.5h0M15.5 11.5h0M8.5 15.5h0M12 15.5h0M15.5 15.5h0"/></svg>Score calculator</a>
-    <a href="https://firstinspires.blob.core.windows.net/fll/challenge/2026-27/fll-challenge-bioglow-rubrics-color.pdf"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>Rubrics</a>
-    <a href="https://firstinspires.blob.core.windows.net/fll/challenge/2026-27/fll-challenge-bioglow-rgr.pdf"><svg viewBox="0 0 24 24"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path d="M9 3v18"/></svg>Rulebook</a>
-    <a href="https://github.com/omarsyed4/wise-academy-robotics"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></svg>Repo</a>
-  </div>
-</section>
-
-</div>
-
 <!-- ===================== COACHES ===================== -->
 <!-- The notes are encrypted. Edit admin/coaches.html (on Omar's Mac only, never in git), then run node scripts/build-coaches.mjs -->
 <div id="coaches" class="scrim" role="tabpanel" aria-labelledby="tab-coaches" hidden>
@@ -1646,8 +427,7 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 </div>
 
 <footer>
-  <p>Ctrl+Alt+Defeat, WISE Academy, Orlando. FIRST LEGO League BIOGLOW 2026/27.</p>
-  <p>Team evidence: 30 October 2026 · coach feedback: 29 October 2026 · guidance reviewed: 15 October 2026.</p><p>Edit <code>docs/index.html</code> and push to update. Mission code screenshots go in <code>docs/code/</code>, team photos in <code>docs/avatars/</code>.</p>
+  <p>Ctrl+Alt+Defeat, WISE Academy, Orlando. Edit <code>docs/index.html</code> and push to update.</p>
 </footer>
 
 </div>
@@ -1666,20 +446,8 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
     });
   }
 
-  // Flip cards. Click or keyboard, and links inside a card still work.
-  document.querySelectorAll('.flip').forEach(function(card){
-    function toggle(e){
-      if (e.target.closest('a')) return;
-      card.classList.toggle('on');
-    }
-    card.addEventListener('click', toggle);
-    card.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('on'); }
-    });
-  });
-
   // Tabs. A tab's id, or a link to any element inside its panel, opens that tab.
-  var names = ['week', 'feedback', 'students', 'presentations', 'quiz', 'scratch', 'scrimmage', 'season', 'coaches'];
+  var names = ['feedback', 'scratch', 'coaches'];
   var tabs = {};
   names.forEach(function(k){ tabs[k] = document.getElementById('tab-' + k); });
   function show(name){
@@ -1694,7 +462,7 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
     var id = location.hash.slice(1);
     var el = id && document.getElementById(id);
     var panel = el && (names.indexOf(id) >= 0 ? el : el.closest('[role="tabpanel"]'));
-    show(panel ? panel.id : 'week');
+    show(panel ? panel.id : 'feedback');
     if (panel && el !== panel) el.scrollIntoView();
   }
   names.forEach(function(k){
@@ -1712,111 +480,6 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
   });
   window.addEventListener('hashchange', fromHash);
   fromHash();
-
-  // Quizzes. Each question: the ask, the options, the index of the best one, and why.
-  var quizzes = {
-    cv: [
-      ['“We explore new skills and ideas.” Which Core Value is this?', ['Discovery', 'Innovation', 'Impact', 'Fun'], 0, 'Discovery is about trying things you haven\'t done before.'],
-      ['“We use creativity and persistence to solve problems.”', ['Teamwork', 'Innovation', 'Discovery', 'Impact'], 1, 'Innovation. Persistence counts: testing again and again until it works.'],
-      ['“We apply what we learn to improve our world.”', ['Inclusion', 'Innovation', 'Impact', 'Teamwork'], 2, 'Impact. Our Innovation Project on deforestation is our impact story.'],
-      ['“We respect each other and embrace our differences.”', ['Teamwork', 'Fun', 'Discovery', 'Inclusion'], 3, 'Inclusion. Everyone brings something different, and everyone gets a real job.'],
-      ['“We are stronger when we work together.”', ['Teamwork', 'Inclusion', 'Impact', 'Fun'], 0, 'Teamwork. One robot, eight people.'],
-      ['“We enjoy and celebrate what we do!”', ['Discovery', 'Impact', 'Fun', 'Innovation'], 2, 'Fun. Judges notice a team that enjoys itself.'],
-      ['Which of these is NOT a FIRST Core Value?', ['Inclusion', 'Winning', 'Discovery', 'Impact'], 1, 'There are six: Discovery, Innovation, Impact, Inclusion, Teamwork and Fun. Winning isn\'t one of them.'],
-      ['How much of the Champion\'s Award score comes from Core Values?', ['10%', '25%', '50%', 'None. It\'s a separate award'], 1, 'A quarter. Core Values, Innovation Project, Robot Design and Robot Game count equally.'],
-      ['When are judges and referees watching our Core Values?', ['Only in the judging room', 'Only at the robot table', 'All day: judging, the robot table and the pits', 'Only at the awards'], 2, 'All day. The robot game score sheet even has a Gracious Professionalism box for the referee.'],
-      ['At the scrimmage, referees scored our Gracious Professionalism out of 4 in each round. What did we get?', ['2, 2, 3', '3, 3, 3', '4, 3, 4', '4, 4, 4'], 2, 'Two “Exceeds” and one “Accomplished”. Let\'s make it 4 every round.'],
-      ['Ali tested Tangled again and again until it worked. Which Core Value is that, most of all?', ['Fun', 'Innovation', 'Inclusion', 'Impact'], 1, 'Innovation means creativity and persistence. Not giving up on a mission is persistence.'],
-      ['A new teammate has never coded. You show him how, and give him a real job on the robot. Which Core Value?', ['Inclusion', 'Discovery', 'Impact', 'Fun'], 0, 'Inclusion: respecting differences and making room for everyone.']
-    ],
-    wwyd: [
-      ['The robot stalls outside home with 40 seconds left. We\'ve already lost one token this match. Your teammate reaches for it.', ['Grab it fast and relaunch', 'Leave it, unless relaunching wins more than 15 points', 'Ask the referee to pause the match', 'Tell the other side to grab it'], 1, 'The first touch is free, because 5 tokens still pays 50. The second costs 15. Only touch the robot if the relaunch is worth more than that.', 'Robot game'],
-      ['A judge asks how a piece of our code works. You don\'t know, but Ali wrote it and he\'s standing next to you.', ['Make up an answer', 'Say “Ali wrote that part. Ali?” and let him answer', 'Say “We don\'t know”', 'Point at the slide'], 1, 'Judges want to see every student\'s part. Handing a question to the person who did the work is teamwork.', 'Teamwork'],
-      ['Another team\'s robot breaks in the pit, and they need a part we have a spare of.', ['Keep it, we might need it', 'Lend it, and ask if they need help', 'Tell them to ask the referee', 'Tell them we\'re busy'], 1, 'Helping another team is Gracious Professionalism, and people notice it.', 'Gracious Professionalism'],
-      ['A teammate freezes halfway through his part of the presentation.', ['Take over the rest of his part', 'Give him a quick prompt, like “Tell them about the expert”, so he can carry on', 'Wait in silence until he remembers', 'Tell the judges he\'s nervous'], 1, 'A small prompt keeps it his part. Taking over would hide what he knows.', 'Teamwork'],
-      ['The referee marks a mission “No”, but you\'re sure it scored.', ['Argue until they change it', 'Before you initial the sheet, politely ask them to look again, then accept the call', 'Initial it anyway and complain later', 'Ask a coach to argue for you'], 1, 'You can ask before you sign. When a call is unclear, the rules give the team the benefit of the doubt. Stay polite either way.', 'Gracious Professionalism'],
-      ['Your program has a bug and you\'re at the competition table. The fastest fix is to send it over Bluetooth.', ['Send it over Bluetooth', 'Go back to the pit and load it with the USB cable', 'Ask another team to load it for you', 'Skip that mission for good'], 1, 'Bluetooth on in the competition area can get us disqualified. USB only.', 'Rules'],
-      ['A teammate wants to try an attachment idea you\'re sure won\'t work.', ['Tell him no', 'Let him test it, and look at the results together', 'Build yours instead without telling him', 'Make the coach decide'], 1, 'Testing settles it. Either it works and we gain an idea, or we learn why not. That\'s Discovery and Inclusion.', 'Inclusion'],
-      ['All your missions are done, and there are 30 seconds left on the clock.', ['Stand and wait', 'Run the extra mission, if it can\'t knock anything we\'ve already scored', 'Launch anything, quickly', 'Start packing up the attachments'], 1, 'That\'s Ali\'s idea: spare time is free points. Just don\'t knock over the spider or snail habitats.', 'Innovation'],
-      ['A judge asks, “What did you learn this season?” Your mind goes blank.', ['Say “A lot”', 'Give one real example: something that failed, and how you fixed it', 'Let our best speaker answer for everyone', 'Read it off the trifold'], 1, 'One true story beats a big general answer. The rubric asks what each of us learned.', 'Communicate'],
-      ['At lunch, you see a kid from another team sitting alone and looking nervous.', ['Ignore it, he\'s not on our team', 'Go and say hi, introduce yourself, and give him one of our cards', 'Tell a coach', 'Take a photo'], 1, 'Introducing ourselves to other teams is part of Core Values, and it\'s the kind thing to do.', 'Inclusion'],
-      ['We have a bad round, and your teammate is upset about it.', ['Tell him it was his fault', 'Remind him only the best round counts, and plan the next one together', 'Leave him alone', 'Complain to the referee'], 1, 'Only our best round counts, so one bad round doesn\'t cost us. Keep it fun and fix it together.', 'Fun']
-    ]
-  };
-  // Who's taking the quiz. Each finished round goes to Coach Omar's Google Form "Ctrl+Alt+Defeat quiz
-  // results", which feeds a Google Sheet in his Drive. no-cors: the page can't read the reply, only send.
-  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf_VJ-swvKufLOeYmn_v0LoW5ECC4uXmr4-Ei0OuBcw92mZtQ/formResponse';
-  var who = document.getElementById('quiz-who'), qbody = document.getElementById('quiz-body'), sent = document.getElementById('quiz-sent');
-  try { who.value = localStorage.getItem('cad-quiz-who') || ''; } catch (e) {}
-  function lockQuiz(){ qbody.classList.toggle('quizlock', !who.value); sent.textContent = ''; }
-  who.addEventListener('change', function(){
-    try { localStorage.setItem('cad-quiz-who', who.value); } catch (e) {}
-    lockQuiz();
-  });
-  lockQuiz();
-  function sendResult(quiz, score, details){
-    if (!who.value) return;
-    var body = new URLSearchParams({ 'entry.1683429068': who.value, 'entry.1728989231': quiz, 'entry.1073178777': score, 'entry.699806914': details });
-    fetch(FORM, { method: 'POST', mode: 'no-cors', body: body }).then(function(){
-      sent.textContent = '✓ ' + quiz + ': ' + score + ', sent to Coach Omar';
-    }).catch(function(){
-      sent.textContent = 'That didn\'t send. Check the internet, then do the round again.';
-    });
-  }
-  var quizTitles = { cv: 'Core Values', wwyd: 'What would you do?' };
-  function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-  function renderQuiz(id){
-    var box = document.getElementById(id), qs = quizzes[id], right = 0, done = 0, missed = [];
-    var score = document.getElementById(id + '-score');
-    function tally(){ score.textContent = done ? right + ' / ' + done + ' right' : qs.length + ' questions'; }
-    box.innerHTML = qs.map(function(q, i){
-      return '<div class="q"><span class="n">' + (i + 1) + (q[4] ? ' · ' + esc(q[4]) : '') + '</span>' +
-        '<p class="ask">' + esc(q[0]) + '</p><div class="opts">' +
-        q[1].map(function(o, j){ return '<button type="button" class="opt" data-q="' + i + '" data-o="' + j + '">' + esc(o) + '</button>'; }).join('') +
-        '</div><p class="why" hidden></p></div>';
-    }).join('');
-    box.onclick = function(e){
-      var b = e.target.closest('.opt');
-      if (!b || b.disabled) return;
-      var q = qs[+b.dataset.q], pick = +b.dataset.o, card = b.closest('.q');
-      card.querySelectorAll('.opt').forEach(function(o, j){
-        o.disabled = true;
-        if (j === q[2]) o.classList.add('right');
-        else if (j === pick) o.classList.add('wrong');
-      });
-      var ok = pick === q[2];
-      done++; if (ok) right++; else missed.push(+b.dataset.q + 1);
-      var why = card.querySelector('.why');
-      why.innerHTML = '<b class="' + (ok ? 'yes">Right. ' : 'no">Not quite. ') + '</b>' + esc(q[3]);
-      why.hidden = false;
-      tally();
-      if (done === qs.length) sendResult(quizTitles[id], right + ' / ' + qs.length, missed.length ? 'Missed questions ' + missed.join(', ') : 'All right');
-    };
-    tally();
-  }
-  Object.keys(quizzes).forEach(renderQuiz);
-  document.querySelectorAll('[data-reset]').forEach(function(b){
-    b.addEventListener('click', function(){ renderQuiz(b.dataset.reset); });
-  });
-
-  // Name all six.
-  var six = ['Discovery', 'Innovation', 'Impact', 'Inclusion', 'Teamwork', 'Fun'];
-  var got = document.getElementById('six-got');
-  function drawSix(found){
-    got.innerHTML = six.map(function(v){
-      var on = found && found.indexOf(v) >= 0;
-      return '<span class="' + (on ? 'on' : '') + '">' + (on ? v : '?') + '</span>';
-    }).join('');
-  }
-  document.getElementById('six-form').addEventListener('submit', function(e){
-    e.preventDefault();
-    var text = ' ' + document.getElementById('six-in').value.toLowerCase().replace(/[^a-z]+/g, ' ').replace(/team work/g, 'teamwork') + ' ';
-    var found = six.filter(function(v){ return text.indexOf(' ' + v.toLowerCase() + ' ') >= 0; });
-    drawSix(found);
-    if (found.length === 6) got.insertAdjacentHTML('beforeend', '<span class="on">All six!</span>');
-    sendResult('Name all six', found.length + ' / 6', found.length === 6 ? 'All six' : 'Missing ' + six.filter(function(v){ return found.indexOf(v) < 0; }).join(', '));
-  });
-  drawSix();
 
   // Coaches tab. The notes are AES-GCM encrypted with a key derived from the password (PBKDF2).
   var blob = JSON.parse(document.getElementById('coaches-blob').textContent || '{}');
@@ -1875,7 +538,7 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 <script>
 // Feedback. Each question: id, the short label used in the Sheet, the question, a hint, the kind of choice
 // ('scale' 1 to 5, 'one', 'many' or none), the options, a placeholder if it has a text box, and whether it's needed.
-// Sending posts one row per answered question to the quiz Google Form (see FORM in the quiz script):
+// Sending posts one row per answered question to the quiz Google Form:
 // Name, Quiz = "Feedback · <label>", Score = the choice(s), Details = the text box.
 (function(){
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf_VJ-swvKufLOeYmn_v0LoW5ECC4uXmr4-Ei0OuBcw92mZtQ/formResponse';
@@ -2004,19 +667,6 @@ nav.links{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){
 })();
 </script>
 <script src="scratch/scratchblocks-3.7.1.min.js" defer></script>
-<script>
-  // Draws the Scratch tab's code as real Scratch blocks. Without the script, the text version stays readable.
-  document.addEventListener('DOMContentLoaded', function(){
-    if (window.scratchblocks) scratchblocks.renderMatching('pre.blocks', {style: 'scratch3', languages: ['en'], scale: 0.675});
-  });
-  // "See the code" for an older week links to a collapsed section, so open it.
-  function openLinked(){
-    var el = location.hash && document.getElementById(location.hash.slice(1));
-    if (el && el.tagName === 'DETAILS') el.open = true;
-  }
-  window.addEventListener('hashchange', openLinked);
-  openLinked();
-</script>
 </body>
 </html>
 
